@@ -1,22 +1,22 @@
 {
- "updated": "2026-11-28T14:54:57+00:00",
- "started_at": "2026-11-28T14:53:00+00:00",
- "finished_at": "2026-11-28T14:54:57+00:00",
- "checked_at": "2026-11-28T14:54:57+00:00",
- "data_updated": "2026-11-28T14:54:57+00:00",
- "last_successful_data_at": "2026-11-28T14:54:57+00:00",
+ "updated": "2026-11-28T15:52:16+00:00",
+ "started_at": "2026-11-28T15:50:21+00:00",
+ "finished_at": "2026-11-28T15:52:16+00:00",
+ "checked_at": "2026-11-28T15:52:16+00:00",
+ "data_updated": "2026-11-28T15:52:16+00:00",
+ "last_successful_data_at": "2026-11-28T15:52:16+00:00",
  "market": "sok",
  "mode": "deals",
  "status": "tamam",
  "complete": true,
  "partial": false,
- "found": 494,
+ "found": 493,
  "total": 3043,
- "seconds": 117,
+ "seconds": 116,
  "notes": [
   "kampanyalar: 90 ürün",
   "indirimli-urunler-cms-pl1: sitede 496, okunan 496, 25/25 sayfa (son sayfa)",
-  "494 indirimli ürün güncellendi"
+  "493 indirimli ürün güncellendi"
  ],
  "quality": {
   "category_count": 21,
@@ -58,10 +58,10 @@
   }
  },
  "errors": [],
- "run_id": "46156923461",
- "collected_products": 494,
+ "run_id": "46161953254",
+ "collected_products": 493,
  "total_products": 3043,
- "discounted_products": 496,
+ "discounted_products": 497,
  "invalid_products": 0,
  "data_quality": {
   "missing_id": 0,
@@ -72,21 +72,21 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 117,
+ "duration_seconds": 116,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-11-28T14:54:57+00:00",
+   "checked_at": "2026-11-28T15:52:16+00:00",
    "status": "tamam",
    "complete": true,
-   "found": 494,
+   "found": 493,
    "total": 3043,
-   "seconds": 117,
-   "data_updated": "2026-11-28T14:54:57+00:00",
+   "seconds": 116,
+   "data_updated": "2026-11-28T15:52:16+00:00",
    "errors": [],
    "notes": [
     "kampanyalar: 90 ürün",
     "indirimli-urunler-cms-pl1: sitede 496, okunan 496, 25/25 sayfa (son sayfa)",
-    "494 indirimli ürün güncellendi"
+    "493 indirimli ürün güncellendi"
    ],
    "quality_warnings": [],
    "quality": {
