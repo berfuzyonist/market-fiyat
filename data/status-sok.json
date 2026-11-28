@@ -1,22 +1,22 @@
 {
- "updated": "2026-11-28T21:51:29+00:00",
- "started_at": "2026-11-28T21:49:34+00:00",
- "finished_at": "2026-11-28T21:51:29+00:00",
- "checked_at": "2026-11-28T21:51:29+00:00",
- "data_updated": "2026-11-28T21:51:29+00:00",
- "last_successful_data_at": "2026-11-28T21:51:29+00:00",
+ "updated": "2026-11-28T22:49:04+00:00",
+ "started_at": "2026-11-28T22:47:09+00:00",
+ "finished_at": "2026-11-28T22:49:04+00:00",
+ "checked_at": "2026-11-28T22:49:04+00:00",
+ "data_updated": "2026-11-28T22:49:04+00:00",
+ "last_successful_data_at": "2026-11-28T22:49:04+00:00",
  "market": "sok",
  "mode": "deals",
  "status": "tamam",
  "complete": true,
  "partial": false,
- "found": 494,
+ "found": 497,
  "total": 3043,
  "seconds": 115,
  "notes": [
   "kampanyalar: 90 ürün",
-  "indirimli-urunler-cms-pl1: sitede 495, okunan 495, 25/25 sayfa (son sayfa)",
-  "494 indirimli ürün güncellendi"
+  "indirimli-urunler-cms-pl1: sitede 499, okunan 499, 25/25 sayfa (son sayfa)",
+  "497 indirimli ürün güncellendi"
  ],
  "quality": {
   "category_count": 21,
@@ -58,10 +58,10 @@
   }
  },
  "errors": [],
- "run_id": "46193530800",
- "collected_products": 494,
+ "run_id": "46198367529",
+ "collected_products": 497,
  "total_products": 3043,
- "discounted_products": 497,
+ "discounted_products": 502,
  "invalid_products": 0,
  "data_quality": {
   "missing_id": 0,
@@ -75,18 +75,18 @@
  "duration_seconds": 115,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-11-28T21:51:29+00:00",
+   "checked_at": "2026-11-28T22:49:04+00:00",
    "status": "tamam",
    "complete": true,
-   "found": 494,
+   "found": 497,
    "total": 3043,
    "seconds": 115,
-   "data_updated": "2026-11-28T21:51:29+00:00",
+   "data_updated": "2026-11-28T22:49:04+00:00",
    "errors": [],
    "notes": [
     "kampanyalar: 90 ürün",
-    "indirimli-urunler-cms-pl1: sitede 495, okunan 495, 25/25 sayfa (son sayfa)",
-    "494 indirimli ürün güncellendi"
+    "indirimli-urunler-cms-pl1: sitede 499, okunan 499, 25/25 sayfa (son sayfa)",
+    "497 indirimli ürün güncellendi"
    ],
    "quality_warnings": [],
    "quality": {
