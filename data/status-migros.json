@@ -1,22 +1,23 @@
 {
- "updated": "2026-11-30T02:03:05+00:00",
- "started_at": "2026-11-30T01:58:46+00:00",
- "finished_at": "2026-11-30T02:03:05+00:00",
- "checked_at": "2026-11-30T02:03:05+00:00",
- "data_updated": "2026-11-30T02:03:05+00:00",
- "last_successful_data_at": "2026-11-30T02:03:05+00:00",
+ "updated": "2026-11-30T02:12:15+00:00",
+ "started_at": "2026-11-30T01:35:22+00:00",
+ "finished_at": "2026-11-30T02:12:15+00:00",
+ "checked_at": "2026-11-30T02:12:15+00:00",
+ "data_updated": "2026-11-30T02:12:15+00:00",
+ "last_successful_data_at": "2026-11-30T02:12:15+00:00",
  "market": "migros",
- "mode": "deals",
- "status": "tamam",
- "complete": true,
- "partial": false,
- "found": 2289,
+ "mode": "full",
+ "status": "durduruldu: 1 kategori sayfası boş döndü (icecek-c-6 s.17); okunan ürünler kısmi olarak yayımlanır",
+ "complete": false,
+ "partial": true,
+ "found": 15861,
  "total": 19612,
- "seconds": 259,
+ "seconds": 2214,
  "notes": [
-  "money-indirimli-market-urunleri-dt-5: 72/72 sayfa",
-  "coklu-indirim-kampanyalari-ve-hediyeli-urunler-dt-1: 5/5 sayfa",
-  "2289 indirimli ürün güncellendi"
+  "icecek-c-6: sayfa 17 boş döndü, atlanıp devam edildi",
+  "kategori ağacından 25 üst kategori okundu; 19 üst kategori tarandı",
+  "yeni sonuç eksik (15861 ürün), eski veri (19612 ürün) korundu",
+  "kısmi yayım: 15861 ürünün fiyatı güncellendi, kalan 3751 ürün önceki doğrulamasıyla korundu"
  ],
  "quality": {
   "category_count": 19,
@@ -46,20 +47,23 @@
    "Kitap, Kırtasiye, Oyuncak": 2324
   }
  },
- "quality_warnings": [],
+ "quality_warnings": [
+  "Tarama başarılı değil: durduruldu: 1 kategori sayfası boş döndü (icecek-c-6 s.17); okunan ürünler kısmi olarak yayımlanır",
+  "Ürün sayısı önceki veri setine göre belirgin düştü: 15861/19612"
+ ],
  "traffic": {
   "www.migros.com.tr": {
-   "requests": 77,
+   "requests": 638,
    "retries": 0,
-   "megabytes": 1.3,
+   "megabytes": 7.7,
    "errors": 0
   }
  },
  "errors": [],
- "run_id": "46338023388",
- "collected_products": 2289,
+ "run_id": "46335754923",
+ "collected_products": 15861,
  "total_products": 19612,
- "discounted_products": 2272,
+ "discounted_products": 2239,
  "invalid_products": 0,
  "data_quality": {
   "missing_id": 0,
@@ -70,7 +74,7 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 259,
+ "duration_seconds": 2214,
  "last_attempt_by_mode": {
   "deals": {
    "checked_at": "2026-11-30T02:03:05+00:00",
@@ -125,25 +129,23 @@
    }
   },
   "full": {
-   "checked_at": "2026-11-29T12:41:58+00:00",
-   "status": "durduruldu: 3 kategori sayfası boş döndü (sut-kahvaltilik-c-4 s.17, deterjan-temizlik-c-7 s.18, kisisel-bakim-kozmetik-saglik-c-8 s.6); okunan ürünler kısmi olarak yayımlanır",
+   "checked_at": "2026-11-30T02:12:15+00:00",
+   "status": "durduruldu: 1 kategori sayfası boş döndü (icecek-c-6 s.17); okunan ürünler kısmi olarak yayımlanır",
    "complete": false,
-   "found": 15792,
+   "found": 15861,
    "total": 19612,
-   "seconds": 2379,
-   "data_updated": "2026-11-29T12:41:58+00:00",
+   "seconds": 2214,
+   "data_updated": "2026-11-30T02:12:15+00:00",
    "errors": [],
    "notes": [
-    "sut-kahvaltilik-c-4: sayfa 17 boş döndü, atlanıp devam edildi",
-    "deterjan-temizlik-c-7: sayfa 18 boş döndü, atlanıp devam edildi",
-    "kisisel-bakim-kozmetik-saglik-c-8: sayfa 6 boş döndü, atlanıp devam edildi",
+    "icecek-c-6: sayfa 17 boş döndü, atlanıp devam edildi",
     "kategori ağacından 25 üst kategori okundu; 19 üst kategori tarandı",
-    "yeni sonuç eksik (15792 ürün), eski veri (19607 ürün) korundu",
-    "kısmi yayım: 15792 ürünün fiyatı güncellendi, kalan 3820 ürün önceki doğrulamasıyla korundu"
+    "yeni sonuç eksik (15861 ürün), eski veri (19612 ürün) korundu",
+    "kısmi yayım: 15861 ürünün fiyatı güncellendi, kalan 3751 ürün önceki doğrulamasıyla korundu"
    ],
    "quality_warnings": [
-    "Tarama başarılı değil: durduruldu: 3 kategori sayfası boş döndü (sut-kahvaltilik-c-4 s.17, deterjan-temizlik-c-7 s.18, kisisel-bakim-kozmetik-saglik-c-8 s.6); okunan ürünler kısmi olarak yayımlanır",
-    "Ürün sayısı önceki veri setine göre belirgin düştü: 15792/19607"
+    "Tarama başarılı değil: durduruldu: 1 kategori sayfası boş döndü (icecek-c-6 s.17); okunan ürünler kısmi olarak yayımlanır",
+    "Ürün sayısı önceki veri setine göre belirgin düştü: 15861/19612"
    ],
    "quality": {
     "category_count": 19,
@@ -175,9 +177,9 @@
    },
    "traffic": {
     "www.migros.com.tr": {
-     "requests": 651,
+     "requests": 638,
      "retries": 0,
-     "megabytes": 7.9,
+     "megabytes": 7.7,
      "errors": 0
     }
    }
