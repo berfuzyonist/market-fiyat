@@ -1,23 +1,22 @@
 {
- "updated": "2026-11-30T02:12:15+00:00",
- "started_at": "2026-11-30T01:35:22+00:00",
- "finished_at": "2026-11-30T02:12:15+00:00",
- "checked_at": "2026-11-30T02:12:15+00:00",
- "data_updated": "2026-11-30T02:12:15+00:00",
- "last_successful_data_at": "2026-11-30T02:12:15+00:00",
+ "updated": "2026-11-30T03:45:49+00:00",
+ "started_at": "2026-11-30T03:41:35+00:00",
+ "finished_at": "2026-11-30T03:45:49+00:00",
+ "checked_at": "2026-11-30T03:45:49+00:00",
+ "data_updated": "2026-11-30T03:45:49+00:00",
+ "last_successful_data_at": "2026-11-30T03:45:49+00:00",
  "market": "migros",
- "mode": "full",
- "status": "durduruldu: 1 kategori sayfası boş döndü (icecek-c-6 s.17); okunan ürünler kısmi olarak yayımlanır",
- "complete": false,
- "partial": true,
- "found": 15861,
+ "mode": "deals",
+ "status": "tamam",
+ "complete": true,
+ "partial": false,
+ "found": 2289,
  "total": 19612,
- "seconds": 2214,
+ "seconds": 253,
  "notes": [
-  "icecek-c-6: sayfa 17 boş döndü, atlanıp devam edildi",
-  "kategori ağacından 25 üst kategori okundu; 19 üst kategori tarandı",
-  "yeni sonuç eksik (15861 ürün), eski veri (19612 ürün) korundu",
-  "kısmi yayım: 15861 ürünün fiyatı güncellendi, kalan 3751 ürün önceki doğrulamasıyla korundu"
+  "money-indirimli-market-urunleri-dt-5: 72/72 sayfa",
+  "coklu-indirim-kampanyalari-ve-hediyeli-urunler-dt-1: 5/5 sayfa",
+  "2289 indirimli ürün güncellendi"
  ],
  "quality": {
   "category_count": 19,
@@ -47,21 +46,18 @@
    "Kitap, Kırtasiye, Oyuncak": 2324
   }
  },
- "quality_warnings": [
-  "Tarama başarılı değil: durduruldu: 1 kategori sayfası boş döndü (icecek-c-6 s.17); okunan ürünler kısmi olarak yayımlanır",
-  "Ürün sayısı önceki veri setine göre belirgin düştü: 15861/19612"
- ],
+ "quality_warnings": [],
  "traffic": {
   "www.migros.com.tr": {
-   "requests": 638,
+   "requests": 77,
    "retries": 0,
-   "megabytes": 7.7,
+   "megabytes": 1.3,
    "errors": 0
   }
  },
  "errors": [],
- "run_id": "46335754923",
- "collected_products": 15861,
+ "run_id": "46348638371",
+ "collected_products": 2289,
  "total_products": 19612,
  "discounted_products": 2239,
  "invalid_products": 0,
@@ -74,16 +70,16 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 2214,
+ "duration_seconds": 253,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-11-30T02:03:05+00:00",
+   "checked_at": "2026-11-30T03:45:49+00:00",
    "status": "tamam",
    "complete": true,
    "found": 2289,
    "total": 19612,
-   "seconds": 259,
-   "data_updated": "2026-11-30T02:03:05+00:00",
+   "seconds": 253,
+   "data_updated": "2026-11-30T03:45:49+00:00",
    "errors": [],
    "notes": [
     "money-indirimli-market-urunleri-dt-5: 72/72 sayfa",
