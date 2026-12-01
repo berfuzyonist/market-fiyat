@@ -1,29 +1,29 @@
 {
- "updated": "2026-12-01T06:23:48+00:00",
- "started_at": "2026-12-01T06:21:59+00:00",
- "finished_at": "2026-12-01T06:23:48+00:00",
- "checked_at": "2026-12-01T06:23:48+00:00",
- "data_updated": "2026-12-01T06:23:48+00:00",
- "last_successful_data_at": "2026-12-01T06:23:48+00:00",
+ "updated": "2026-12-01T09:09:51+00:00",
+ "started_at": "2026-12-01T09:08:03+00:00",
+ "finished_at": "2026-12-01T09:09:51+00:00",
+ "checked_at": "2026-12-01T09:09:51+00:00",
+ "data_updated": "2026-12-01T09:09:51+00:00",
+ "last_successful_data_at": "2026-12-01T09:09:51+00:00",
  "market": "sok",
  "mode": "deals",
  "status": "tamam",
  "complete": true,
  "partial": false,
- "found": 442,
- "total": 3085,
+ "found": 455,
+ "total": 3096,
  "seconds": 108,
  "notes": [
-  "kampanyalar: 84 ürün",
-  "indirimli-urunler-cms-pl1: sitede 446, okunan 446, 23/23 sayfa (son sayfa)",
-  "442 indirimli ürün güncellendi"
+  "kampanyalar: 90 ürün",
+  "indirimli-urunler-cms-pl1: sitede 458, okunan 458, 23/23 sayfa (son sayfa)",
+  "455 indirimli ürün güncellendi"
  ],
  "quality": {
-  "category_count": 21,
+  "category_count": 22,
   "empty_category_count": 0,
   "campaign_date_category_count": 0,
-  "other_count": 10,
-  "other_ratio": 0.0032,
+  "other_count": 16,
+  "other_ratio": 0.0052,
   "category_counts": {
    "İçecek": 219,
    "Anne - Bebek & Çocuk": 243,
@@ -32,20 +32,21 @@
    "Ev & Yaşam": 312,
    "Elektronik": 47,
    "Yemeklik Malzemeler": 280,
-   "Kişisel Bakım & Kozmetik": 423,
-   "Ekmek & Pastane": 59,
+   "Kişisel Bakım & Kozmetik": 425,
+   "Ekmek & Pastane": 61,
    "Kahvaltılık": 157,
    "Temizlik": 211,
    "Et & Tavuk & Şarküteri": 57,
    "Süt & Süt Ürünleri": 169,
    "Kağıt Ürünleri": 59,
    "Evcil Dostlar": 43,
-   "Diğer": 10,
+   "Diğer": 16,
    "Giyim & Aksesuar": 53,
    "Meyve & Sebze": 50,
    "Dondurma": 85,
    "Anne & Bebek": 1,
-   "Ev & Mutfak": 1
+   "Ev & Mutfak": 1,
+   "Evcil Hayvan": 1
   }
  },
  "quality_warnings": [],
@@ -53,15 +54,15 @@
   "www.sokmarket.com.tr": {
    "requests": 24,
    "retries": 0,
-   "megabytes": 13.5,
+   "megabytes": 13.6,
    "errors": 0
   }
  },
  "errors": [],
- "run_id": "46589850377",
- "collected_products": 442,
- "total_products": 3085,
- "discounted_products": 446,
+ "run_id": "46613444114",
+ "collected_products": 455,
+ "total_products": 3096,
+ "discounted_products": 460,
  "invalid_products": 0,
  "data_quality": {
   "missing_id": 0,
@@ -75,26 +76,26 @@
  "duration_seconds": 108,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-12-01T06:23:48+00:00",
+   "checked_at": "2026-12-01T09:09:51+00:00",
    "status": "tamam",
    "complete": true,
-   "found": 442,
-   "total": 3085,
+   "found": 455,
+   "total": 3096,
    "seconds": 108,
-   "data_updated": "2026-12-01T06:23:48+00:00",
+   "data_updated": "2026-12-01T09:09:51+00:00",
    "errors": [],
    "notes": [
-    "kampanyalar: 84 ürün",
-    "indirimli-urunler-cms-pl1: sitede 446, okunan 446, 23/23 sayfa (son sayfa)",
-    "442 indirimli ürün güncellendi"
+    "kampanyalar: 90 ürün",
+    "indirimli-urunler-cms-pl1: sitede 458, okunan 458, 23/23 sayfa (son sayfa)",
+    "455 indirimli ürün güncellendi"
    ],
    "quality_warnings": [],
    "quality": {
-    "category_count": 21,
+    "category_count": 22,
     "empty_category_count": 0,
     "campaign_date_category_count": 0,
-    "other_count": 10,
-    "other_ratio": 0.0032,
+    "other_count": 16,
+    "other_ratio": 0.0052,
     "category_counts": {
      "İçecek": 219,
      "Anne - Bebek & Çocuk": 243,
@@ -103,27 +104,28 @@
      "Ev & Yaşam": 312,
      "Elektronik": 47,
      "Yemeklik Malzemeler": 280,
-     "Kişisel Bakım & Kozmetik": 423,
-     "Ekmek & Pastane": 59,
+     "Kişisel Bakım & Kozmetik": 425,
+     "Ekmek & Pastane": 61,
      "Kahvaltılık": 157,
      "Temizlik": 211,
      "Et & Tavuk & Şarküteri": 57,
      "Süt & Süt Ürünleri": 169,
      "Kağıt Ürünleri": 59,
      "Evcil Dostlar": 43,
-     "Diğer": 10,
+     "Diğer": 16,
      "Giyim & Aksesuar": 53,
      "Meyve & Sebze": 50,
      "Dondurma": 85,
      "Anne & Bebek": 1,
-     "Ev & Mutfak": 1
+     "Ev & Mutfak": 1,
+     "Evcil Hayvan": 1
     }
    },
    "traffic": {
     "www.sokmarket.com.tr": {
      "requests": 24,
      "retries": 0,
-     "megabytes": 13.5,
+     "megabytes": 13.6,
      "errors": 0
     }
    }
