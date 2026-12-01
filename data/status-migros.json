@@ -1,22 +1,24 @@
 {
- "updated": "2026-12-01T11:50:06+00:00",
- "started_at": "2026-12-01T11:46:46+00:00",
- "finished_at": "2026-12-01T11:50:06+00:00",
- "checked_at": "2026-12-01T11:50:06+00:00",
- "data_updated": "2026-12-01T11:50:06+00:00",
- "last_successful_data_at": "2026-12-01T11:50:06+00:00",
+ "updated": "2026-12-01T14:01:24+00:00",
+ "started_at": "2026-12-01T13:23:16+00:00",
+ "finished_at": "2026-12-01T14:01:24+00:00",
+ "checked_at": "2026-12-01T14:01:24+00:00",
+ "data_updated": "2026-12-01T14:01:24+00:00",
+ "last_successful_data_at": "2026-12-01T14:01:24+00:00",
  "market": "migros",
- "mode": "deals",
- "status": "tamam",
- "complete": true,
- "partial": false,
- "found": 1789,
- "total": 19702,
- "seconds": 200,
+ "mode": "full",
+ "status": "durduruldu: 2 kategori sayfası boş döndü (ev-yasam-c-a s.96, atistirmalik-c-113fb s.60); okunan ürünler kısmi olarak yayımlanır",
+ "complete": false,
+ "partial": true,
+ "found": 15979,
+ "total": 19719,
+ "seconds": 2289,
  "notes": [
-  "money-indirimli-market-urunleri-dt-5: 56/56 sayfa",
-  "coklu-indirim-kampanyalari-ve-hediyeli-urunler-dt-1: 4/4 sayfa",
-  "1789 indirimli ürün güncellendi"
+  "ev-yasam-c-a: sayfa 96 boş döndü, atlanıp devam edildi",
+  "atistirmalik-c-113fb: sayfa 60 boş döndü, kategorinin kalanı atlandı",
+  "kategori ağacından 25 üst kategori okundu; 19 üst kategori tarandı",
+  "yeni sonuç eksik (15979 ürün), eski veri (19702 ürün) korundu",
+  "kısmi yayım: 15979 ürünün fiyatı güncellendi, kalan 3740 ürün önceki doğrulamasıyla korundu"
  ],
  "quality": {
   "category_count": 19,
@@ -26,39 +28,42 @@
   "other_ratio": 0.0,
   "category_counts": {
    "Temel Gıda": 1615,
-   "Süt, Kahvaltılık": 1514,
+   "Süt, Kahvaltılık": 1517,
    "Atıştırmalık": 2041,
    "İçecek": 1348,
-   "Fırın, Pastane": 335,
+   "Fırın, Pastane": 336,
    "Kişisel Bakım, Kozmetik, Sağlık": 2798,
-   "Et, Tavuk, Balık": 627,
+   "Et, Tavuk, Balık": 628,
    "Hazır Yemek, Meze": 296,
    "Bebek": 348,
-   "Dondurma": 208,
-   "Dondurulmuş Gıda": 214,
+   "Dondurma": 209,
+   "Dondurulmuş Gıda": 215,
    "Evcil Hayvan": 260,
-   "Meyve, Sebze": 256,
-   "Çiçek": 55,
+   "Meyve, Sebze": 261,
+   "Çiçek": 56,
    "Ev, Yaşam": 3708,
    "Deterjan, Temizlik": 1087,
    "Kağıt, Islak Mendil": 144,
-   "Elektronik": 491,
-   "Kitap, Kırtasiye, Oyuncak": 2357
+   "Elektronik": 493,
+   "Kitap, Kırtasiye, Oyuncak": 2359
   }
  },
- "quality_warnings": [],
+ "quality_warnings": [
+  "Tarama başarılı değil: durduruldu: 2 kategori sayfası boş döndü (ev-yasam-c-a s.96, atistirmalik-c-113fb s.60); okunan ürünler kısmi olarak yayımlanır",
+  "Ürün sayısı önceki veri setine göre belirgin düştü: 15979/19702"
+ ],
  "traffic": {
   "www.migros.com.tr": {
-   "requests": 60,
+   "requests": 636,
    "retries": 0,
-   "megabytes": 1.0,
+   "megabytes": 7.6,
    "errors": 0
   }
  },
  "errors": [],
- "run_id": "46639697630",
- "collected_products": 1789,
- "total_products": 19702,
+ "run_id": "46655760903",
+ "collected_products": 15979,
+ "total_products": 19719,
  "discounted_products": 1683,
  "invalid_products": 0,
  "data_quality": {
@@ -70,7 +75,7 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 200,
+ "duration_seconds": 2289,
  "last_attempt_by_mode": {
   "deals": {
    "checked_at": "2026-12-01T11:50:06+00:00",
@@ -125,19 +130,24 @@
    }
   },
   "full": {
-   "checked_at": "2026-12-01T02:37:58+00:00",
-   "status": "tamam",
-   "complete": true,
-   "found": 15990,
-   "total": 15990,
-   "seconds": 2045,
-   "data_updated": "2026-12-01T02:37:58+00:00",
+   "checked_at": "2026-12-01T14:01:24+00:00",
+   "status": "durduruldu: 2 kategori sayfası boş döndü (ev-yasam-c-a s.96, atistirmalik-c-113fb s.60); okunan ürünler kısmi olarak yayımlanır",
+   "complete": false,
+   "found": 15979,
+   "total": 19719,
+   "seconds": 2289,
+   "data_updated": "2026-12-01T14:01:24+00:00",
    "errors": [],
    "notes": [
-    "kategori ağacından 25 üst kategori okundu; 19 üst kategori tarandı"
+    "ev-yasam-c-a: sayfa 96 boş döndü, atlanıp devam edildi",
+    "atistirmalik-c-113fb: sayfa 60 boş döndü, kategorinin kalanı atlandı",
+    "kategori ağacından 25 üst kategori okundu; 19 üst kategori tarandı",
+    "yeni sonuç eksik (15979 ürün), eski veri (19702 ürün) korundu",
+    "kısmi yayım: 15979 ürünün fiyatı güncellendi, kalan 3740 ürün önceki doğrulamasıyla korundu"
    ],
    "quality_warnings": [
-    "Ürün sayısı önceki veri setine göre belirgin düştü: 15990/19613"
+    "Tarama başarılı değil: durduruldu: 2 kategori sayfası boş döndü (ev-yasam-c-a s.96, atistirmalik-c-113fb s.60); okunan ürünler kısmi olarak yayımlanır",
+    "Ürün sayısı önceki veri setine göre belirgin düştü: 15979/19702"
    ],
    "quality": {
     "category_count": 19,
@@ -146,30 +156,30 @@
     "other_count": 0,
     "other_ratio": 0.0,
     "category_counts": {
-     "Meyve, Sebze": 182,
-     "Et, Tavuk, Balık": 507,
-     "Süt, Kahvaltılık": 1334,
-     "Temel Gıda": 1388,
-     "İçecek": 1139,
-     "Kağıt, Islak Mendil": 136,
-     "Deterjan, Temizlik": 906,
-     "Kişisel Bakım, Kozmetik, Sağlık": 2135,
-     "Bebek": 302,
-     "Ev, Yaşam": 2901,
-     "Çiçek": 40,
-     "Atıştırmalık": 1535,
-     "Fırın, Pastane": 292,
-     "Dondurma": 201,
-     "Hazır Yemek, Meze": 276,
-     "Dondurulmuş Gıda": 202,
-     "Kitap, Kırtasiye, Oyuncak": 1930,
-     "Evcil Hayvan": 236,
-     "Elektronik": 348
+     "Temel Gıda": 1615,
+     "Süt, Kahvaltılık": 1517,
+     "Atıştırmalık": 2041,
+     "İçecek": 1348,
+     "Fırın, Pastane": 336,
+     "Kişisel Bakım, Kozmetik, Sağlık": 2798,
+     "Et, Tavuk, Balık": 628,
+     "Hazır Yemek, Meze": 296,
+     "Bebek": 348,
+     "Dondurma": 209,
+     "Dondurulmuş Gıda": 215,
+     "Evcil Hayvan": 260,
+     "Meyve, Sebze": 261,
+     "Çiçek": 56,
+     "Ev, Yaşam": 3708,
+     "Deterjan, Temizlik": 1087,
+     "Kağıt, Islak Mendil": 144,
+     "Elektronik": 493,
+     "Kitap, Kırtasiye, Oyuncak": 2359
     }
    },
    "traffic": {
     "www.migros.com.tr": {
-     "requests": 633,
+     "requests": 636,
      "retries": 0,
      "megabytes": 7.6,
      "errors": 0
