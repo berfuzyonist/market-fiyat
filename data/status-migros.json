@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-02T10:05:21+00:00",
- "started_at": "2026-12-02T10:05:13+00:00",
- "finished_at": "2026-12-02T10:05:21+00:00",
- "checked_at": "2026-12-02T10:05:21+00:00",
+ "updated": "2026-12-02T12:43:25+00:00",
+ "started_at": "2026-12-02T12:43:18+00:00",
+ "finished_at": "2026-12-02T12:43:25+00:00",
+ "checked_at": "2026-12-02T12:43:25+00:00",
  "data_updated": "2026-12-02T06:48:00+00:00",
  "last_successful_data_at": "2026-12-02T06:48:00+00:00",
  "market": "migros",
@@ -12,7 +12,7 @@
  "partial": false,
  "found": 0,
  "total": 19725,
- "seconds": 8,
+ "seconds": 7,
  "notes": [
   "0 indirimli ürün güncellendi"
  ],
@@ -63,7 +63,7 @@
    "detail": ""
   }
  ],
- "run_id": "46857516797",
+ "run_id": "46883904786",
  "collected_products": 0,
  "total_products": 19725,
  "discounted_products": 1747,
@@ -77,15 +77,15 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 8,
+ "duration_seconds": 7,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-12-02T10:05:21+00:00",
+   "checked_at": "2026-12-02T12:43:25+00:00",
    "status": "durduruldu: www.migros.com.tr: durum 403",
    "complete": false,
    "found": 0,
    "total": 19725,
-   "seconds": 8,
+   "seconds": 7,
    "data_updated": "2026-12-02T06:48:00+00:00",
    "errors": [
     {
