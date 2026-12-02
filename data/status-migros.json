@@ -1,20 +1,23 @@
 {
- "updated": "2026-12-02T01:14:15+00:00",
- "started_at": "2026-12-02T01:14:07+00:00",
- "finished_at": "2026-12-02T01:14:15+00:00",
- "checked_at": "2026-12-02T01:14:15+00:00",
- "data_updated": "2026-12-01T23:22:35+00:00",
- "last_successful_data_at": "2026-12-01T23:22:35+00:00",
+ "updated": "2026-12-02T03:04:51+00:00",
+ "started_at": "2026-12-02T02:28:26+00:00",
+ "finished_at": "2026-12-02T03:04:51+00:00",
+ "checked_at": "2026-12-02T03:04:51+00:00",
+ "data_updated": "2026-12-02T03:04:51+00:00",
+ "last_successful_data_at": "2026-12-02T03:04:51+00:00",
  "market": "migros",
- "mode": "deals",
- "status": "durduruldu: www.migros.com.tr: durum 403",
+ "mode": "full",
+ "status": "durduruldu: 1 kategori sayfası boş döndü (sut-kahvaltilik-c-4 s.24); okunan ürünler kısmi olarak yayımlanır",
  "complete": false,
- "partial": false,
- "found": 0,
- "total": 19719,
- "seconds": 7,
+ "partial": true,
+ "found": 15803,
+ "total": 19724,
+ "seconds": 2185,
  "notes": [
-  "0 indirimli ürün güncellendi"
+  "sut-kahvaltilik-c-4: sayfa 24 boş döndü, atlanıp devam edildi",
+  "kategori ağacından 25 üst kategori okundu; 19 üst kategori tarandı",
+  "yeni sonuç eksik (15803 ürün), eski veri (19719 ürün) korundu",
+  "kısmi yayım: 15803 ürünün fiyatı güncellendi, kalan 3921 ürün önceki doğrulamasıyla korundu"
  ],
  "quality": {
   "category_count": 19,
@@ -24,7 +27,7 @@
   "other_ratio": 0.0,
   "category_counts": {
    "Temel Gıda": 1615,
-   "Süt, Kahvaltılık": 1517,
+   "Süt, Kahvaltılık": 1522,
    "Atıştırmalık": 2041,
    "İçecek": 1348,
    "Fırın, Pastane": 336,
@@ -45,28 +48,22 @@
   }
  },
  "quality_warnings": [
-  "Tarama başarılı değil: durduruldu: www.migros.com.tr: durum 403",
-  "HTTP 403: erişim sınırı/engeli; tarama durduruldu"
+  "Tarama başarılı değil: durduruldu: 1 kategori sayfası boş döndü (sut-kahvaltilik-c-4 s.24); okunan ürünler kısmi olarak yayımlanır",
+  "Ürün sayısı önceki veri setine göre belirgin düştü: 15803/19719"
  ],
  "traffic": {
   "www.migros.com.tr": {
-   "requests": 1,
+   "requests": 634,
    "retries": 0,
-   "megabytes": 0.0,
-   "errors": 1
+   "megabytes": 7.6,
+   "errors": 0
   }
  },
- "errors": [
-  {
-   "url": "https://www.migros.com.tr/rest/search/screens/money-indirimli-market-urunleri-dt-5?sayfa=1",
-   "status": 403,
-   "detail": ""
-  }
- ],
- "run_id": "46785529010",
- "collected_products": 0,
- "total_products": 19719,
- "discounted_products": 1743,
+ "errors": [],
+ "run_id": "46795286849",
+ "collected_products": 15803,
+ "total_products": 19724,
+ "discounted_products": 1735,
  "invalid_products": 0,
  "data_quality": {
   "missing_id": 0,
@@ -77,7 +74,7 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 7,
+ "duration_seconds": 2185,
  "last_attempt_by_mode": {
   "deals": {
    "checked_at": "2026-12-02T01:14:15+00:00",
@@ -139,24 +136,23 @@
    }
   },
   "full": {
-   "checked_at": "2026-12-01T14:01:24+00:00",
-   "status": "durduruldu: 2 kategori sayfası boş döndü (ev-yasam-c-a s.96, atistirmalik-c-113fb s.60); okunan ürünler kısmi olarak yayımlanır",
+   "checked_at": "2026-12-02T03:04:51+00:00",
+   "status": "durduruldu: 1 kategori sayfası boş döndü (sut-kahvaltilik-c-4 s.24); okunan ürünler kısmi olarak yayımlanır",
    "complete": false,
-   "found": 15979,
-   "total": 19719,
-   "seconds": 2289,
-   "data_updated": "2026-12-01T14:01:24+00:00",
+   "found": 15803,
+   "total": 19724,
+   "seconds": 2185,
+   "data_updated": "2026-12-02T03:04:51+00:00",
    "errors": [],
    "notes": [
-    "ev-yasam-c-a: sayfa 96 boş döndü, atlanıp devam edildi",
-    "atistirmalik-c-113fb: sayfa 60 boş döndü, kategorinin kalanı atlandı",
+    "sut-kahvaltilik-c-4: sayfa 24 boş döndü, atlanıp devam edildi",
     "kategori ağacından 25 üst kategori okundu; 19 üst kategori tarandı",
-    "yeni sonuç eksik (15979 ürün), eski veri (19702 ürün) korundu",
-    "kısmi yayım: 15979 ürünün fiyatı güncellendi, kalan 3740 ürün önceki doğrulamasıyla korundu"
+    "yeni sonuç eksik (15803 ürün), eski veri (19719 ürün) korundu",
+    "kısmi yayım: 15803 ürünün fiyatı güncellendi, kalan 3921 ürün önceki doğrulamasıyla korundu"
    ],
    "quality_warnings": [
-    "Tarama başarılı değil: durduruldu: 2 kategori sayfası boş döndü (ev-yasam-c-a s.96, atistirmalik-c-113fb s.60); okunan ürünler kısmi olarak yayımlanır",
-    "Ürün sayısı önceki veri setine göre belirgin düştü: 15979/19702"
+    "Tarama başarılı değil: durduruldu: 1 kategori sayfası boş döndü (sut-kahvaltilik-c-4 s.24); okunan ürünler kısmi olarak yayımlanır",
+    "Ürün sayısı önceki veri setine göre belirgin düştü: 15803/19719"
    ],
    "quality": {
     "category_count": 19,
@@ -166,7 +162,7 @@
     "other_ratio": 0.0,
     "category_counts": {
      "Temel Gıda": 1615,
-     "Süt, Kahvaltılık": 1517,
+     "Süt, Kahvaltılık": 1522,
      "Atıştırmalık": 2041,
      "İçecek": 1348,
      "Fırın, Pastane": 336,
@@ -188,7 +184,7 @@
    },
    "traffic": {
     "www.migros.com.tr": {
-     "requests": 636,
+     "requests": 634,
      "retries": 0,
      "megabytes": 7.6,
      "errors": 0
