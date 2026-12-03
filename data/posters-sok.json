@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T16:48:19+00:00",
+ "updated": "2026-12-03T07:55:21+00:00",
  "market": "sok",
  "items": [
   {
@@ -739,20 +739,6 @@
    "image": "https://images.ceptesok.com/promotion-assets/sub-folder/cc4db898-524b-4348-8035-74ea8eb0a2b8.jpg",
    "thumb": "",
    "url": "https://www.sokmarket.com.tr/50-tl-ve-uzeri-alisveriste-129-00-tl-prm-eac0815c-f546-4d0d-9767-c0f7bb29f4df"
-  },
-  {
-   "market": "sok",
-   "id": "sok:fc53045a-235a-49de-8f82-434c621a4415",
-   "title": "50TLTORKUHELVA75TL",
-   "ids": [
-    "sok:868",
-    "sok:592"
-   ],
-   "group": "Kampanya",
-   "label": "Stoklarla sınırlıdır.",
-   "image": "https://images.ceptesok.com/promotion-assets/sub-folder/b94533f6-8eea-423b-b645-b3db3e8dee15.jpg",
-   "thumb": "",
-   "url": "https://www.sokmarket.com.tr/50-tl-ve-uzeri-alisveriste-75-00-tl-prm-fc53045a-235a-49de-8f82-434c621a4415"
   }
  ]
 }
