@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-03T19:59:48+00:00",
- "started_at": "2026-12-03T19:58:15+00:00",
- "finished_at": "2026-12-03T19:59:48+00:00",
- "checked_at": "2026-12-03T19:59:48+00:00",
- "data_updated": "2026-12-03T19:59:48+00:00",
- "last_successful_data_at": "2026-12-03T19:59:48+00:00",
+ "updated": "2026-12-03T21:58:27+00:00",
+ "started_at": "2026-12-03T21:56:57+00:00",
+ "finished_at": "2026-12-03T21:58:27+00:00",
+ "checked_at": "2026-12-03T21:58:27+00:00",
+ "data_updated": "2026-12-03T21:58:27+00:00",
+ "last_successful_data_at": "2026-12-03T21:58:27+00:00",
  "market": "sok",
  "mode": "deals",
  "status": "tamam",
  "complete": true,
  "partial": false,
- "found": 386,
+ "found": 384,
  "total": 3180,
- "seconds": 92,
+ "seconds": 90,
  "notes": [
-  "kampanyalar: 86 ürün",
+  "kampanyalar: 85 ürün",
   "indirimli-urunler-cms-pl1: sitede 388, okunan 388, 20/20 sayfa (son sayfa)",
-  "386 indirimli ürün güncellendi"
+  "384 indirimli ürün güncellendi"
  ],
  "quality": {
   "category_count": 21,
@@ -58,8 +58,8 @@
   }
  },
  "errors": [],
- "run_id": "47190794953",
- "collected_products": 386,
+ "run_id": "47212080386",
+ "collected_products": 384,
  "total_products": 3180,
  "discounted_products": 389,
  "invalid_products": 0,
@@ -72,21 +72,21 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 92,
+ "duration_seconds": 90,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-12-03T19:59:48+00:00",
+   "checked_at": "2026-12-03T21:58:27+00:00",
    "status": "tamam",
    "complete": true,
-   "found": 386,
+   "found": 384,
    "total": 3180,
-   "seconds": 92,
-   "data_updated": "2026-12-03T19:59:48+00:00",
+   "seconds": 90,
+   "data_updated": "2026-12-03T21:58:27+00:00",
    "errors": [],
    "notes": [
-    "kampanyalar: 86 ürün",
+    "kampanyalar: 85 ürün",
     "indirimli-urunler-cms-pl1: sitede 388, okunan 388, 20/20 sayfa (son sayfa)",
-    "386 indirimli ürün güncellendi"
+    "384 indirimli ürün güncellendi"
    ],
    "quality_warnings": [],
    "quality": {
