@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T06:40:51+00:00",
+ "updated": "2026-12-04T09:50:21+00:00",
  "market": "bim",
  "items": [
   {
@@ -334,12 +334,22 @@
   },
   {
    "market": "bim",
+   "id": "bim:1731:0",
+   "title": "BİM İndirim · 04-07 Aralık",
+   "group": "İndirim",
+   "label": "04-07 Aralık",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/7c23ed41-b416-4151-aeba-94019bd21b7c.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_7c23ed41-b416-4151-aeba-94019bd21b7c.jpg",
+   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
+  },
+  {
+   "market": "bim",
    "id": "bim:1730:0",
    "title": "BİM İndirim · 04-31 Aralık",
    "group": "İndirim",
    "label": "04-31 Aralık",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/ba336ef7-945b-4f3a-a718-2cf85df91997.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_ba336ef7-945b-4f3a-a718-2cf85df91997.jpg",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/0b5a6d51-1a0b-4442-85fd-5092769b9231.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_0b5a6d51-1a0b-4442-85fd-5092769b9231.jpg",
    "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
   },
   {
@@ -348,18 +358,8 @@
    "title": "BİM İndirim · 04-31 Aralık",
    "group": "İndirim",
    "label": "04-31 Aralık",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/47a09d1e-3552-498a-98cc-41744ee83708.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_47a09d1e-3552-498a-98cc-41744ee83708.jpg",
-   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
-  },
-  {
-   "market": "bim",
-   "id": "bim:1731:0",
-   "title": "BİM İndirim · 04-07 Aralık",
-   "group": "İndirim",
-   "label": "04-07 Aralık",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/7c23ed41-b416-4151-aeba-94019bd21b7c.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_7c23ed41-b416-4151-aeba-94019bd21b7c.jpg",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/c398df4f-a5a7-45b1-92b6-4eb32d536671.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_c398df4f-a5a7-45b1-92b6-4eb32d536671.jpg",
    "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
   },
   {

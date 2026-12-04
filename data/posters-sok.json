@@ -1,7 +1,21 @@
 {
- "updated": "2026-12-04T06:42:55+00:00",
+ "updated": "2026-12-04T09:52:25+00:00",
  "market": "sok",
  "items": [
+  {
+   "market": "sok",
+   "id": "sok:2b9ea889-ea06-4615-8a98-1cff47e22059",
+   "title": "50 TL ve üzeri alışverişte 129.00 TL!",
+   "ids": [
+    "sok:3980",
+    "sok:397066"
+   ],
+   "group": "Kampanya",
+   "label": "Stoklarla sınırlıdır.",
+   "image": "https://images.ceptesok.com/promotion-assets/sub-folder/37ce71a9-3b0f-4306-ba35-85381900d2ce.jpg",
+   "thumb": "",
+   "url": "https://www.sokmarket.com.tr/50-tl-ve-uzeri-alisveriste-129-00-tl-prm-2b9ea889-ea06-4615-8a98-1cff47e22059"
+  },
   {
    "market": "sok",
    "id": "sok:64461b9d-05ff-42bb-ba32-a1d86dbe9fab",
@@ -97,6 +111,19 @@
    "image": "https://images.ceptesok.com/promotion-assets/sub-folder/9c97598c-5d49-4864-b626-4ae733a32398.jpg",
    "thumb": "",
    "url": "https://www.sokmarket.com.tr/50-tl-ve-uzeri-alisveriste-199-00-tl-prm-bfd95382-3c66-4046-8dfe-ec1bf7f8f4b2"
+  },
+  {
+   "market": "sok",
+   "id": "sok:26e55311-f769-4079-9d17-3e48b5895b53",
+   "title": "50 TL ve üzeri alışverişte 165.00 TL!",
+   "ids": [
+    "sok:870049"
+   ],
+   "group": "Kampanya",
+   "label": "Stoklarla sınırlıdır.",
+   "image": "https://images.ceptesok.com/promotion-assets/sub-folder/d8a0396c-6604-4978-9893-f6af39f42bf7.jpg",
+   "thumb": "",
+   "url": "https://www.sokmarket.com.tr/50-tl-ve-uzeri-alisveriste-165-00-tl-prm-26e55311-f769-4079-9d17-3e48b5895b53"
   },
   {
    "market": "sok",
@@ -560,20 +587,6 @@
    "image": "https://images.ceptesok.com/promotion-assets/sub-folder/11b2695d-d579-4e8e-a11d-ef3047c6cd7a.jpg",
    "thumb": "",
    "url": "https://www.sokmarket.com.tr/50-tl-ve-uzeri-alisveriste-149-00-tl-prm-9b2789b5-09d0-4e7c-8235-b4bbea881b42"
-  },
-  {
-   "market": "sok",
-   "id": "sok:6a1cbc53-ee08-4b89-9047-dba2222d2787",
-   "title": "50 TL ve üzeri alışverişte 85.00 TL!",
-   "ids": [
-    "sok:817026",
-    "sok:816106"
-   ],
-   "group": "Kampanya",
-   "label": "Stoklarla sınırlıdır.",
-   "image": "https://images.ceptesok.com/promotion-assets/sub-folder/30da285d-be79-4a79-9a86-04454d08662b.jpg",
-   "thumb": "",
-   "url": "https://www.sokmarket.com.tr/50-tl-ve-uzeri-alisveriste-85-00-tl-prm-6a1cbc53-ee08-4b89-9047-dba2222d2787"
   },
   {
    "market": "sok",
