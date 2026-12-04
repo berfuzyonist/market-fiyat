@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-04T05:17:49+00:00",
- "started_at": "2026-12-04T05:16:15+00:00",
- "finished_at": "2026-12-04T05:17:49+00:00",
- "checked_at": "2026-12-04T05:17:49+00:00",
- "data_updated": "2026-12-04T05:17:49+00:00",
- "last_successful_data_at": "2026-12-04T05:17:49+00:00",
+ "updated": "2026-12-04T06:38:25+00:00",
+ "started_at": "2026-12-04T06:36:45+00:00",
+ "finished_at": "2026-12-04T06:38:25+00:00",
+ "checked_at": "2026-12-04T06:38:25+00:00",
+ "data_updated": "2026-12-04T06:38:25+00:00",
+ "last_successful_data_at": "2026-12-04T06:38:25+00:00",
  "market": "sok",
  "mode": "deals",
  "status": "tamam",
  "complete": true,
  "partial": false,
- "found": 399,
- "total": 3180,
- "seconds": 94,
+ "found": 401,
+ "total": 3183,
+ "seconds": 100,
  "notes": [
   "kampanyalar: 85 ürün",
-  "indirimli-urunler-cms-pl1: sitede 400, okunan 400, 20/20 sayfa (son sayfa)",
-  "399 indirimli ürün güncellendi"
+  "indirimli-urunler-cms-pl1: sitede 403, okunan 403, 21/21 sayfa (son sayfa)",
+  "401 indirimli ürün güncellendi"
  ],
  "quality": {
   "category_count": 21,
@@ -32,7 +32,7 @@
    "Ev & Yaşam": 325,
    "Elektronik": 49,
    "Yemeklik Malzemeler": 282,
-   "Kişisel Bakım & Kozmetik": 435,
+   "Kişisel Bakım & Kozmetik": 438,
    "Ekmek & Pastane": 64,
    "Kahvaltılık": 163,
    "Temizlik": 217,
@@ -51,17 +51,17 @@
  "quality_warnings": [],
  "traffic": {
   "www.sokmarket.com.tr": {
-   "requests": 21,
+   "requests": 22,
    "retries": 0,
-   "megabytes": 11.8,
+   "megabytes": 12.4,
    "errors": 0
   }
  },
  "errors": [],
- "run_id": "47272605446",
- "collected_products": 399,
- "total_products": 3180,
- "discounted_products": 400,
+ "run_id": "47282656520",
+ "collected_products": 401,
+ "total_products": 3183,
+ "discounted_products": 403,
  "invalid_products": 0,
  "data_quality": {
   "missing_id": 0,
@@ -72,21 +72,21 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 94,
+ "duration_seconds": 100,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-12-04T05:17:49+00:00",
+   "checked_at": "2026-12-04T06:38:25+00:00",
    "status": "tamam",
    "complete": true,
-   "found": 399,
-   "total": 3180,
-   "seconds": 94,
-   "data_updated": "2026-12-04T05:17:49+00:00",
+   "found": 401,
+   "total": 3183,
+   "seconds": 100,
+   "data_updated": "2026-12-04T06:38:25+00:00",
    "errors": [],
    "notes": [
     "kampanyalar: 85 ürün",
-    "indirimli-urunler-cms-pl1: sitede 400, okunan 400, 20/20 sayfa (son sayfa)",
-    "399 indirimli ürün güncellendi"
+    "indirimli-urunler-cms-pl1: sitede 403, okunan 403, 21/21 sayfa (son sayfa)",
+    "401 indirimli ürün güncellendi"
    ],
    "quality_warnings": [],
    "quality": {
@@ -103,7 +103,7 @@
      "Ev & Yaşam": 325,
      "Elektronik": 49,
      "Yemeklik Malzemeler": 282,
-     "Kişisel Bakım & Kozmetik": 435,
+     "Kişisel Bakım & Kozmetik": 438,
      "Ekmek & Pastane": 64,
      "Kahvaltılık": 163,
      "Temizlik": 217,
@@ -121,9 +121,9 @@
    },
    "traffic": {
     "www.sokmarket.com.tr": {
-     "requests": 21,
+     "requests": 22,
      "retries": 0,
-     "megabytes": 11.8,
+     "megabytes": 12.4,
      "errors": 0
     }
    }
