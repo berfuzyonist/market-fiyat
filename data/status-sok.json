@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-04T12:09:53+00:00",
- "started_at": "2026-12-04T12:08:11+00:00",
- "finished_at": "2026-12-04T12:09:53+00:00",
- "checked_at": "2026-12-04T12:09:53+00:00",
- "data_updated": "2026-12-04T12:09:53+00:00",
- "last_successful_data_at": "2026-12-04T12:09:53+00:00",
+ "updated": "2026-12-04T13:54:19+00:00",
+ "started_at": "2026-12-04T13:52:45+00:00",
+ "finished_at": "2026-12-04T13:54:19+00:00",
+ "checked_at": "2026-12-04T13:54:19+00:00",
+ "data_updated": "2026-12-04T13:54:19+00:00",
+ "last_successful_data_at": "2026-12-04T13:54:19+00:00",
  "market": "sok",
  "mode": "deals",
  "status": "tamam",
@@ -12,10 +12,10 @@
  "partial": false,
  "found": 398,
  "total": 3183,
- "seconds": 102,
+ "seconds": 93,
  "notes": [
   "kampanyalar: 87 ürün",
-  "indirimli-urunler-cms-pl1: sitede 401, okunan 401, 21/21 sayfa (son sayfa)",
+  "indirimli-urunler-cms-pl1: sitede 400, okunan 400, 20/20 sayfa (son sayfa)",
   "398 indirimli ürün güncellendi"
  ],
  "quality": {
@@ -51,14 +51,14 @@
  "quality_warnings": [],
  "traffic": {
   "www.sokmarket.com.tr": {
-   "requests": 22,
+   "requests": 21,
    "retries": 0,
-   "megabytes": 12.4,
+   "megabytes": 11.8,
    "errors": 0
   }
  },
  "errors": [],
- "run_id": "47331425944",
+ "run_id": "47348088306",
  "collected_products": 398,
  "total_products": 3183,
  "discounted_products": 403,
@@ -72,20 +72,20 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 102,
+ "duration_seconds": 93,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-12-04T12:09:53+00:00",
+   "checked_at": "2026-12-04T13:54:19+00:00",
    "status": "tamam",
    "complete": true,
    "found": 398,
    "total": 3183,
-   "seconds": 102,
-   "data_updated": "2026-12-04T12:09:53+00:00",
+   "seconds": 93,
+   "data_updated": "2026-12-04T13:54:19+00:00",
    "errors": [],
    "notes": [
     "kampanyalar: 87 ürün",
-    "indirimli-urunler-cms-pl1: sitede 401, okunan 401, 21/21 sayfa (son sayfa)",
+    "indirimli-urunler-cms-pl1: sitede 400, okunan 400, 20/20 sayfa (son sayfa)",
     "398 indirimli ürün güncellendi"
    ],
    "quality_warnings": [],
@@ -121,9 +121,9 @@
    },
    "traffic": {
     "www.sokmarket.com.tr": {
-     "requests": 22,
+     "requests": 21,
      "retries": 0,
-     "megabytes": 12.4,
+     "megabytes": 11.8,
      "errors": 0
     }
    }
