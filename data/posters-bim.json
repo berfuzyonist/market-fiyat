@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T13:40:38+00:00",
+ "updated": "2026-12-04T06:40:51+00:00",
  "market": "bim",
  "items": [
   {
@@ -244,12 +244,42 @@
   },
   {
    "market": "bim",
-   "id": "bim:1198:0",
-   "title": "BİM İndirim · 24 Mart-31 Aralık",
-   "group": "İndirim",
-   "label": "24 Mart-31 Aralık",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/8ec590ee-0c12-4806-b101-dd5c2db55fc0.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_8ec590ee-0c12-4806-b101-dd5c2db55fc0.jpg",
+   "id": "bim:1719:0",
+   "title": "BİM Aktüel · 11 Aralık Cuma",
+   "group": "Aktüel",
+   "label": "11 Aralık Cuma",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/56c2a1a8-1ce3-49e3-8af8-09f38e75ac17.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_56c2a1a8-1ce3-49e3-8af8-09f38e75ac17.jpg",
+   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
+  },
+  {
+   "market": "bim",
+   "id": "bim:1719:1",
+   "title": "BİM Aktüel · 11 Aralık Cuma",
+   "group": "Aktüel",
+   "label": "11 Aralık Cuma",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/53fc80f3-0c9e-41e6-bd2c-0c6df6a0cabc.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_53fc80f3-0c9e-41e6-bd2c-0c6df6a0cabc.jpg",
+   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
+  },
+  {
+   "market": "bim",
+   "id": "bim:1719:2",
+   "title": "BİM Aktüel · 11 Aralık Cuma",
+   "group": "Aktüel",
+   "label": "11 Aralık Cuma",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/25495f46-6eee-45e8-82ce-a3c106504e49.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_25495f46-6eee-45e8-82ce-a3c106504e49.jpg",
+   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
+  },
+  {
+   "market": "bim",
+   "id": "bim:1719:3",
+   "title": "BİM Aktüel · 11 Aralık Cuma",
+   "group": "Aktüel",
+   "label": "11 Aralık Cuma",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/71c78663-a634-4648-adb9-56fafd476265.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_71c78663-a634-4648-adb9-56fafd476265.jpg",
    "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
   },
   {
@@ -300,6 +330,36 @@
    "label": "01-31 Aralık",
    "image": "https://cdn1.bim.com.tr/uploads/afisler/320086e9-4e0c-4864-a4ea-c04f24462423.jpg",
    "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_320086e9-4e0c-4864-a4ea-c04f24462423.jpg",
+   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
+  },
+  {
+   "market": "bim",
+   "id": "bim:1730:0",
+   "title": "BİM İndirim · 04-31 Aralık",
+   "group": "İndirim",
+   "label": "04-31 Aralık",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/ba336ef7-945b-4f3a-a718-2cf85df91997.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_ba336ef7-945b-4f3a-a718-2cf85df91997.jpg",
+   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
+  },
+  {
+   "market": "bim",
+   "id": "bim:1730:1",
+   "title": "BİM İndirim · 04-31 Aralık",
+   "group": "İndirim",
+   "label": "04-31 Aralık",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/47a09d1e-3552-498a-98cc-41744ee83708.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_47a09d1e-3552-498a-98cc-41744ee83708.jpg",
+   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
+  },
+  {
+   "market": "bim",
+   "id": "bim:1731:0",
+   "title": "BİM İndirim · 04-07 Aralık",
+   "group": "İndirim",
+   "label": "04-07 Aralık",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/7c23ed41-b416-4151-aeba-94019bd21b7c.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_7c23ed41-b416-4151-aeba-94019bd21b7c.jpg",
    "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
   },
   {
