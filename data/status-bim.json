@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-04T06:26:47+00:00",
- "started_at": "2026-12-04T06:25:50+00:00",
- "finished_at": "2026-12-04T06:26:47+00:00",
- "checked_at": "2026-12-04T06:26:47+00:00",
- "data_updated": "2026-12-04T06:26:47+00:00",
- "last_successful_data_at": "2026-12-04T06:26:47+00:00",
+ "updated": "2026-12-04T14:41:33+00:00",
+ "started_at": "2026-12-04T14:40:34+00:00",
+ "finished_at": "2026-12-04T14:41:33+00:00",
+ "checked_at": "2026-12-04T14:41:33+00:00",
+ "data_updated": "2026-12-04T14:41:33+00:00",
+ "last_successful_data_at": "2026-12-04T14:41:33+00:00",
  "market": "bim",
  "mode": "aktuel",
  "status": "tamam",
  "complete": true,
  "partial": false,
- "found": 763,
- "total": 763,
- "seconds": 57,
+ "found": 814,
+ "total": 814,
+ "seconds": 59,
  "notes": [
   "25 Kasım Çarşamba: 29 ürün",
   "24 Kasım Salı: 91 ürün",
@@ -26,52 +26,53 @@
   "09 Aralık Çarşamba: 15 ürün",
   "11 Aralık Cuma: 92 ürün",
   "28 Kasım- 04 Aralık: 27 ürün",
-  "01-31 Aralık: 39 ürün"
+  "01-31 Aralık: 39 ürün",
+  "04-31 Aralık: 51 ürün"
  ],
  "quality": {
   "category_count": 18,
   "empty_category_count": 0,
   "campaign_date_category_count": 0,
-  "other_count": 273,
-  "other_ratio": 0.3578,
+  "other_count": 288,
+  "other_ratio": 0.3538,
   "category_counts": {
-   "Ev & Mutfak": 90,
-   "Diğer": 273,
+   "Ev & Mutfak": 91,
+   "Diğer": 288,
    "Giyim & Aksesuar": 63,
-   "Bakliyat & Temel Gıda": 25,
-   "Süt & Süt Ürünleri": 40,
-   "Et, Tavuk & Şarküteri": 16,
-   "Meyve & Sebze": 31,
-   "Atıştırmalık & Şekerleme": 61,
+   "Bakliyat & Temel Gıda": 29,
+   "Süt & Süt Ürünleri": 46,
+   "Et, Tavuk & Şarküteri": 18,
+   "Meyve & Sebze": 40,
+   "Atıştırmalık & Şekerleme": 66,
    "İçecek": 21,
    "Elektronik": 17,
    "Oyuncak & Hobi": 44,
-   "Kişisel Bakım & Kozmetik": 31,
+   "Kişisel Bakım & Kozmetik": 33,
    "Kağıt Ürünleri": 10,
    "Anne & Bebek": 10,
    "Ekmek & Pastane": 9,
    "Bahçe & Yapı Market": 3,
-   "Temizlik": 10,
-   "Kahvaltılık": 9
+   "Temizlik": 13,
+   "Kahvaltılık": 13
   }
  },
  "quality_warnings": [
-  "'Diğer' kategorisi yüksek: %35.8",
-  "Ürün sayısı önceki veri setine göre belirgin düştü: 763/972"
+  "'Diğer' kategorisi yüksek: %35.4",
+  "Ürün sayısı önceki veri setine göre belirgin düştü: 814/1064"
  ],
  "traffic": {
   "www.bim.com.tr": {
-   "requests": 14,
+   "requests": 15,
    "retries": 0,
-   "megabytes": 0.4,
+   "megabytes": 0.5,
    "errors": 0
   }
  },
  "errors": [],
- "run_id": "47281235542",
- "collected_products": 763,
- "total_products": 763,
- "discounted_products": 66,
+ "run_id": "47356438068",
+ "collected_products": 814,
+ "total_products": 814,
+ "discounted_products": 111,
  "invalid_products": 0,
  "data_quality": {
   "missing_id": 0,
@@ -82,16 +83,16 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 57,
+ "duration_seconds": 59,
  "last_attempt_by_mode": {
   "aktuel": {
-   "checked_at": "2026-12-04T06:26:47+00:00",
+   "checked_at": "2026-12-04T14:41:33+00:00",
    "status": "tamam",
    "complete": true,
-   "found": 763,
-   "total": 763,
-   "seconds": 57,
-   "data_updated": "2026-12-04T06:26:47+00:00",
+   "found": 814,
+   "total": 814,
+   "seconds": 59,
+   "data_updated": "2026-12-04T14:41:33+00:00",
    "errors": [],
    "notes": [
     "25 Kasım Çarşamba: 29 ürün",
@@ -106,44 +107,45 @@
     "09 Aralık Çarşamba: 15 ürün",
     "11 Aralık Cuma: 92 ürün",
     "28 Kasım- 04 Aralık: 27 ürün",
-    "01-31 Aralık: 39 ürün"
+    "01-31 Aralık: 39 ürün",
+    "04-31 Aralık: 51 ürün"
    ],
    "quality_warnings": [
-    "'Diğer' kategorisi yüksek: %35.8",
-    "Ürün sayısı önceki veri setine göre belirgin düştü: 763/972"
+    "'Diğer' kategorisi yüksek: %35.4",
+    "Ürün sayısı önceki veri setine göre belirgin düştü: 814/1064"
    ],
    "quality": {
     "category_count": 18,
     "empty_category_count": 0,
     "campaign_date_category_count": 0,
-    "other_count": 273,
-    "other_ratio": 0.3578,
+    "other_count": 288,
+    "other_ratio": 0.3538,
     "category_counts": {
-     "Ev & Mutfak": 90,
-     "Diğer": 273,
+     "Ev & Mutfak": 91,
+     "Diğer": 288,
      "Giyim & Aksesuar": 63,
-     "Bakliyat & Temel Gıda": 25,
-     "Süt & Süt Ürünleri": 40,
-     "Et, Tavuk & Şarküteri": 16,
-     "Meyve & Sebze": 31,
-     "Atıştırmalık & Şekerleme": 61,
+     "Bakliyat & Temel Gıda": 29,
+     "Süt & Süt Ürünleri": 46,
+     "Et, Tavuk & Şarküteri": 18,
+     "Meyve & Sebze": 40,
+     "Atıştırmalık & Şekerleme": 66,
      "İçecek": 21,
      "Elektronik": 17,
      "Oyuncak & Hobi": 44,
-     "Kişisel Bakım & Kozmetik": 31,
+     "Kişisel Bakım & Kozmetik": 33,
      "Kağıt Ürünleri": 10,
      "Anne & Bebek": 10,
      "Ekmek & Pastane": 9,
      "Bahçe & Yapı Market": 3,
-     "Temizlik": 10,
-     "Kahvaltılık": 9
+     "Temizlik": 13,
+     "Kahvaltılık": 13
     }
    },
    "traffic": {
     "www.bim.com.tr": {
-     "requests": 14,
+     "requests": 15,
      "retries": 0,
-     "megabytes": 0.4,
+     "megabytes": 0.5,
      "errors": 0
     }
    }
