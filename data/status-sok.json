@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-04T15:14:02+00:00",
- "started_at": "2026-12-04T15:12:30+00:00",
- "finished_at": "2026-12-04T15:14:02+00:00",
- "checked_at": "2026-12-04T15:14:02+00:00",
- "data_updated": "2026-12-04T15:14:02+00:00",
- "last_successful_data_at": "2026-12-04T15:14:02+00:00",
+ "updated": "2026-12-04T16:36:56+00:00",
+ "started_at": "2026-12-04T16:35:28+00:00",
+ "finished_at": "2026-12-04T16:36:56+00:00",
+ "checked_at": "2026-12-04T16:36:56+00:00",
+ "data_updated": "2026-12-04T16:36:56+00:00",
+ "last_successful_data_at": "2026-12-04T16:36:56+00:00",
  "market": "sok",
  "mode": "deals",
  "status": "tamam",
  "complete": true,
  "partial": false,
- "found": 394,
+ "found": 396,
  "total": 3210,
- "seconds": 92,
+ "seconds": 88,
  "notes": [
   "kampanyalar: 86 ürün",
-  "indirimli-urunler-cms-pl1: sitede 399, okunan 399, 20/20 sayfa (son sayfa)",
-  "394 indirimli ürün güncellendi"
+  "indirimli-urunler-cms-pl1: sitede 398, okunan 398, 20/20 sayfa (son sayfa)",
+  "396 indirimli ürün güncellendi"
  ],
  "quality": {
   "category_count": 21,
@@ -58,8 +58,8 @@
   }
  },
  "errors": [],
- "run_id": "47362218801",
- "collected_products": 394,
+ "run_id": "47377642387",
+ "collected_products": 396,
  "total_products": 3210,
  "discounted_products": 399,
  "invalid_products": 0,
@@ -72,21 +72,21 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 92,
+ "duration_seconds": 88,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-12-04T15:14:02+00:00",
+   "checked_at": "2026-12-04T16:36:56+00:00",
    "status": "tamam",
    "complete": true,
-   "found": 394,
+   "found": 396,
    "total": 3210,
-   "seconds": 92,
-   "data_updated": "2026-12-04T15:14:02+00:00",
+   "seconds": 88,
+   "data_updated": "2026-12-04T16:36:56+00:00",
    "errors": [],
    "notes": [
     "kampanyalar: 86 ürün",
-    "indirimli-urunler-cms-pl1: sitede 399, okunan 399, 20/20 sayfa (son sayfa)",
-    "394 indirimli ürün güncellendi"
+    "indirimli-urunler-cms-pl1: sitede 398, okunan 398, 20/20 sayfa (son sayfa)",
+    "396 indirimli ürün güncellendi"
    ],
    "quality_warnings": [],
    "quality": {
