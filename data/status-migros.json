@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-04T18:35:04+00:00",
- "started_at": "2026-12-04T18:30:45+00:00",
- "finished_at": "2026-12-04T18:35:04+00:00",
- "checked_at": "2026-12-04T18:35:04+00:00",
- "data_updated": "2026-12-04T18:35:04+00:00",
- "last_successful_data_at": "2026-12-04T18:35:04+00:00",
+ "updated": "2026-12-05T01:23:27+00:00",
+ "started_at": "2026-12-05T01:18:34+00:00",
+ "finished_at": "2026-12-05T01:23:27+00:00",
+ "checked_at": "2026-12-05T01:23:27+00:00",
+ "data_updated": "2026-12-05T01:23:27+00:00",
+ "last_successful_data_at": "2026-12-05T01:23:27+00:00",
  "market": "migros",
  "mode": "deals",
  "status": "tamam",
  "complete": true,
  "partial": false,
- "found": 2280,
+ "found": 2575,
  "total": 19892,
- "seconds": 260,
+ "seconds": 292,
  "notes": [
-  "money-indirimli-market-urunleri-dt-5: 73/73 sayfa",
+  "money-indirimli-market-urunleri-dt-5: 83/83 sayfa",
   "coklu-indirim-kampanyalari-ve-hediyeli-urunler-dt-1: 5/5 sayfa",
-  "2280 indirimli ürün güncellendi"
+  "2575 indirimli ürün güncellendi"
  ],
  "quality": {
   "category_count": 19,
@@ -49,17 +49,17 @@
  "quality_warnings": [],
  "traffic": {
   "www.migros.com.tr": {
-   "requests": 78,
+   "requests": 88,
    "retries": 0,
-   "megabytes": 1.2,
+   "megabytes": 1.5,
    "errors": 0
   }
  },
  "errors": [],
- "run_id": "47398484595",
- "collected_products": 2280,
+ "run_id": "47460462214",
+ "collected_products": 2575,
  "total_products": 19892,
- "discounted_products": 2173,
+ "discounted_products": 2477,
  "invalid_products": 0,
  "data_quality": {
   "missing_id": 0,
@@ -70,21 +70,21 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 260,
+ "duration_seconds": 292,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-12-04T18:35:04+00:00",
+   "checked_at": "2026-12-05T01:23:27+00:00",
    "status": "tamam",
    "complete": true,
-   "found": 2280,
+   "found": 2575,
    "total": 19892,
-   "seconds": 260,
-   "data_updated": "2026-12-04T18:35:04+00:00",
+   "seconds": 292,
+   "data_updated": "2026-12-05T01:23:27+00:00",
    "errors": [],
    "notes": [
-    "money-indirimli-market-urunleri-dt-5: 73/73 sayfa",
+    "money-indirimli-market-urunleri-dt-5: 83/83 sayfa",
     "coklu-indirim-kampanyalari-ve-hediyeli-urunler-dt-1: 5/5 sayfa",
-    "2280 indirimli ürün güncellendi"
+    "2575 indirimli ürün güncellendi"
    ],
    "quality_warnings": [],
    "quality": {
@@ -117,9 +117,9 @@
    },
    "traffic": {
     "www.migros.com.tr": {
-     "requests": 78,
+     "requests": 88,
      "retries": 0,
-     "megabytes": 1.2,
+     "megabytes": 1.5,
      "errors": 0
     }
    }
