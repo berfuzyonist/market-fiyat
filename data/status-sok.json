@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-04T18:38:58+00:00",
- "started_at": "2026-12-04T18:37:30+00:00",
- "finished_at": "2026-12-04T18:38:58+00:00",
- "checked_at": "2026-12-04T18:38:58+00:00",
- "data_updated": "2026-12-04T18:38:58+00:00",
- "last_successful_data_at": "2026-12-04T18:38:58+00:00",
+ "updated": "2026-12-05T01:45:35+00:00",
+ "started_at": "2026-12-05T01:44:07+00:00",
+ "finished_at": "2026-12-05T01:45:35+00:00",
+ "checked_at": "2026-12-05T01:45:35+00:00",
+ "data_updated": "2026-12-05T01:45:35+00:00",
+ "last_successful_data_at": "2026-12-05T01:45:35+00:00",
  "market": "sok",
  "mode": "deals",
  "status": "tamam",
  "complete": true,
  "partial": false,
- "found": 397,
+ "found": 409,
  "total": 3210,
  "seconds": 88,
  "notes": [
-  "kampanyalar: 86 ürün",
-  "indirimli-urunler-cms-pl1: sitede 398, okunan 398, 20/20 sayfa (son sayfa)",
-  "397 indirimli ürün güncellendi"
+  "kampanyalar: 89 ürün",
+  "indirimli-urunler-cms-pl1: sitede 412, okunan 412, 21/21 sayfa (son sayfa)",
+  "409 indirimli ürün güncellendi"
  ],
  "quality": {
   "category_count": 21,
@@ -51,17 +51,17 @@
  "quality_warnings": [],
  "traffic": {
   "www.sokmarket.com.tr": {
-   "requests": 21,
+   "requests": 22,
    "retries": 0,
-   "megabytes": 11.8,
+   "megabytes": 12.4,
    "errors": 0
   }
  },
  "errors": [],
- "run_id": "47399685547",
- "collected_products": 397,
+ "run_id": "47463222553",
+ "collected_products": 409,
  "total_products": 3210,
- "discounted_products": 399,
+ "discounted_products": 420,
  "invalid_products": 0,
  "data_quality": {
   "missing_id": 0,
@@ -75,18 +75,18 @@
  "duration_seconds": 88,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-12-04T18:38:58+00:00",
+   "checked_at": "2026-12-05T01:45:35+00:00",
    "status": "tamam",
    "complete": true,
-   "found": 397,
+   "found": 409,
    "total": 3210,
    "seconds": 88,
-   "data_updated": "2026-12-04T18:38:58+00:00",
+   "data_updated": "2026-12-05T01:45:35+00:00",
    "errors": [],
    "notes": [
-    "kampanyalar: 86 ürün",
-    "indirimli-urunler-cms-pl1: sitede 398, okunan 398, 20/20 sayfa (son sayfa)",
-    "397 indirimli ürün güncellendi"
+    "kampanyalar: 89 ürün",
+    "indirimli-urunler-cms-pl1: sitede 412, okunan 412, 21/21 sayfa (son sayfa)",
+    "409 indirimli ürün güncellendi"
    ],
    "quality_warnings": [],
    "quality": {
@@ -121,9 +121,9 @@
    },
    "traffic": {
     "www.sokmarket.com.tr": {
-     "requests": 21,
+     "requests": 22,
      "retries": 0,
-     "megabytes": 11.8,
+     "megabytes": 12.4,
      "errors": 0
     }
    }
