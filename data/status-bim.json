@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-04T14:41:33+00:00",
- "started_at": "2026-12-04T14:40:34+00:00",
- "finished_at": "2026-12-04T14:41:33+00:00",
- "checked_at": "2026-12-04T14:41:33+00:00",
- "data_updated": "2026-12-04T14:41:33+00:00",
- "last_successful_data_at": "2026-12-04T14:41:33+00:00",
+ "updated": "2026-12-05T06:21:02+00:00",
+ "started_at": "2026-12-05T06:20:03+00:00",
+ "finished_at": "2026-12-05T06:21:02+00:00",
+ "checked_at": "2026-12-05T06:21:02+00:00",
+ "data_updated": "2026-12-05T06:21:02+00:00",
+ "last_successful_data_at": "2026-12-05T06:21:02+00:00",
  "market": "bim",
  "mode": "aktuel",
  "status": "tamam",
  "complete": true,
  "partial": false,
- "found": 814,
- "total": 814,
+ "found": 807,
+ "total": 807,
  "seconds": 59,
  "notes": [
   "25 Kasım Çarşamba: 29 ürün",
@@ -25,26 +25,26 @@
   "08 Aralık Salı: 88 ürün",
   "09 Aralık Çarşamba: 15 ürün",
   "11 Aralık Cuma: 92 ürün",
-  "28 Kasım- 04 Aralık: 27 ürün",
   "01-31 Aralık: 39 ürün",
-  "04-31 Aralık: 51 ürün"
+  "04-31 Aralık: 51 ürün",
+  "05-11 Aralık: 20 ürün"
  ],
  "quality": {
   "category_count": 18,
   "empty_category_count": 0,
   "campaign_date_category_count": 0,
-  "other_count": 288,
-  "other_ratio": 0.3538,
+  "other_count": 280,
+  "other_ratio": 0.347,
   "category_counts": {
    "Ev & Mutfak": 91,
-   "Diğer": 288,
+   "Diğer": 280,
    "Giyim & Aksesuar": 63,
-   "Bakliyat & Temel Gıda": 29,
+   "Bakliyat & Temel Gıda": 32,
    "Süt & Süt Ürünleri": 46,
-   "Et, Tavuk & Şarküteri": 18,
-   "Meyve & Sebze": 40,
+   "Et, Tavuk & Şarküteri": 17,
+   "Meyve & Sebze": 35,
    "Atıştırmalık & Şekerleme": 66,
-   "İçecek": 21,
+   "İçecek": 22,
    "Elektronik": 17,
    "Oyuncak & Hobi": 44,
    "Kişisel Bakım & Kozmetik": 33,
@@ -53,12 +53,11 @@
    "Ekmek & Pastane": 9,
    "Bahçe & Yapı Market": 3,
    "Temizlik": 13,
-   "Kahvaltılık": 13
+   "Kahvaltılık": 16
   }
  },
  "quality_warnings": [
-  "'Diğer' kategorisi yüksek: %35.4",
-  "Ürün sayısı önceki veri setine göre belirgin düştü: 814/1064"
+  "Ürün sayısı önceki veri setine göre belirgin düştü: 807/1115"
  ],
  "traffic": {
   "www.bim.com.tr": {
@@ -69,10 +68,10 @@
   }
  },
  "errors": [],
- "run_id": "47356438068",
- "collected_products": 814,
- "total_products": 814,
- "discounted_products": 111,
+ "run_id": "47488362872",
+ "collected_products": 807,
+ "total_products": 807,
+ "discounted_products": 104,
  "invalid_products": 0,
  "data_quality": {
   "missing_id": 0,
@@ -86,13 +85,13 @@
  "duration_seconds": 59,
  "last_attempt_by_mode": {
   "aktuel": {
-   "checked_at": "2026-12-04T14:41:33+00:00",
+   "checked_at": "2026-12-05T06:21:02+00:00",
    "status": "tamam",
    "complete": true,
-   "found": 814,
-   "total": 814,
+   "found": 807,
+   "total": 807,
    "seconds": 59,
-   "data_updated": "2026-12-04T14:41:33+00:00",
+   "data_updated": "2026-12-05T06:21:02+00:00",
    "errors": [],
    "notes": [
     "25 Kasım Çarşamba: 29 ürün",
@@ -106,30 +105,29 @@
     "08 Aralık Salı: 88 ürün",
     "09 Aralık Çarşamba: 15 ürün",
     "11 Aralık Cuma: 92 ürün",
-    "28 Kasım- 04 Aralık: 27 ürün",
     "01-31 Aralık: 39 ürün",
-    "04-31 Aralık: 51 ürün"
+    "04-31 Aralık: 51 ürün",
+    "05-11 Aralık: 20 ürün"
    ],
    "quality_warnings": [
-    "'Diğer' kategorisi yüksek: %35.4",
-    "Ürün sayısı önceki veri setine göre belirgin düştü: 814/1064"
+    "Ürün sayısı önceki veri setine göre belirgin düştü: 807/1115"
    ],
    "quality": {
     "category_count": 18,
     "empty_category_count": 0,
     "campaign_date_category_count": 0,
-    "other_count": 288,
-    "other_ratio": 0.3538,
+    "other_count": 280,
+    "other_ratio": 0.347,
     "category_counts": {
      "Ev & Mutfak": 91,
-     "Diğer": 288,
+     "Diğer": 280,
      "Giyim & Aksesuar": 63,
-     "Bakliyat & Temel Gıda": 29,
+     "Bakliyat & Temel Gıda": 32,
      "Süt & Süt Ürünleri": 46,
-     "Et, Tavuk & Şarküteri": 18,
-     "Meyve & Sebze": 40,
+     "Et, Tavuk & Şarküteri": 17,
+     "Meyve & Sebze": 35,
      "Atıştırmalık & Şekerleme": 66,
-     "İçecek": 21,
+     "İçecek": 22,
      "Elektronik": 17,
      "Oyuncak & Hobi": 44,
      "Kişisel Bakım & Kozmetik": 33,
@@ -138,7 +136,7 @@
      "Ekmek & Pastane": 9,
      "Bahçe & Yapı Market": 3,
      "Temizlik": 13,
-     "Kahvaltılık": 13
+     "Kahvaltılık": 16
     }
    },
    "traffic": {
