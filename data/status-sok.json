@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-08T08:10:09+00:00",
- "started_at": "2026-12-08T08:08:33+00:00",
- "finished_at": "2026-12-08T08:10:09+00:00",
- "checked_at": "2026-12-08T08:10:09+00:00",
- "data_updated": "2026-12-08T08:10:09+00:00",
- "last_successful_data_at": "2026-12-08T08:10:09+00:00",
+ "updated": "2026-12-08T20:50:53+00:00",
+ "started_at": "2026-12-08T20:49:20+00:00",
+ "finished_at": "2026-12-08T20:50:53+00:00",
+ "checked_at": "2026-12-08T20:50:53+00:00",
+ "data_updated": "2026-12-08T20:50:53+00:00",
+ "last_successful_data_at": "2026-12-08T20:50:53+00:00",
  "market": "sok",
  "mode": "deals",
  "status": "tamam",
  "complete": true,
  "partial": false,
- "found": 369,
+ "found": 361,
  "total": 3221,
- "seconds": 96,
+ "seconds": 92,
  "notes": [
-  "kampanyalar: 86 ürün",
-  "indirimli-urunler-cms-pl1: sitede 369, okunan 369, 19/19 sayfa (son sayfa)",
-  "369 indirimli ürün güncellendi"
+  "kampanyalar: 87 ürün",
+  "indirimli-urunler-cms-pl1: sitede 364, okunan 364, 19/19 sayfa (son sayfa)",
+  "361 indirimli ürün güncellendi"
  ],
  "quality": {
   "category_count": 22,
@@ -39,14 +39,14 @@
    "Et & Tavuk & Şarküteri": 57,
    "Süt & Süt Ürünleri": 173,
    "Kağıt Ürünleri": 63,
+   "Atıştırmalık & Şekerleme": 1,
    "Evcil Dostlar": 49,
    "Diğer": 11,
    "Giyim & Aksesuar": 58,
    "Meyve & Sebze": 54,
    "Dondurma": 85,
    "Anne & Bebek": 1,
-   "Ev & Mutfak": 1,
-   "Atıştırmalık & Şekerleme": 1
+   "Ev & Mutfak": 1
   }
  },
  "quality_warnings": [],
@@ -59,8 +59,8 @@
   }
  },
  "errors": [],
- "run_id": "48016773958",
- "collected_products": 369,
+ "run_id": "48158105648",
+ "collected_products": 361,
  "total_products": 3221,
  "discounted_products": 369,
  "invalid_products": 0,
@@ -73,21 +73,21 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 96,
+ "duration_seconds": 92,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-12-08T08:10:09+00:00",
+   "checked_at": "2026-12-08T20:50:53+00:00",
    "status": "tamam",
    "complete": true,
-   "found": 369,
+   "found": 361,
    "total": 3221,
-   "seconds": 96,
-   "data_updated": "2026-12-08T08:10:09+00:00",
+   "seconds": 92,
+   "data_updated": "2026-12-08T20:50:53+00:00",
    "errors": [],
    "notes": [
-    "kampanyalar: 86 ürün",
-    "indirimli-urunler-cms-pl1: sitede 369, okunan 369, 19/19 sayfa (son sayfa)",
-    "369 indirimli ürün güncellendi"
+    "kampanyalar: 87 ürün",
+    "indirimli-urunler-cms-pl1: sitede 364, okunan 364, 19/19 sayfa (son sayfa)",
+    "361 indirimli ürün güncellendi"
    ],
    "quality_warnings": [],
    "quality": {
@@ -111,14 +111,14 @@
      "Et & Tavuk & Şarküteri": 57,
      "Süt & Süt Ürünleri": 173,
      "Kağıt Ürünleri": 63,
+     "Atıştırmalık & Şekerleme": 1,
      "Evcil Dostlar": 49,
      "Diğer": 11,
      "Giyim & Aksesuar": 58,
      "Meyve & Sebze": 54,
      "Dondurma": 85,
      "Anne & Bebek": 1,
-     "Ev & Mutfak": 1,
-     "Atıştırmalık & Şekerleme": 1
+     "Ev & Mutfak": 1
     }
    },
    "traffic": {
