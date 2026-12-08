@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T05:48:14+00:00",
+ "updated": "2026-12-08T20:52:39+00:00",
  "market": "bim",
  "items": [
   {
@@ -198,8 +198,8 @@
    "title": "BİM Aktüel · 13 Aralık Pazar",
    "group": "Aktüel",
    "label": "13 Aralık Pazar",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/1b00cdee-509f-441d-b404-7002842c6521.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_1b00cdee-509f-441d-b404-7002842c6521.jpg",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/7e1a45cb-85c1-4f31-8298-919ca6bba254.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_7e1a45cb-85c1-4f31-8298-919ca6bba254.jpg",
    "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
   },
   {
@@ -340,6 +340,16 @@
    "label": "09 Aralık Çarşamba",
    "image": "https://cdn1.bim.com.tr/uploads/afisler/5a5a2dcb-9d30-41d7-9d6d-125f9ce2b1d6.jpg",
    "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_5a5a2dcb-9d30-41d7-9d6d-125f9ce2b1d6.jpg",
+   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
+  },
+  {
+   "market": "bim",
+   "id": "bim:1726:0",
+   "title": "BİM Afiş · 16 Aralık Çarşamba",
+   "group": "Afiş",
+   "label": "16 Aralık Çarşamba",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/e51ab2fe-4fad-45d9-9087-af95e99bdd9a.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_e51ab2fe-4fad-45d9-9087-af95e99bdd9a.jpg",
    "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
   }
  ]
