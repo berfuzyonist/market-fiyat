@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T17:33:50+00:00",
+ "updated": "2026-12-08T05:48:14+00:00",
  "market": "bim",
  "items": [
   {
@@ -290,16 +290,6 @@
    "label": "01-31 Aralık",
    "image": "https://cdn1.bim.com.tr/uploads/afisler/320086e9-4e0c-4864-a4ea-c04f24462423.jpg",
    "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_320086e9-4e0c-4864-a4ea-c04f24462423.jpg",
-   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
-  },
-  {
-   "market": "bim",
-   "id": "bim:1731:0",
-   "title": "BİM İndirim · 04-07 Aralık",
-   "group": "İndirim",
-   "label": "04-07 Aralık",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/7c23ed41-b416-4151-aeba-94019bd21b7c.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_7c23ed41-b416-4151-aeba-94019bd21b7c.jpg",
    "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
   },
   {

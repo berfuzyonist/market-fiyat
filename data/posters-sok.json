@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07T17:36:28+00:00",
+ "updated": "2026-12-08T05:50:39+00:00",
  "market": "sok",
  "items": [
   {
@@ -12,32 +12,6 @@
    "image": "https://images.ceptesok.com/promotion-assets/sub-folder/2fa88803-632b-44b3-8cb1-ca4bcf9f2ed1.jpg",
    "thumb": "",
    "url": "https://www.sokmarket.com.tr/axess-ile-2-000-tl-ve-uzeri-alisverisinize-200-tl--prm-99c43b99-2a04-4157-8f85-2d584efdf834"
-  },
-  {
-   "market": "sok",
-   "id": "sok:9bd04a27-e1eb-4991-a2e5-551feede707e",
-   "title": "50 TL ve üzeri alışverişte 110.00 TL!",
-   "ids": [
-    "sok:178943"
-   ],
-   "group": "Kampanya",
-   "label": "Stoklarla sınırlıdır.",
-   "image": "https://images.ceptesok.com/promotion-assets/sub-folder/332173a6-7ed4-4d13-b386-6cda5edf7ace.jpg",
-   "thumb": "",
-   "url": "https://www.sokmarket.com.tr/50-tl-ve-uzeri-alisveriste-110-00-tl-prm-9bd04a27-e1eb-4991-a2e5-551feede707e"
-  },
-  {
-   "market": "sok",
-   "id": "sok:6d45d551-a0fb-41a2-ab5e-4fee83ef38ab",
-   "title": "50 TL ve üzeri alışverişte 125.00 TL!",
-   "ids": [
-    "sok:35516"
-   ],
-   "group": "Kampanya",
-   "label": "Stoklarla sınırlıdır.",
-   "image": "https://images.ceptesok.com/promotion-assets/sub-folder/bc152a34-4c27-42dd-996f-473caf009e23.jpg",
-   "thumb": "",
-   "url": "https://www.sokmarket.com.tr/50-tl-ve-uzeri-alisveriste-125-00-tl-prm-6d45d551-a0fb-41a2-ab5e-4fee83ef38ab"
   },
   {
    "market": "sok",
