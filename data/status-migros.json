@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-08T23:01:06+00:00",
- "started_at": "2026-12-08T22:26:58+00:00",
- "finished_at": "2026-12-08T23:01:06+00:00",
- "checked_at": "2026-12-08T23:01:06+00:00",
+ "updated": "2026-12-09T06:04:35+00:00",
+ "started_at": "2026-12-09T06:04:28+00:00",
+ "finished_at": "2026-12-09T06:04:35+00:00",
+ "checked_at": "2026-12-09T06:04:35+00:00",
  "data_updated": "2026-12-08T23:01:06+00:00",
  "last_successful_data_at": "2026-12-08T23:01:06+00:00",
  "market": "migros",
- "mode": "full",
- "status": "tamam",
- "complete": true,
+ "mode": "deals",
+ "status": "durduruldu: www.migros.com.tr: durum 403",
+ "complete": false,
  "partial": false,
- "found": 15548,
- "total": 15548,
- "seconds": 2047,
+ "found": 0,
+ "total": 20166,
+ "seconds": 7,
  "notes": [
-  "kategori ağacından 24 üst kategori okundu; 19 üst kategori tarandı"
+  "0 indirimli ürün güncellendi"
  ],
  "quality": {
   "category_count": 19,
@@ -23,42 +23,49 @@
   "other_count": 0,
   "other_ratio": 0.0,
   "category_counts": {
-   "Meyve, Sebze": 195,
-   "Et, Tavuk, Balık": 471,
-   "Süt, Kahvaltılık": 1228,
-   "Temel Gıda": 1268,
-   "İçecek": 1058,
-   "Kağıt, Islak Mendil": 140,
-   "Deterjan, Temizlik": 908,
-   "Kişisel Bakım, Kozmetik, Sağlık": 2014,
-   "Bebek": 309,
-   "Ev, Yaşam": 2803,
-   "Çiçek": 38,
-   "Atıştırmalık": 1471,
-   "Fırın, Pastane": 292,
-   "Dondurma": 200,
-   "Hazır Yemek, Meze": 255,
-   "Dondurulmuş Gıda": 204,
-   "Kitap, Kırtasiye, Oyuncak": 2058,
-   "Evcil Hayvan": 230,
-   "Elektronik": 406
+   "Temel Gıda": 1633,
+   "Süt, Kahvaltılık": 1540,
+   "Atıştırmalık": 2112,
+   "İçecek": 1377,
+   "Fırın, Pastane": 339,
+   "Kişisel Bakım, Kozmetik, Sağlık": 2826,
+   "Et, Tavuk, Balık": 652,
+   "Hazır Yemek, Meze": 301,
+   "Bebek": 356,
+   "Dondurma": 209,
+   "Dondurulmuş Gıda": 215,
+   "Evcil Hayvan": 263,
+   "Meyve, Sebze": 273,
+   "Çiçek": 57,
+   "Deterjan, Temizlik": 1099,
+   "Kağıt, Islak Mendil": 151,
+   "Ev, Yaşam": 3789,
+   "Elektronik": 532,
+   "Kitap, Kırtasiye, Oyuncak": 2442
   }
  },
  "quality_warnings": [
-  "Ürün sayısı önceki veri setine göre belirgin düştü: 15548/20137"
+  "Tarama başarılı değil: durduruldu: www.migros.com.tr: durum 403",
+  "HTTP 403: erişim sınırı/engeli; tarama durduruldu"
  ],
  "traffic": {
   "www.migros.com.tr": {
-   "requests": 626,
+   "requests": 1,
    "retries": 0,
-   "megabytes": 7.8,
-   "errors": 0
+   "megabytes": 0.0,
+   "errors": 1
   }
  },
- "errors": [],
- "run_id": "48176455530",
- "collected_products": 15548,
- "total_products": 15548,
+ "errors": [
+  {
+   "url": "https://www.migros.com.tr/rest/search/screens/money-indirimli-market-urunleri-dt-5?sayfa=1",
+   "status": 403,
+   "detail": ""
+  }
+ ],
+ "run_id": "48240810479",
+ "collected_products": 0,
+ "total_products": 20166,
  "discounted_products": 1788,
  "invalid_products": 0,
  "data_quality": {
@@ -70,23 +77,30 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 2047,
+ "duration_seconds": 7,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-12-08T20:52:20+00:00",
-   "status": "tamam",
-   "complete": true,
-   "found": 2228,
-   "total": 20137,
-   "seconds": 255,
-   "data_updated": "2026-12-08T20:52:20+00:00",
-   "errors": [],
-   "notes": [
-    "money-indirimli-market-urunleri-dt-5: 72/72 sayfa",
-    "coklu-indirim-kampanyalari-ve-hediyeli-urunler-dt-1: 4/4 sayfa",
-    "2228 indirimli ürün güncellendi"
+   "checked_at": "2026-12-09T06:04:35+00:00",
+   "status": "durduruldu: www.migros.com.tr: durum 403",
+   "complete": false,
+   "found": 0,
+   "total": 20166,
+   "seconds": 7,
+   "data_updated": "2026-12-08T23:01:06+00:00",
+   "errors": [
+    {
+     "url": "https://www.migros.com.tr/rest/search/screens/money-indirimli-market-urunleri-dt-5?sayfa=1",
+     "status": 403,
+     "detail": ""
+    }
    ],
-   "quality_warnings": [],
+   "notes": [
+    "0 indirimli ürün güncellendi"
+   ],
+   "quality_warnings": [
+    "Tarama başarılı değil: durduruldu: www.migros.com.tr: durum 403",
+    "HTTP 403: erişim sınırı/engeli; tarama durduruldu"
+   ],
    "quality": {
     "category_count": 19,
     "empty_category_count": 0,
@@ -94,15 +108,15 @@
     "other_count": 0,
     "other_ratio": 0.0,
     "category_counts": {
-     "Temel Gıda": 1631,
-     "Süt, Kahvaltılık": 1537,
-     "Atıştırmalık": 2110,
-     "İçecek": 1368,
+     "Temel Gıda": 1633,
+     "Süt, Kahvaltılık": 1540,
+     "Atıştırmalık": 2112,
+     "İçecek": 1377,
      "Fırın, Pastane": 339,
-     "Kişisel Bakım, Kozmetik, Sağlık": 2820,
+     "Kişisel Bakım, Kozmetik, Sağlık": 2826,
      "Et, Tavuk, Balık": 652,
      "Hazır Yemek, Meze": 301,
-     "Bebek": 355,
+     "Bebek": 356,
      "Dondurma": 209,
      "Dondurulmuş Gıda": 215,
      "Evcil Hayvan": 263,
@@ -110,17 +124,17 @@
      "Çiçek": 57,
      "Deterjan, Temizlik": 1099,
      "Kağıt, Islak Mendil": 151,
-     "Ev, Yaşam": 3783,
+     "Ev, Yaşam": 3789,
      "Elektronik": 532,
      "Kitap, Kırtasiye, Oyuncak": 2442
     }
    },
    "traffic": {
     "www.migros.com.tr": {
-     "requests": 76,
+     "requests": 1,
      "retries": 0,
-     "megabytes": 1.2,
-     "errors": 0
+     "megabytes": 0.0,
+     "errors": 1
     }
    }
   },
