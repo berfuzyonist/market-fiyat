@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T20:52:39+00:00",
+ "updated": "2026-12-10T21:22:20+00:00",
  "market": "bim",
  "items": [
   {
@@ -178,8 +178,8 @@
    "title": "BİM Aktüel · 11 Aralık Cuma",
    "group": "Aktüel",
    "label": "11 Aralık Cuma",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/71c78663-a634-4648-adb9-56fafd476265.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_71c78663-a634-4648-adb9-56fafd476265.jpg",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/fdd810bd-5683-4847-be65-1d4099c4017d.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_fdd810bd-5683-4847-be65-1d4099c4017d.jpg",
    "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
   },
   {
@@ -250,6 +250,46 @@
    "label": "15 Aralık Salı",
    "image": "https://cdn1.bim.com.tr/uploads/afisler/93e30eb8-4b24-4ccc-ab82-ed7fb55d01cc.jpg",
    "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_93e30eb8-4b24-4ccc-ab82-ed7fb55d01cc.jpg",
+   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
+  },
+  {
+   "market": "bim",
+   "id": "bim:1727:0",
+   "title": "BİM Aktüel · 18 Aralık Cuma",
+   "group": "Aktüel",
+   "label": "18 Aralık Cuma",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/72516fb2-155c-469d-9b88-a83257cbcc74.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_72516fb2-155c-469d-9b88-a83257cbcc74.jpg",
+   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
+  },
+  {
+   "market": "bim",
+   "id": "bim:1727:1",
+   "title": "BİM Aktüel · 18 Aralık Cuma",
+   "group": "Aktüel",
+   "label": "18 Aralık Cuma",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/fa14f165-2363-4538-baf7-af00ec038ae7.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_fa14f165-2363-4538-baf7-af00ec038ae7.jpg",
+   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
+  },
+  {
+   "market": "bim",
+   "id": "bim:1727:2",
+   "title": "BİM Aktüel · 18 Aralık Cuma",
+   "group": "Aktüel",
+   "label": "18 Aralık Cuma",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/87d8478c-a932-4881-88ca-a5c6b9da924b.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_87d8478c-a932-4881-88ca-a5c6b9da924b.jpg",
+   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
+  },
+  {
+   "market": "bim",
+   "id": "bim:1727:3",
+   "title": "BİM Aktüel · 18 Aralık Cuma",
+   "group": "Aktüel",
+   "label": "18 Aralık Cuma",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/d6ebe063-ff3b-4aa9-804e-b90d799fe511.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_d6ebe063-ff3b-4aa9-804e-b90d799fe511.jpg",
    "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
   },
   {
