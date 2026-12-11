@@ -1,22 +1,21 @@
 {
- "updated": "2026-12-10T09:30:52+00:00",
- "started_at": "2026-12-10T09:28:50+00:00",
- "finished_at": "2026-12-10T09:30:52+00:00",
- "checked_at": "2026-12-10T09:30:52+00:00",
+ "updated": "2026-12-11T02:52:33+00:00",
+ "started_at": "2026-12-11T02:52:23+00:00",
+ "finished_at": "2026-12-11T02:52:33+00:00",
+ "checked_at": "2026-12-11T02:52:33+00:00",
  "data_updated": "2026-12-10T09:30:52+00:00",
  "last_successful_data_at": "2026-12-10T09:30:52+00:00",
  "market": "sok",
  "mode": "deals",
- "status": "tamam",
- "complete": true,
+ "status": "durduruldu: Şok kategorisi eksik/boş: indirimli-urunler-cms-pl1 (sayfa 1: durum 200, kart yok)",
+ "complete": false,
  "partial": false,
- "found": 457,
+ "found": 0,
  "total": 3316,
- "seconds": 122,
+ "seconds": 11,
  "notes": [
   "kampanyalar: 87 ürün",
-  "indirimli-urunler-cms-pl1: sitede 466, okunan 466, 24/24 sayfa (son sayfa)",
-  "457 indirimli ürün güncellendi"
+  "0 indirimli ürün güncellendi"
  ],
  "quality": {
   "category_count": 22,
@@ -49,18 +48,20 @@
    "Atıştırmalık & Şekerleme": 1
   }
  },
- "quality_warnings": [],
+ "quality_warnings": [
+  "Tarama başarılı değil: durduruldu: Şok kategorisi eksik/boş: indirimli-urunler-cms-pl1 (sayfa 1: durum 200, kart yok)"
+ ],
  "traffic": {
   "www.sokmarket.com.tr": {
-   "requests": 25,
+   "requests": 2,
    "retries": 0,
-   "megabytes": 14.1,
+   "megabytes": 1.1,
    "errors": 0
   }
  },
  "errors": [],
- "run_id": "48514917168",
- "collected_products": 457,
+ "run_id": "48701493786",
+ "collected_products": 0,
  "total_products": 3316,
  "discounted_products": 468,
  "invalid_products": 0,
@@ -73,23 +74,24 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 122,
+ "duration_seconds": 11,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-12-10T09:30:52+00:00",
-   "status": "tamam",
-   "complete": true,
-   "found": 457,
+   "checked_at": "2026-12-11T02:52:33+00:00",
+   "status": "durduruldu: Şok kategorisi eksik/boş: indirimli-urunler-cms-pl1 (sayfa 1: durum 200, kart yok)",
+   "complete": false,
+   "found": 0,
    "total": 3316,
-   "seconds": 122,
+   "seconds": 11,
    "data_updated": "2026-12-10T09:30:52+00:00",
    "errors": [],
    "notes": [
     "kampanyalar: 87 ürün",
-    "indirimli-urunler-cms-pl1: sitede 466, okunan 466, 24/24 sayfa (son sayfa)",
-    "457 indirimli ürün güncellendi"
+    "0 indirimli ürün güncellendi"
    ],
-   "quality_warnings": [],
+   "quality_warnings": [
+    "Tarama başarılı değil: durduruldu: Şok kategorisi eksik/boş: indirimli-urunler-cms-pl1 (sayfa 1: durum 200, kart yok)"
+   ],
    "quality": {
     "category_count": 22,
     "empty_category_count": 0,
@@ -123,9 +125,9 @@
    },
    "traffic": {
     "www.sokmarket.com.tr": {
-     "requests": 25,
+     "requests": 2,
      "retries": 0,
-     "megabytes": 14.1,
+     "megabytes": 1.1,
      "errors": 0
     }
    }
