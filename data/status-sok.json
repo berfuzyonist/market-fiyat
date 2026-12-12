@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-11T19:21:43+00:00",
- "started_at": "2026-12-11T19:21:31+00:00",
- "finished_at": "2026-12-11T19:21:43+00:00",
- "checked_at": "2026-12-11T19:21:43+00:00",
+ "updated": "2026-12-12T06:11:43+00:00",
+ "started_at": "2026-12-12T06:11:31+00:00",
+ "finished_at": "2026-12-12T06:11:43+00:00",
+ "checked_at": "2026-12-12T06:11:43+00:00",
  "data_updated": "2026-12-10T09:30:52+00:00",
  "last_successful_data_at": "2026-12-10T09:30:52+00:00",
  "market": "sok",
- "mode": "deals",
- "status": "durduruldu: Şok kategorisi eksik/boş: indirimli-urunler-cms-pl1 (sayfa 1: durum 200, kart yok)",
+ "mode": "full",
+ "status": "durduruldu: Şok kategorisi eksik/boş: yemeklik-malzemeler-c-1770 (sayfa 1: durum 200, kart yok)",
  "complete": false,
  "partial": false,
  "found": 0,
  "total": 3316,
- "seconds": 11,
+ "seconds": 12,
  "notes": [
   "kampanyalar: 88 ürün",
-  "0 indirimli ürün güncellendi"
+  "yeni sonuç eksik (0 ürün), eski veri (3316 ürün) korundu"
  ],
  "quality": {
   "category_count": 22,
@@ -49,7 +49,9 @@
   }
  },
  "quality_warnings": [
-  "Tarama başarılı değil: durduruldu: Şok kategorisi eksik/boş: indirimli-urunler-cms-pl1 (sayfa 1: durum 200, kart yok)"
+  "Tarama başarılı değil: durduruldu: Şok kategorisi eksik/boş: yemeklik-malzemeler-c-1770 (sayfa 1: durum 200, kart yok)",
+  "Ürün sayısı önceki veri setine göre belirgin düştü: 0/3316",
+  "Son başarılı veri 44.7 saattir güncellenmedi"
  ],
  "traffic": {
   "www.sokmarket.com.tr": {
@@ -60,7 +62,7 @@
   }
  },
  "errors": [],
- "run_id": "48857299238",
+ "run_id": "48940211315",
  "collected_products": 0,
  "total_products": 3316,
  "discounted_products": 468,
@@ -74,7 +76,7 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 11,
+ "duration_seconds": 12,
  "last_attempt_by_mode": {
   "deals": {
    "checked_at": "2026-12-11T19:21:43+00:00",
@@ -133,21 +135,22 @@
    }
   },
   "full": {
-   "checked_at": "2026-12-11T06:13:24+00:00",
+   "checked_at": "2026-12-12T06:11:43+00:00",
    "status": "durduruldu: Şok kategorisi eksik/boş: yemeklik-malzemeler-c-1770 (sayfa 1: durum 200, kart yok)",
    "complete": false,
    "found": 0,
    "total": 3316,
-   "seconds": 11,
+   "seconds": 12,
    "data_updated": "2026-12-10T09:30:52+00:00",
    "errors": [],
    "notes": [
-    "kampanyalar: 86 ürün",
+    "kampanyalar: 88 ürün",
     "yeni sonuç eksik (0 ürün), eski veri (3316 ürün) korundu"
    ],
    "quality_warnings": [
     "Tarama başarılı değil: durduruldu: Şok kategorisi eksik/boş: yemeklik-malzemeler-c-1770 (sayfa 1: durum 200, kart yok)",
-    "Ürün sayısı önceki veri setine göre belirgin düştü: 0/3316"
+    "Ürün sayısı önceki veri setine göre belirgin düştü: 0/3316",
+    "Son başarılı veri 44.7 saattir güncellenmedi"
    ],
    "quality": {
     "category_count": 22,
