@@ -81,6 +81,9 @@ def _fetch(url, accept):
                 status, body = r.status, raw.decode("utf-8", "replace")
         except urllib.error.HTTPError as e:
             status, body, size = e.code, "", 0
+            if public and status in (301, 302, 303, 307, 308):
+                body = e.headers.get("Location", "") if e.headers else ""
+            e.close()
         except Exception as e:
             status, body, size = 0, repr(e), 0
         # 403/429 ve kalıcı 4xx yanıtlarında yeniden deneme veya kısıt aşma yapılmaz.
@@ -113,7 +116,7 @@ def allowed(url):
     return True
 
 
-def get(url, accept="application/json"):
+def get(url, accept="application/json", *, redirects=0):
     host = urllib.parse.urlsplit(url).netloc
     st = STATS.setdefault(host, {"requests": 0, "bytes": 0, "errors": 0, "streak": 0, "retries": 0})
     if not allowed(url):
@@ -129,6 +132,17 @@ def get(url, accept="application/json"):
         return status, body
     if status == 404:
         return status, ""
+    # robots.txt hiçbir zaman otomatik yönlendirilmez. Her yeni yol için
+    # izin ve istek aralığı yeniden denetlenir. Dış adresleri kaydetme.
+    if (status in (301, 302, 303, 307, 308) and body and redirects < 2
+            and url.startswith(tuple(PUBLIC_MARKETS.values()))):
+        if __package__:
+            from .public_catalog import public_url
+        else:
+            from public_catalog import public_url
+        target = public_url(url, body)
+        if target and target != url:
+            return get(target, accept, redirects=redirects + 1)
     st["errors"] += attempts
     st["streak"] += 1
     if len(ERRORS) < 50:

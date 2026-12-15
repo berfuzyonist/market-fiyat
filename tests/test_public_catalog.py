@@ -28,8 +28,31 @@ class AgentTests(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         (self.root / "config.json").write_text("{}")
-        self.enterContext(patch.multiple(collect, ROOT=self.root, STATS={}, ERRORS={}, ROBOTS={}))
+        self.enterContext(patch.multiple(collect, ROOT=self.root, STATS={}, ERRORS=[], ROBOTS={}))
         self.calls = []
+
+    def test_redirects_check_each_destination(self):
+        home = collect.PUBLIC_MARKETS["koop"]
+        with patch.object(collect, "_fetch", side_effect=[
+            (200, "User-agent: *\nDisallow: /kapali", 20, 1),
+            (302, "/yeni", 0, 1), (200, "ürün", 8, 1),
+            (302, "https://example.org/", 0, 1), (301, "/kapali", 0, 1)
+        ]) as fetch:
+            self.assertEqual(collect.get(home), (200, "ürün"))
+            self.assertEqual(fetch.call_args.args[0], home + "yeni")
+            self.assertEqual(collect.get(home), (302, ""))
+            with self.assertRaises(collect.Stop):
+                collect.get(home)
+            self.assertEqual(fetch.call_count, 5)
+
+    def test_redirect_loop_is_bounded(self):
+        home = collect.PUBLIC_MARKETS["koop"]
+        with patch.object(collect, "_fetch", side_effect=[
+            (200, "User-agent: *", 13, 1), (302, "/a", 0, 1),
+            (302, "/b", 0, 1), (302, "/a", 0, 1)
+        ]) as fetch:
+            self.assertEqual(collect.get(home), (302, ""))
+            self.assertEqual(fetch.call_count, 4)
 
     def run_agent(self, market, pages, expected_error=False, budget=1):
         home = collect.PUBLIC_MARKETS[market]
