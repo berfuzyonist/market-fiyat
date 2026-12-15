@@ -1,0 +1,24 @@
+name: Günlük ürün arşivi
+on:
+  schedule:
+    - cron: "31 20 * * *"  # Türkiye 23.31
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Ürünleri ve kaynak zamanlarını arşivle
+        run: python3 scripts/archive_products.py "$RUNNER_TEMP/products"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: market-fiyat-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/products/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 60

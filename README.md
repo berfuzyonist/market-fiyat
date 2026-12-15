@@ -2,7 +2,37 @@
 
 Kişisel kullanım için market fiyat karşılaştırma uygulaması: https://berfuzyonist.github.io/market-fiyat/
 
-Şok, Migros ve BİM'in herkese açık sitelerindeki fiyatları GitHub Actions ile toplar, GitHub Pages'te yayımlar. Sunucu, veritabanı veya ücretli altyapı yoktur. A101 için bot korumasını aşmadan kullanılabilecek yasal bir kaynak bulunmadığından A101 verisi yoktur.
+GitHub Actions beş marketin izin verilen herkese açık sayfalarını bağımsız işlerle kontrol eder. GitHub Pages katalogları ve fiyat geçmişini sunar. Bir marketin erişim hatası diğerlerinin çalışmasını engellemez.
+
+## Ürün ajanları ve günlük arşiv
+
+Zamanlamalar varsayılan dalda GitHub Actions açıkken çalışır. Saatler Türkiye saatidir. GitHub işleri geciktirebilir.
+
+| Market | Zamanlama | Kapsam |
+|---|---|---|
+| Migros | 03.17 ve 14.17, ayrıca saatte bir | Katalog ve indirimler |
+| Şok | 03.47 ve 15.47, ayrıca 30 dakikada bir | Katalog ve indirimler |
+| BİM | 08.23 ve 16.23 | Aktüel ve indirimler |
+| A101 | 04.11, 10.11, 16.11 ve 22.11 | Dönüşümlü ürün taraması |
+| Tarım Kredi KOOP Market | 04.11, 10.11, 16.11 ve 22.11 | Dönüşümlü ürün taraması |
+
+A101 ve Tarım Kredi işlerini GitHub Actions'ta **A101 ve Tarım Kredi ürün ajanları** üzerinden birlikte veya ayrı başlatabilirsin. Her ajan ana sayfayı, izin verilen site haritalarını ve tur başına en çok 60 bağlantıyı kontrol eder. Sınır `config.json` içindeki `pages` değeridir. Konum `data/status-<market>.json` içinde saklanır. İzin verilmeyen adres, engel veya okunamayan robots.txt taramayı durdurur. Yönlendirmeler izlenmez. Erişim ve yapılandırılmış fiyat bulunması garanti edilmez.
+
+Bu iki ajan, JSON-LD Product içindeki açık TRY Offer fiyatlarını ürün kodu veya kalıcı bağlantı ile kaydeder. Tüm siteyi tek seferde taramaz. Fiyatı 10 gündür doğrulanmayan veya geçerlilik tarihi dolan ürünler karşılaştırmadan çıkar. Eski kayıtlar arşivde korunur. Son denemeyi ve kapsamı **Veri durumu** ekranında kontrol edebilirsin.
+
+**Günlük ürün arşivi** her gece 23.31'de son yayımlanan kayıtları arşivler. GitHub Actions çalışmasının Artifacts bölümünde 60 gün saklanır. `manifest.json` zamanları, eksik kaynakları ve adetleri gösterir. Her marketin `.jsonl.gz` dosyasındaki satırlar katalog, kampanya veya bülten kaynağını belirtir. Arşive cihazdaki kişisel fiyatlar girmez. Arşiv zamanı, fiyatın son doğrulandığı zaman değildir. Aynı ürün birden fazla kaynakta bulunabilir.
+
+Yerel arşiv oluşturmak için depo kökünde `python3 scripts/archive_products.py /tmp/market-arsiv` çalıştır. Ajanları yerelde `python3 collector/collect.py a101 rotation` ve `python3 collector/collect.py koop rotation` başlatır. Bunlar veri ve durum dosyalarını günceller. `publish-market-data.sh` yalnızca geçici Actions çalışma dizininde kullanılmalıdır.
+
+Ana sayfa katalog ve fiyat dosyalarını uygulama yüklenirken istemeye başlar. Önceden hazırlanmış katalog tarayıcıda tekrar sıralanmaz. Fiyat geçmişi ürün ayrıntısı, fiyat alarmı, analiz veya fiyat düşüşü sekmesi için gerektiğinde yüklenir.
+
+## A101, Tarım Kredi ve Şok
+
+- **Fiyat ekle** ile rafta ya da afişte gördüğün ürünün adını, paket boyunu ve etiket fiyatını gir. Aynı ürünün sayfasından da ekleyebilirsin. İsim ve gramaj eşleşirse mevcut ürün grubuna katılır. Belirsiz eşleşme ayrı tutulur. Aynı markette son kayıt kullanılır.
+- **Rafım** fiyatları tarayıcıda saklanır ve 48 saat sonra karşılaştırmadan çıkar. Ürün sayfasında **Düzenle** ile güncellenebilir veya silinebilir. Bu özellik için e-posta hesabı gerekmez.
+- **Bülten** için yalnız bu işe ayrılmış Gmail hesabıyla marketlerin bültenlerine abone ol. GitHub Actions depo sırlarına `A101_MAIL_USER` ve `A101_MAIL_PASS` (uygulama şifresi) ekle. **E-posta afişleri** iş akışında önce `deneme` seçeneği ile bağlantıyı kontrol et. Normal çalışma günde beş defadır. Hesap bilgileri ön yüze yazılmaz.
+- `scripts/mail_posters.py` Gmail’in DMARC doğrulamasını geçen bültendeki JSON-LD `Product` ve `Offer` kayıtlarından yalnız TRY cinsinde, bitiş tarihi belirtilmiş fiyatları alır. Son gün Türkiye saatine göre dahildir. Sadece görsel içeren afişlerden fiyat tahmin edilmez. Bültenler tam katalog sunmayabilir.
+- Şok kategorilerinde HTML kartları okunamazsa aynı yanıtın Next.js ürün verisi kontrol edilir. Boş kategori taramayı eksik işaretler. 403 veya 429 alındığında durulur.
 
 ## Mimari
 
@@ -22,9 +52,10 @@ GitHub Actions (zamanlanmış)          GitHub Actions (talep)
 
 | Market | Katalog | İndirim | Tek ürün kontrolü |
 |---|---|---|---|
-| Migros | `rest/search/screens/<kategori>` (gece tam tarama) | Money indirimli + çoklu indirim listeleri (saatlik) | `rest/products/screens/<20000000000000+SKU>` (1 istek) |
+| Migros | `rest/search/screens/<kategori>` (günde iki tam tarama) | Money indirimli + çoklu indirim listeleri (saatlik) | `rest/products/screens/<20000000000000+SKU>` (1 istek) |
 | Şok | Kategori sayfaları (günde 2 tam tarama) | İndirimli ürünler + kampanyalar sayfası (30 dk) | Ürün sayfası (1 istek) |
 | BİM | Yalnızca aktüel/indirim sayfaları (günde 2) | Aynı | Aktüel ürün sayfası (1 istek) |
+| A101 ve Tarım Kredi | İzinli bağlantılar ve JSON-LD | Tarihli bültenler | Dönüşümlü tarama |
 
 Kurallar: yalnızca `robots.txt` dosyasının izin verdiği adresler okunur (Migros ve Şok'ta `/arama` yasak, kullanılmaz); istekler arasında 3 sn beklenir; program kendini `User-Agent` ile açıkça tanıtır; 403/429 alınırsa market için durulur, yeniden denenmez; bot koruması aşılmaz.
 
@@ -48,8 +79,11 @@ Bilinen alan durumu: ad, fiyat, normal fiyat, stok, görsel, adres ve kampanya m
 | `bim.yml` | günde 2 aktüel | |
 | `update-one-product.yml` | `[FİYAT GÜNCELLE]` başlıklı talep (issue) | yalnızca OWNER/MEMBER/COLLABORATOR; sıralı; 10 dk zaman aşımı |
 | `tests.yml` | PR ve main dışı itmeler | Python + JavaScript testleri, JSON doğrulama |
-| `posters.yml` | günde 2 (TR 08:43, 16:43) | BİM "Afişler" sayfası ve Şok kampanyalar sayfası (her biri tek istek) → `data/posters-<market>.json`. Görseller indirilmez, marketin kendi adresleri listelenir. Migros için ana sayfadaki kampanya görselleri (`/rest/banners/main-page-slider` ve `main-page-under-slider`) ve her görselin bağlandığı ürün listesi (`/rest/search/screens/<ad>-l-<hex>`, kampanya başına en çok 10 sayfa) okunur; `data/posters-migros.json` kapakları ve kampanya ürünlerini ana veriyle aynı sıkıştırılmış biçimde tutar. Arayüzde her kampanyanın orijinal kapağıyla kendi sayfası vardır (`#afis/<liste>`; Şok kampanyalarında ürünler kampanyanın `skuIds` alanından, BİM afişlerinde aynı tarihli aktüel ürünlerden gelir); listedeki ürün katalogda yoksa eklenir, liste daha yeni okunduysa fiyatı güncellenir. A101 otomatik erişime kapalı olduğu için yalnızca kendi sayfasına bağlantı gösterilir. |
-| `health.yml` | 3 saatte bir | `scripts/health.py`: veri yaşı (Migros/Şok 6 sa, BİM 30 sa) ve son 48 saatte doğrulanan ürün oranı; sorun varsa `[SAĞLIK]` talebi açar/günceller, düzelince kapatır. Depoya yazmaz. |
+| `public-markets.yml` | günde 4 | A101 ve Tarım Kredi için ayrı işler |
+| `archive.yml` | günde 1 | Ürün arşivi |
+| `a101-mail.yml` | günde 5 | A101 ve Tarım Kredi bültenleri |
+| `posters.yml` | günde 5 (TR 08:43–20:43) | BİM "Afişler" sayfası ve Şok kampanyalar sayfası (her biri tek istek) → `data/posters-<market>.json`. Görseller indirilmez, marketin kendi adresleri listelenir. Migros için ana sayfadaki kampanya görselleri (`/rest/banners/main-page-slider` ve `main-page-under-slider`) ve her görselin bağlandığı ürün listesi (`/rest/search/screens/<ad>-l-<hex>`, kampanya başına en çok 10 sayfa) okunur; `data/posters-migros.json` kapakları ve kampanya ürünlerini ana veriyle aynı sıkıştırılmış biçimde tutar. Arayüzde her kampanyanın orijinal kapağıyla kendi sayfası vardır (`#afis/<liste>`; Şok kampanyalarında ürünler kampanyanın `skuIds` alanından, BİM afişlerinde aynı tarihli aktüel ürünlerden gelir); listedeki ürün katalogda yoksa eklenir, liste daha yeni okunduysa fiyatı güncellenir. A101 ve Tarım Kredi ayrı bülten iş akışını kullanır. |
+| `health.yml` | 3 saatte bir | `scripts/health.py`: veri yaşı (Migros/Şok 6 sa, BİM 30 sa, A101/Tarım Kredi 18 sa) ve son 48 saatte doğrulanan ürün oranı; sorun varsa `[SAĞLIK]` talebi açar/günceller, düzelince kapatır. Depoya yazmaz. |
 
 GitHub Actions zamanlaması en iyi çaba esaslıdır; dakikası garanti değildir.
 

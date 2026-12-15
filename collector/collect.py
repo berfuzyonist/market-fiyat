@@ -4,7 +4,7 @@
 Kullanım: python3 collector/collect.py <market> <mod>
   migros full | migros deals
   sok full    | sok deals
-  bim aktuel
+  bim aktuel | a101 rotation | koop rotation
 Her market kendi dosyasına yazar: data/<market>.json ve data/status-<market>.json
 
 Kurallar:
@@ -44,20 +44,39 @@ class NotFound(Exception):
     """Kaynak 404 döndü: kategori/ürün kaldırılmış olabilir."""
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    # Keşfedilen adres başka bir adrese yönlenirse yeni robots denetimi olmadan izleme.
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+PUBLIC_MARKETS = {"a101": "https://www.a101.com.tr/", "koop": "https://www.tkkoop.com.tr/"}
+PUBLIC_OPENER = urllib.request.build_opener(NoRedirect())
+
+
 def _fetch(url, accept):
     """İsteği nazik aralıklarla yap; geçici ağ/5xx hatalarını sınırlı sayıda dene."""
     retries = max(0, int(CFG.get("retry_attempts", 2)))
     backoff = max(1, int(CFG.get("retry_backoff_seconds", 5)))
     status, body, size = 0, "", 0
     for attempt in range(retries + 1):
-        time.sleep(DELAY)
+        public = url.startswith(tuple(PUBLIC_MARKETS.values()))
+        rp = ROBOTS.get("https://" + urllib.parse.urlsplit(url).netloc) if public else None
+        wait = DELAY
+        if public and rp:
+            wait = max(wait, rp.crawl_delay(UA) or 0)
+            rate = rp.request_rate(UA)
+            if rate and rate.requests:
+                wait = max(wait, rate.seconds / rate.requests)
+        time.sleep(wait)
         req = urllib.request.Request(url, headers={
             "User-Agent": UA, "Accept": accept, "Accept-Language": "tr", "Accept-Encoding": "gzip"})
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
+            opener = PUBLIC_OPENER.open if public else urllib.request.urlopen
+            with opener(req, timeout=60) as r:
                 raw = r.read()
                 size = len(raw)
-                if r.headers.get("Content-Encoding") == "gzip":
+                if r.headers.get("Content-Encoding") == "gzip" or (public and raw.startswith(b"\x1f\x8b")):
                     raw = gzip.decompress(raw)
                 status, body = r.status, raw.decode("utf-8", "replace")
         except urllib.error.HTTPError as e:
@@ -82,6 +101,8 @@ def allowed(url):
             ERRORS.append({"url": base + "/robots.txt", "status": status,
                            "detail": "robots.txt okunamadı; tarama durduruldu"})
             raise Stop(f"{base}: robots.txt alınamadı (HTTP {status})")
+        if url.startswith(tuple(PUBLIC_MARKETS.values())) and (not body.strip() or "<html" in body.lower()):
+            raise Stop("robots.txt içeriği doğrulanamadı")
         rp = urllib.robotparser.RobotFileParser()
         rp.parse(body.splitlines())
         ROBOTS[base] = rp
@@ -388,8 +409,10 @@ def migros(products, notes):
     notes.append(f"{len(crawled)} üst kategori tarandı; {len(page_cache)} kategori sayfası tekrar istek yapılmadan önbellekten kullanıldı")
 # ---------- Şok ----------
 
-SOK_LINK = re.compile(r'<a href="(/[a-z0-9-]+-p-(\d+))"')
-TL = r"(\d[\d.]*,\d\d)"
+SOK_LINK = re.compile(
+    r"""<a\b[^>]*?\shref\s*=\s*["'](?:https://www\.sokmarket\.com\.tr)?"""
+    r"""(/[a-z0-9-]+-p-(\d+))/?(?:[?#][^"']*)?["'][^>]*>""", re.I)
+TL = r"(\d+(?:\.\d{3})*,\d{2})(?!\d)"
 
 
 def tl(text):
@@ -397,31 +420,105 @@ def tl(text):
 
 
 def sok_cards(body, cat=""):
-    """Şok kategori sayfasındaki ürün kartlarını ayıklar."""
+    """Kartı ürün adresiyle sınırla. React yorumları ve iç içe etiketler fiyatı bölebilir."""
     out, links = {}, list(SOK_LINK.finditer(body))
     for i, m in enumerate(links):
-        blk = body[m.end(): links[i + 1].start() if i + 1 < len(links) else m.end() + 6000]
-        title = re.search(r"<h2[^>]*>(.*?)</h2>", blk, re.S)
-        prices = [tl(x) for x in re.findall(r">" + TL + r"(?:<!-- -->)?\s*₺", blk)]
-        if not title or not prices:
+        end = min(links[i + 1].start(), m.end() + 12000) if i + 1 < len(links) else m.end() + 12000
+        blk = body[m.end():end].split("</article>", 1)[0].split("<script", 1)[0]
+        # Bazı şablonlarda fiyat ürün bağlantısının hemen dışında yer alır.
+        inner = blk.split("</a>", 1)[0]
+        if re.search(r"<h[1-4]\b", inner) and re.search(TL, inner):
+            blk = inner
+        title = re.search(r"<h([1-4])\b[^>]*>(.*?)</h\1>", blk, re.S | re.I)
+        if not title:
             continue
-        named = re.search(r'data-testid="discountedPrice">' + TL, blk)
-        price = tl(named.group(1)) if named else min(prices)
-        img = (re.search(r'<img src="(https://images\.ceptesok\.com/[^"]*product-assets[^"]+)"', blk)
-               or re.search(r'<img src="(https://images\.ceptesok\.com/(?!badge)[^"]+)"', blk))
-        out["sok:" + m.group(2)] = {
-            "id": "sok:" + m.group(2),
-            "market": "sok",
-            "name": html.unescape(re.sub(r"<[^>]+>", "", title.group(1))).strip(),
-            "price": price,
-            "regular": max(prices + [price]),
+        clean = html.unescape(re.sub(r"<!--.*?-->", "", blk[:title.start()] + blk[title.end():], flags=re.S))
+        amounts = {}
+        for _, key, content in re.findall(
+                r"""<([\w-]+)\b[^>]*\sdata-testid=["'](discountedPrice|originalPrice|price)["'][^>]*>(.*?)</\1>""",
+                clean, re.S | re.I):
+            amount = re.search(TL, re.sub(r"<[^>]*>", "", content))
+            if amount:
+                amounts[key.lower()] = tl(amount[1])
+        text = re.sub(r"<[^>]*>", " ", clean)
+        prices = [tl(x) for x in re.findall(r"(?<![\d.,])" + TL + r"\s*(?:₺|TL\b)", text)]
+        if not prices and not amounts:
+            continue
+        price = amounts.get("discountedprice", amounts.get("price", min(prices or amounts.values())))
+        regular = amounts.get("originalprice", max(prices + [price]))
+        img = (re.search(r'<img\b[^>]*?\ssrc="(https://images\.ceptesok\.com/[^"]*product-assets[^"]+)"', blk)
+               or re.search(r'<img\b[^>]*?\ssrc="(https://images\.ceptesok\.com/(?!badge)[^"]+)"', blk))
+        pid = "sok:" + m[2]
+        out[pid] = {
+            "id": pid, "market": "sok",
+            "name": html.unescape(re.sub(r"<[^>]+>", "", title[2])).strip(),
+            "price": price, "regular": max(price, regular),
             "in_stock": "Tükendi" not in blk and "Stokta yok" not in blk,
-            "image": img.group(1) if img else "",
-            "url": "https://www.sokmarket.com.tr" + m.group(1),
-            "cat": cat,
-            "promo": "",
+            "image": html.unescape(img[1]) if img else "",
+            "url": "https://www.sokmarket.com.tr" + m[1], "cat": cat, "promo": "",
         }
+    return list(out.values()) or sok_flight_cards(body, cat)
+
+
+def sok_flight_cards(body, cat):
+    """Görsel kart yoksa aynı sayfadaki Next.js ürün/fiyat çiftlerini oku."""
+    flat = _flight(body)
+    decoder = json.JSONDecoder()
+    variants, items, out = {}, [], {}
+    for m in re.finditer(r'"(initialVariant|productData|products|content)"\s*:\s*(?=[\[{])', flat):
+        try:
+            obj, _ = decoder.raw_decode(flat, m.end())
+        except ValueError:
+            continue
+        if m[1] == "initialVariant" and isinstance(obj, dict) and isinstance(obj.get("id"), str):
+            variants[obj["id"]] = obj
+        elif m[1] == "productData" and isinstance(obj, dict):
+            items.append(obj)
+        elif isinstance(obj, list):
+            items.extend(row for row in obj if isinstance(row, dict))
+
+    for item in items:
+        product = item.get("product")
+        if not isinstance(product, dict) or not isinstance(item.get("id"), str):
+            continue
+        pid = str(product.get("id", ""))
+        if not re.fullmatch(r"\d{1,12}", pid) or item["id"].split(".")[0] != pid:
+            continue
+        variant = product.get("variant")
+        path = str(variant.get("path") or "").split("?")[0].lstrip("/") if isinstance(variant, dict) else ""
+        if not re.fullmatch(r"[a-z0-9-]+-p-" + pid, path) or not isinstance(product.get("name"), str):
+            continue
+        source = item if isinstance(item.get("prices"), dict) else variants.get(item["id"], {})
+        prices = source.get("prices")
+        if not isinstance(prices, dict):
+            continue
+        values = []
+        for field in ("discounted", "original"):
+            entry = prices.get(field)
+            if entry is None:
+                continue
+            if not isinstance(entry, dict) or entry.get("currency") != "TRY":
+                break
+            value = entry.get("value")
+            if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
+                break
+            values.append(value)
+        else:
+            if not values:
+                continue
+            images = product.get("images")
+            image = images[0] if isinstance(images, list) and images else None
+            url = ""
+            if isinstance(image, dict) and image.get("host") == "https://images.ceptesok.com" and image.get("path"):
+                url = image["host"] + "/" + str(image["path"]).lstrip("/")
+            out[pid] = {"id": "sok:" + pid, "market": "sok", "name": product["name"].strip(),
+                        "price": values[0], "regular": max(values), "in_stock": bool(source.get("hasStock")),
+                        "image": url, "url": "https://www.sokmarket.com.tr/" + path, "cat": cat, "promo": ""}
     return list(out.values())
+
+
+class EmptySokPage(Stop):
+    """Tek kategori boşken diğer kategoriler okunabilir."""
 
 
 def sok_pages(slug, cat, products, notes, max_pages):
@@ -432,7 +529,8 @@ def sok_pages(slug, cat, products, notes, max_pages):
         cards = sok_cards(body, cat) if status == 200 else []
         if not cards:
             why = f"sayfa {page}: durum {status}, kart yok"
-            raise Stop(f"Şok kategorisi eksik/boş: {slug} ({why})")
+            error = EmptySokPage if status in (200, 404) else Stop
+            raise error(f"Şok kategorisi eksik/boş: {slug} ({why})")
         m = re.search(r'totalPages\\*":(\d+)', body)
         if m:
             pages = int(m.group(1))
@@ -476,8 +574,16 @@ def sok_campaigns(notes):
 def sok(products, notes):
     sok_campaigns(notes)
     c = CFG["sok"]
+    gaps = []
     for slug, cat in c["categories"].items():
-        sok_pages(slug, cat, products, notes, c["max_pages"])
+        try:
+            sok_pages(slug, cat, products, notes, c["max_pages"])
+        except EmptySokPage as exc:
+            gaps.append(str(exc))
+            if len(gaps) >= 3:
+                break
+    if gaps:
+        raise Stop(" / ".join(gaps))
     if not products:
         raise Stop("Şok tam taraması sıfır ürün döndürdü")
 
@@ -873,13 +979,14 @@ ONE = {"migros": migros_one, "sok": sok_one, "bim": bim_one}
 FIELDS = ["id", "name", "price", "regular", "in_stock", "image", "url", "cat", "promo", "seen"]
 # Markete özgü ek alanlar (sonda; eski dosyalarda yoksa boş sayılır, istemci alan adlarıyla okur).
 # brand: yapılandırılmış marka adı · sold: "kg" ise fiyat kilogram başınadır (tartılı ürün)
-EXTRA_FIELDS = {"migros": ["brand", "sold"]}
+EXTRA_FIELDS = {"migros": ["brand", "sold"], "a101": ["until"], "koop": ["until"]}
 
 
 def fields_of(market):
     return FIELDS + EXTRA_FIELDS.get(market, [])
-HOSTS = {"migros": "https://www.migros.com.tr/", "sok": "https://www.sokmarket.com.tr/", "bim": "https://www.bim.com.tr/"}
+HOSTS = {**PUBLIC_MARKETS, "migros": "https://www.migros.com.tr/", "sok": "https://www.sokmarket.com.tr/", "bim": "https://www.bim.com.tr/"}
 ID_RE = {"migros": r"migros:\d{4,12}", "sok": r"sok:\d{1,12}", "bim": r"bim:[A-Za-z0-9_.-]{1,160}"}
+ID_RE.update({m: m + r":[0-9a-f]{24}" for m in PUBLIC_MARKETS})
 JOBS = {
     ("migros", "full"): migros, ("migros", "deals"): migros_deals,
     ("sok", "full"): sok, ("sok", "deals"): sok_deals,
@@ -1117,7 +1224,9 @@ def main():
     if sys.argv[1] == "posters":
         return posters_main(sys.argv[2])
     market, mode = sys.argv[1], sys.argv[2]
-    fn = JOBS[(market, mode)]
+    rotating = mode == "rotation" and market in PUBLIC_MARKETS
+    if not rotating:
+        fn = JOBS[(market, mode)]
     (ROOT / "data").mkdir(exist_ok=True)
     t0 = time.time()
     started = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
@@ -1135,8 +1244,16 @@ def main():
         previous_status = {}
     previous_quality = previous_status.get("quality") or {}
     complete = True
+    cursor = dict(previous_status.get("cursor") or {})
     try:
-        fn(fresh, notes)
+        if rotating:
+            if __package__:
+                from .public_catalog import crawl
+            else:
+                from public_catalog import crawl
+            crawl(market, PUBLIC_MARKETS[market], CFG[market], cursor, get, ROBOTS, fresh, notes)
+        else:
+            fn(fresh, notes)
     except Stop as e:
         state = f"durduruldu: {e}"
     except NotFound as e:
@@ -1167,6 +1284,8 @@ def main():
             complete = False
         else:
             merged = fresh
+    elif rotating:
+        merged = {**old, **fresh}
     elif mode == "deals":
         merged = dict(old)
         for k, p in fresh.items():
@@ -1190,7 +1309,7 @@ def main():
     if state != "tamam":
         merged = dict(old)
         complete = False
-        if mode == "full" and fresh and old:
+        if fresh and (rotating or (mode == "full" and old)):
             for k, p in fresh.items():
                 merged[k] = {**p, "cat": p.get("cat") or (old.get(k) or {}).get("cat") or ""}
                 if not p.get("promo") and (old.get(k) or {}).get("promo") and market == "sok":
@@ -1303,6 +1422,9 @@ def main():
         "data_quality": invalid,
         "duration_seconds": round(time.time() - t0),
     }
+
+    if rotating:
+        status["cursor"] = cursor
 
     # Tek durum dosyasında mod başına son denemeyi sakla.
     last_by_mode = dict(previous_status.get("last_attempt_by_mode") or {})

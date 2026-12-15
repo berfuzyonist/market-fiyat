@@ -59,6 +59,7 @@ function rowsOf(d){
       // isteğe bağlı alanlar (yalnız bazı marketlerde): yapılandırılmış marka, tartılı satış ("kg")
       brand:at.brand!=null&&x[at.brand]?String(x[at.brand]):"",sold:at.sold!=null&&x[at.sold]==="kg"?"kg":"",
       // yayımda yazılan bölüm (reyon) anahtarı; eski veride yok → istemci addan/kategoriden hesaplar
+      until:at.until!=null&&Number.isInteger(x[at.until])?x[at.until]:null,
       dep:at.dep!=null&&typeof x[at.dep]==="number"?(d.deps||[])[x[at.dep]]||"":""}));
   }
   return out;
@@ -70,13 +71,23 @@ function rowsOf(d){
 function rowsFromSplit(cat,pr){
   if(!cat||!pr||!Array.isArray(cat.products)||!Array.isArray(pr.products))return null;
   if(!cat.v||cat.v!==pr.catalog||cat.products.length!==pr.products.length)return null;
-  const P=pr.products,base=pr.base||0,out=[];
-  const rows=cat.products.map((c,i)=>{const q=P[i];
-    // fiyat dosyası: [fiyat, etiket fiyatı (0 = fiyatla aynı), stok, kampanya, doğrulama - base (sn)]
-    // katalogda ek alanlar (marka, satış birimi) varsa sona eklenir
-    return[c[0],c[1],q[0],q[1]||q[0],q[2],c[2],c[3],c[4],q[3],q[4]==null?null:base+q[4],...c.slice(5)]});
-  return rowsOf({updated:pr.updated,prefix:cat.prefix,cats:cat.cats,deps:cat.deps,
-    fields:["id","name","price","regular","in_stock","image","url","cat","promo","seen",...(cat.fields||[]).slice(5)],products:rows});
+  // build_client sıralama, tekrar eleme ve ad biçimlendirmeyi zaten yaptı.
+  // Geçici bir tam katalog dizisi kurmadan doğrudan ürün nesnelerini oluştur.
+  const base=pr.base||0,out=[],updated=toTs(pr.updated),fields=cat.fields||[];
+  const brand=fields.indexOf("brand"),sold=fields.indexOf("sold"),dep=fields.indexOf("dep"),until=fields.indexOf("until");
+  for(let i=0;i<cat.products.length;i++){
+    const c=cat.products[i],q=pr.products[i];
+    if(!Array.isArray(c)||!Array.isArray(q)||typeof c[0]!=="string"||typeof c[1]!=="string"||!c[1].trim())return null;
+    const id=c[0],market=id.slice(0,id.indexOf(":")),price=q[0];
+    if(id.indexOf(":")<=0||!Number.isFinite(price)||price<=0||cat.market&&market!==cat.market)return null;
+    const p=cat.prefix?.[market]||{},raw=String(q[3]||""),money=raw.includes(MONEY);
+    out.push(row({id,market,name:c[1],price,regular:Number.isFinite(q[1])&&q[1]>price?q[1]:price,
+      in_stock:!!q[2],image:c[2]?(p.image||"")+c[2]:"",url:c[3]?(p.url||"")+c[3]:"",
+      cat:cat.cats?.[market]?.[c[4]]||"",promo:money?raw.split(" · ").filter(s=>s&&s!==MONEY).join(" · "):raw,
+      money,seen:Number.isInteger(q[4])?base+q[4]:updated,brand:c[brand]||"",sold:c[sold]==="kg"?"kg":"",
+      until:Number.isInteger(c[until])?c[until]:null,dep:cat.deps?.[c[dep]]||""}));
+  }
+  return out;
 }
 
 // promo metninden kampanya türü ve "tanesi kaça gelir" hesabı
@@ -285,6 +296,10 @@ function histInfo(points,o,now){
     atLow:P.length>1&&cur.price<=lo+0.005&&hi>lo+0.005,events:ev,lastDisc:lastOf("disc"),lastPromo:lastOf("promo"),lastHike:lastOf("hike")};
 }
 
-const api={pretty,productFromURL,addProductLink,rowsFromSplit,histInfo,searchWords,searchScore,variants,queryPlan,matchPlan,resolvePlan,fold,toTs,rowsOf,promoOf,bimWhen,enrich,usable,disc,ago,priceUpdateLink,freshness,MONEY,STALE_HOURS};
+function catalogLive(o,now){
+  if(o.market!=="a101"&&o.market!=="koop")return true;
+  return o.seen>now-10*86400&&(!o.until||o.until>now);
+}
+const api={catalogLive,pretty,productFromURL,addProductLink,rowsFromSplit,histInfo,searchWords,searchScore,variants,queryPlan,matchPlan,resolvePlan,fold,toTs,rowsOf,promoOf,bimWhen,enrich,usable,disc,ago,priceUpdateLink,freshness,MONEY,STALE_HOURS};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.MFC=api;
 })(typeof window!=="undefined"?window:globalThis);

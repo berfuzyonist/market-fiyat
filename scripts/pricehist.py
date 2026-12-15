@@ -6,7 +6,7 @@ Dosya: data/history-<market>.json
   "v": 2, "market": "migros", "updated": "<ISO 8601 UTC>", "since": <takibin başladığı Unix saniye>,
   "items": {"migros:123": [[ts, price, regular, "kaynak", "kampanya"], ...]}
 }
-- ts: Unix saniye (UTC). kaynak: full | deals | aktuel | manual. kampanya: "2 Al 1 Öde" gibi metin ya da "".
+- ts: Unix saniye (UTC). kaynak: full | deals | aktuel | rotation | manual. kampanya: "2 Al 1 Öde" gibi metin ya da "".
 - Her yayımda fiyat, etiket (indirimsiz) fiyatı ve kampanya metni karşılaştırılır; biri değiştiyse nokta eklenir.
   Aynı değerler tekrar eklenmez; bir ürün için ilk değişimde eski durum da (bilinen doğrulama zamanıyla)
   başlangıç noktası olarak yazılır. v1 dosyalarındaki 4 alanlı noktalar kampanyasız sayılır.

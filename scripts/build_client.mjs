@@ -11,7 +11,7 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 const MF = require("../js/match.js"), C = require("../js/core.js");
-const MARKETS = ["migros", "sok", "bim"], DIR = "data/client";
+const MARKETS = ["migros", "sok", "bim", "a101", "koop"], DIR = "data/client";
 mkdirSync(DIR, { recursive: true });
 const load = (p) => { try { return JSON.parse(readFileSync(p, "utf8")); } catch { return null; } };
 const dump = (o) => JSON.stringify(o, null, 0);

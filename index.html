@@ -2,30 +2,48 @@
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07070b">
-<title>Market Fiyat · Şok, Migros, BİM fiyatları tek yerde</title>
+<title>Market Fiyat · Şok, A101, Tarım Kredi, Migros ve BİM</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Şok, Migros ve BİM fiyatlarını, kampanyalarını ve afişlerini tek yerde karşılaştıran kişisel alışveriş listesi.">
+<meta name="description" content="Şok, Migros ve BİM kataloglarını A101 ve Tarım Kredi KOOP Market bültenleri ve kendi raf fiyatlarınla karşılaştır.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://berfuzyonist.github.io/market-fiyat/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:site_name" content="Market Fiyat">
-<meta property="og:title" content="Market Fiyat · Şok, Migros, BİM fiyatları tek yerde">
+<meta property="og:title" content="Market Fiyat · Şok, A101, Tarım Kredi, Migros ve BİM">
 <meta property="og:description" content="Fiyatları, kampanyaları ve afişleri karşılaştır; alışveriş listeni en ucuz markete göre böl.">
 <meta property="og:url" content="https://berfuzyonist.github.io/market-fiyat/">
 <meta property="og:image" content="https://berfuzyonist.github.io/market-fiyat/icon-512.png">
+<!-- Katalog istekleri uygulama kodunun yüklenmesini beklemez. -->
+<script>
+window.catalogRequests=new Map();
+function startCatalogRequest(path){
+  const request=fetch(path,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
+  window.catalogRequests.set(path,request);
+  return request;
+}
+startCatalogRequest("data/client/index.json").then(index=>{
+  if(!index?.markets)return;
+  for(const [market,entry] of Object.entries(index.markets)){
+    if(!/^(migros|sok|bim|a101|koop)$/.test(market)||index.paused?.includes(market))continue;
+    startCatalogRequest("data/client/"+market+"-catalog.json?h="+entry.catalog);
+    startCatalogRequest("data/client/"+market+"-prices.json");
+  }
+  startCatalogRequest("data/client/groups.json");
+});
+</script>
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css?v=3c8ba4e61a">
 <link rel="stylesheet" href="css/app.css?v=85219587ad">
-<link rel="stylesheet" href="css/tw.css?v=5b8c23b332">
+<link rel="stylesheet" href="css/tw.css?v=50e33e55d5">
 <link rel="stylesheet" href="css/apple.css?v=655450e135">
-<link rel="stylesheet" href="css/gece.css?v=7ba496d6f6">
+<link rel="stylesheet" href="css/gece.css?v=9cedb8ff06">
 <script src="js/theme.js?v=d9df6df968"></script>
-<script src="js/icons.js?v=71ea714df2"></script>
+<script defer src="js/icons.js?v=71ea714df2"></script>
 </head>
 <body class="apple gece bg-[#f3f6f4] text-stone-900 dark:bg-stone-950 dark:text-stone-100 font-sans antialiased">
 
@@ -72,11 +90,16 @@
 
   <!-- Ana sayfa -->
   <div id="home" class="space-y-7">
-    <h1 class="sr-only">Market Fiyat: Şok, Migros ve BİM fiyatları, kampanyaları ve afişleri tek yerde</h1>
+    <h1 class="sr-only">Market Fiyat · Şok, A101, Tarım Kredi, Migros ve BİM</h1>
 
     <!-- 1. Listem: en sık iş; liste varsa en ucuz plan özeti -->
     <section id="hStory" aria-label="Afiş ve kampanya hikâyeleri" class="!mt-0"></section>
     <section id="hList" aria-label="Alışveriş listem"></section>
+
+    <section aria-label="Marketler">
+      <div class="shelf-head"><h2>Marketler</h2><button data-view="status" data-plain="1" class="see-all">Veri durumu<i data-lucide="chevron-right" class="w-4 h-4"></i></button></div>
+      <div id="stores" class="market-grid"></div>
+    </section>
 
     <!-- Öne çıkanlar: 3B kapak akışı -->
     <section id="hPulse" data-reveal aria-label="Bugünün indirim özeti"></section>
@@ -119,11 +142,7 @@
       <div id="units" class="grid grid-rows-2 grid-flow-col auto-cols-max gap-2 overflow-x-auto noscroll -mx-3 px-3 pb-1"></div>
     </section>
 
-    <section data-reveal aria-label="Marketler">
-      <div class="shelf-head"><h2>Marketler</h2><button data-view="status" data-plain="1" class="see-all">Veri durumu<i data-lucide="chevron-right" class="w-4 h-4"></i></button></div>
-      <div id="stores" class="grid grid-cols-3 gap-2.5 lg:gap-4"></div>
-      <div id="hStaple" class="mt-3"></div>
-    </section>
+    <div id="hStaple"></div>
 
     <section aria-label="Öne çıkanlar" class="hidden"><div id="banner"></div><div id="dots"></div></section>
     <div id="recent" class="hidden"></div>
@@ -139,7 +158,7 @@
       <select id="cSort" aria-label="Sıralama" class="sel lg:w-56">
         <option value="pct">Fark oranı (%)</option><option value="diff">Fark tutarı (₺)</option><option value="name">Ada göre</option>
       </select>
-      <label class="flex items-center gap-2 text-sm font-semibold whitespace-nowrap"><input id="cThree" type="checkbox" class="w-5 h-5 accent-emerald-600">Sadece 3 markette olanlar</label>
+      <label class="flex items-center gap-2 text-sm font-semibold whitespace-nowrap"><input id="cThree" type="checkbox" class="w-5 h-5 accent-emerald-600">En az 3 markette olanlar</label>
     </div>
     <p id="cInfo" class="text-sm text-stone-500 mt-4 mb-2"></p>
     <div id="cGrid" class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3 items-start"></div>
@@ -165,6 +184,7 @@
   <!-- Tüm ürünler -->
   <div id="browse" class="hidden">
     <h2 class="page-title" id="bTitle">Tüm ürünler</h2>
+    <div id="marketInfo"></div>
     <div id="bGrp" class="cats noscroll mt-3"></div>
     <div class="filters">
       <div id="bMk" class="flex gap-2 overflow-x-auto noscroll lg:flex-1"></div>
@@ -217,6 +237,22 @@
   <p class="text-xs text-stone-500 mt-10 leading-relaxed">Fiyatlar marketlerin online satış fiyatıdır; şube rafındaki fiyat, stok ve kampanya farklı olabilir. BİM yalnızca haftalık aktüel ve indirim ürünlerini yayımlar. Eşleştirme ürün adına göre otomatik yapılır; satın almadan önce ürünü kontrol edin. <a href="yasal.html" class="underline font-semibold">Yasal uyarı, kullanım koşulları ve gizlilik</a> · <a href="mailto:supermarketfiyatlari@gmail.com" class="underline">İletişim ve kaldırma talepleri</a></p>
 </main>
 
+<dialog id="shelfDialog" aria-labelledby="shelfTitle">
+  <form id="shelfForm">
+    <div class="flex items-center justify-between">
+      <h2 id="shelfTitle">Raf fiyatı ekle</h2>
+      <button type="button" id="closeShelf" aria-label="Kapat" class="icon-btn"><i data-lucide="x"></i></button>
+    </div>
+    <label>Market<select id="shelfMarket" required></select></label>
+    <label>Ürün adı ve paket boyu<input id="shelfName" required minlength="3" maxlength="150" autocomplete="off" placeholder="Örn. Birşah Süt 1 L"></label>
+    <div id="shelfMatches"></div>
+    <label>Etiket fiyatı (₺)<input id="shelfPrice" required inputmode="decimal" autocomplete="off" maxlength="9" placeholder="0,00"></label>
+    <p>Yalnızca bu cihazda saklanır. Aynı adlı ürünle 48 saat boyunca karşılaştırılır. Marka ve gramajı kontrol et.</p>
+    <p role="alert" id="shelfError"></p>
+    <button type="submit" class="shelf-action">Fiyatı kaydet</button>
+    <button type="button" id="deleteShelf" hidden>Bu fiyatı sil</button>
+  </form>
+</dialog>
 <div id="printArea" aria-hidden="true"></div>
 
 <div id="viewer" class="hidden fixed inset-0 z-[55] bg-black/95 flex flex-col" role="dialog" aria-label="Afiş">
@@ -226,6 +262,7 @@
     <button data-vx class="icon-btn" aria-label="Kapat"><i data-lucide="x" class="w-5 h-5"></i></button>
   </div>
   <div id="vBox" class="flex-1 min-h-0 overflow-auto grid place-items-center px-2 pb-4"><img id="vImg" class="max-w-full max-h-full object-contain rounded-lg pop-in" alt=""></div>
+  <button id="vShelf" hidden class="shelf-action mx-auto mb-4">+ Afişten fiyat ekle</button>
   <button data-vprev class="icon-btn absolute left-2 top-1/2 text-white" aria-label="Önceki"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
   <button data-vnext class="icon-btn absolute right-2 top-1/2 text-white" aria-label="Sonraki"><i data-lucide="chevron-right" class="w-6 h-6"></i></button>
 </div>
@@ -245,11 +282,12 @@
     <button data-view="list" id="navList"><i data-lucide="shopping-cart" class="w-5 h-5"></i>Listem<span id="n" class="nav-count" style="display:none"></span></button>
   </div>
 </nav>
-<script src="js/match.js?v=2982c42669"></script>
-<script src="js/core.js?v=992809f30f"></script>
-<script src="js/alerts.js?v=62fda50535"></script>
-<script src="js/insights.js?v=839b613725"></script>
-<script src="js/budget.js?v=dbd7b0782d"></script>
-<script src="js/basket.js?v=460949c3d5"></script>
-<script src="js/app.js?v=ef68d317b3"></script>
+<script defer src="js/match.js?v=2982c42669"></script>
+<script defer src="js/core.js?v=fd220d1500"></script>
+<script defer src="js/alerts.js?v=62fda50535"></script>
+<script defer src="js/insights.js?v=839b613725"></script>
+<script defer src="js/budget.js?v=dbd7b0782d"></script>
+<script defer src="js/basket.js?v=460949c3d5"></script>
+<script defer src="js/shelf.js?v=652c5ba519"></script>
+<script defer src="js/app.js?v=ad5ca74b9b"></script>
 </body></html>

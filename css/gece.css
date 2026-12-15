@@ -190,3 +190,35 @@ html.dark .apple.gece{--bg:#07070b;--surface:rgb(255 255 255/.05);--card:rgb(22 
 .legal-ok{display:block;width:100%;margin-top:16px;height:52px;border-radius:999px;background:#f5f5f7;color:#07070b;font:800 16px Manrope,Inter,sans-serif}
 .legal-ok:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){.legal,.legal-card{animation:none}}
+
+/* Market rafı ve kişisel etiketler */
+.market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+@media(min-width:760px){.market-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.market-grid button,.market-info{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:14px;min-width:0}
+.market-grid button{background:linear-gradient(145deg,color-mix(in srgb,var(--mc) 16%,transparent),transparent 85%),var(--surface);text-align:left;transition:transform .2s}
+.market-grid button:active{transform:scale(.96)}
+.market-grid b,.market-grid span,.market-grid small{display:block}
+.market-grid b{font:800 clamp(13px,3.65vw,17px) var(--hd);letter-spacing:-.035em}
+.market-grid b::before{content:"";display:block;width:26px;height:4px;border-radius:4px;background:var(--mc);margin-bottom:10px}
+.market-grid span{font-weight:650;font-size:12px;margin:5px 0 2px}
+.market-grid small{font-size:11px;color:var(--ink2)}
+.market-grid .warning{color:#ffcb7b}
+.market-grid .market-add{border-style:dashed;--mc:#c7a6ff}
+.market-add svg{width:20px;height:20px;color:var(--accent);margin-bottom:5px}
+.market-grid .market-add b::before{display:none}
+.market-info{margin-top:12px;font-size:14px;color:var(--ink2)}
+.market-info strong{color:var(--ink)}
+.market-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin-top:12px;font-size:13px;font-weight:700;color:var(--accent)}
+.shelf-action{border-radius:99px;padding:11px 17px;font-size:14px;color:#111119;background:#f5f5f7;font-weight:750}
+#shelfDialog{margin:auto;width:min(92vw,430px);border:1px solid #41414b;border-radius:24px;background:#191923;color:#f5f5f7;padding:21px;max-height:90dvh;overflow:auto}
+#shelfDialog::backdrop{background:#030307b8;backdrop-filter:blur(8px)}
+#shelfForm{display:grid;gap:15px}
+#shelfTitle{font:800 22px var(--hd)}
+#shelfForm label{font-size:13px;font-weight:650}
+#shelfForm input,#shelfForm select{width:100%;background:#292934;color:#fafafa;border:1px solid #484858;border-radius:13px;font-size:16px;margin-top:6px;padding:12px}
+#shelfForm p{font-size:13px;color:#cfcfd8;line-height:1.5}
+#shelfForm #shelfError,#deleteShelf{color:#ff9ca8}
+#shelfError:empty,#shelfMatches:empty{display:none}
+#shelfMatches button{display:block;width:100%;text-align:left;font-size:13px;padding:9px 0;border-bottom:1px solid var(--line)}
+#shelfMatches{max-height:130px;overflow:auto}
+@media(max-width:380px){.market-grid button{padding:11px 8px}.market-grid span{font-size:11px}}

@@ -2,13 +2,13 @@
 """E-posta afişleri: marketlerin bülten/afiş aboneliğiyle gönderdiği e-postalardan (yalnızca bu iş için
 açılmış Gmail kutusu). Şu an: A101 (afiş aboneliği), Tarım Kredi Kooperatif Market (bülten).
 
-Siteye istek atılmaz; A101'in kendi gönderdiği e-postalar okunur. Kimlik bilgileri yalnızca GitHub gizli
-ayarlarında (A101_MAIL_USER, A101_MAIL_PASS: Google uygulama şifresi). Yalnızca A101 göndericili e-postalar
-okunur; e-posta içeriği ve adresler kayda geçmez.
+Market sitelerine istek atılmaz. Kimlik bilgileri yalnızca GitHub gizli
+ayarlarında (A101_MAIL_USER, A101_MAIL_PASS: Google uygulama şifresi). Afişler ve açık tarihli ürün teklifleri işlenir.
 
 Çıktı: data/posters-<market>.json (diğer marketlerin afiş biçimiyle aynı). Okuma başarısız olursa eski dosya
-korunur. --deneme: yalnızca bağlantıyı ve bulunan A101 e-postalarının konu/görsel sayısını yazar.
+korunur. --deneme: yalnızca bağlantıyı ve bulunan bültenlerin konu/görsel sayısını yazar.
 """
+import datetime
 import email
 import email.header
 import email.utils
@@ -23,10 +23,10 @@ import sys
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-# market → (IMAP FROM araması, gönderenin alan adında geçmesi gerekenler, ad)
+# market → (IMAP FROM araması, izin verilen gönderen alan adları, ad)
 SENDERS = {
     "a101": (["a101"], ["a101.com.tr", "a101.com"], "A101"),
-    "koop": (["tkkoop", "tarimkredi", "koopmarket", "kooperatif"], ["tkkoop.com.tr", "tarimkredi", "koopmarket", "kooperatif"], "Tarım Kredi"),
+    "koop": (["tkkoop", "tarimkredi", "koopmarket", "kooperatif"], ["tkkoop.com.tr", "tarimkredi.org.tr", "koopmarket.com.tr", "tarimkredikoop.com.tr"], "Tarım Kredi"),
 }
 DAYS = 21
 MIN_SIDE = 400  # e-postadaki küçük simge/logo görselleri elenir (boyut yazıyorsa)
@@ -73,6 +73,67 @@ def links(doc):
     return [html.unescape(u) for u in re.findall(r'<a\b[^>]*href\s*=\s*["\'](https://[^"\']+)', doc, flags=re.I)]
 
 
+def belongs(host, domains):
+    return any(host == d or host.endswith("." + d) for d in domains)
+
+
+def authenticated(msg, host):
+    """Gmail'in ilk doğrulama sonucunda gönderen alanının DMARC denetimi geçmeli."""
+    result = msg.get("Authentication-Results", "").lower().strip()
+    if not result.startswith("mx.google.com;"):
+        return False
+    match = re.search(r"\bdmarc=pass\b[^;]*\bheader\.from=([^;\s]+)", result)
+    return bool(match and match[1] == host)
+
+
+def structured_prices(doc, ts):
+    """Sadece açık fiyat, para birimi ve son gün taşıyan Product/Offer satırları.
+    Kişisel bağlantı, takip kodu ve bülten metni fiyat dosyasına taşınmaz.
+    """
+    def walk(value):
+        if isinstance(value, list):
+            for item in value:
+                yield from walk(item)
+        elif isinstance(value, dict):
+            if value.get("@type") == "Product":
+                yield value
+            for key in ("@graph", "itemListElement", "item", "mainEntity"):
+                yield from walk(value.get(key))
+
+    def boundary(day):
+        if not isinstance(day, str) or not re.fullmatch(r"\d{4}-\d\d-\d\d", day):
+            raise ValueError()
+        return int(datetime.datetime.fromisoformat(day + "T00:00:00+03:00").timestamp())
+
+    for body in re.findall(r"""<script\b[^>]*\stype=["']application/ld\+json["'][^>]*>(.*?)</script>""",
+                           doc, re.I | re.S):
+        try:
+            data = json.loads(body)
+        except ValueError:
+            continue
+        for product in walk(data):
+            name = product.get("name")
+            if not isinstance(name, str) or not 3 <= len(name.strip()) <= 150:
+                continue
+            offer = product.get("offers")
+            if not isinstance(offer, dict) or offer.get("@type") != "Offer" or offer.get("priceCurrency") != "TRY":
+                continue
+            if str(offer.get("availability", "InStock")).split("/")[-1] != "InStock":
+                continue
+            raw = str(offer.get("price"))
+            if not re.fullmatch(r"\d{1,6}([.,]\d{1,2})?", raw):
+                continue
+            try:
+                start = boundary(offer["validFrom"]) if "validFrom" in offer else int(ts)
+                end = boundary(offer.get("priceValidUntil")) + 86400
+            except ValueError:
+                continue
+            price = float(raw.replace(",", "."))
+            if price > 0 and start < end and ts < end <= ts + 31 * 86400:
+                yield {"name": " ".join(name.split()), "price": price, "seen": int(ts),
+                       "start": start, "end": end}
+
+
 def fetch(user, pwd, market):
     froms, domains, _ = SENDERS[market]
     box = imaplib.IMAP4_SSL("imap.gmail.com", 993, timeout=60)
@@ -91,15 +152,16 @@ def fetch(user, pwd, market):
             continue
         msg = email.message_from_bytes(raw)
         frm = email.utils.parseaddr(msg.get("From", ""))[1].lower()
-        if not any(d in frm.split("@")[-1] for d in domains):
+        if not belongs(frm.split("@")[-1], domains):
             continue  # yalnızca marketin kendi alan adından gelenler
         try:
             ts = email.utils.parsedate_to_datetime(msg.get("Date")).timestamp()
         except (TypeError, ValueError):
-            ts = time.time()
+            continue
         doc = html_part(msg)
         mails.append({"subject": " ".join(dec(msg.get("Subject")).split()), "ts": ts, "images": poster_images(doc),
-                      "links": links(doc), "domain": frm.split("@")[-1]})
+                      "links": links(doc), "prices": list(structured_prices(doc, ts)) if authenticated(msg, frm.split("@")[-1]) else [],
+                      "domain": frm.split("@")[-1]})
     box.logout()
     return mails
 
@@ -111,7 +173,7 @@ def build(mails, market):
         title = m["subject"] or f"{name} afişi"
         day = time.strftime("%d.%m.%Y", time.gmtime(m["ts"] + 3 * 3600))
         home = {"a101": "https://www.a101.com.tr/", "koop": "https://www.tkkoop.com.tr/"}[market]
-        url = next((u for u in m["links"] if home.split("//")[1].strip("/") in u and ("afis" in u or "aktuel" in u or "kampanya" in u)), home)
+        url = next((u.split("?")[0].split("#")[0] for u in m["links"] if u.startswith(home) and ("afis" in u or "aktuel" in u or "kampanya" in u)), home)
         key = hashlib.sha1(title.encode()).hexdigest()[:10]
         for i, img in enumerate(m["images"][:12]):
             items.append({"market": market, "id": f"{market}:{key}:{i}", "title": title, "group": "Afiş",
@@ -167,21 +229,24 @@ def main(argv):
             print(f"{name}: son {DAYS} günde {len(mails)} e-posta")
             for m in mails:
                 hosts = sorted({re.sub(r'^https://([^/]+)/.*', r'\1', u) for u in m["images"]})
-                print(f"- {m['domain']} · {m['subject'][:80]} · {len(m['images'])} görsel · {', '.join(hosts)}")
+                print(f"- {m['domain']} · {m['subject'][:80]} · {len(m['prices'])} fiyat · {len(m['images'])} görsel · {', '.join(hosts)}")
             continue
         items = build(mails, market)
         out = ROOT / "data" / f"posters-{market}.json"
-        if not items:
-            print(f"{name}: e-postada afiş bulunamadı; dosya değişmedi.")
+        prices = [row for mail in mails for row in mail["prices"]]
+        if not items and not prices:
+            print(f"{name}: e-postada afiş veya fiyat bulunamadı; dosya değişmedi.")
             continue
         old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
-        if old.get("items") == items:
+        items = items or old.get("items", [])
+        prices = prices or old.get("prices", [])
+        if old.get("items") == items and old.get("prices", []) == prices:
             print(f"{name}: değişiklik yok")
             continue
         out.write_text(json.dumps({"market": market, "updated": time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime()),
-                                   "source": f"{name} e-posta aboneliği", "items": items},
+                                   "source": f"{name} e-posta aboneliği", "items": items, "prices": prices},
                                   ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        print(f"{name}: {len(items)} afiş yazıldı")
+        print(f"{name}: {len(items)} afiş, {len(prices)} tarihli fiyat yazıldı")
     return rc
 
 if __name__ == "__main__":

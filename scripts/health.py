@@ -12,10 +12,10 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Marketin verisi bu kadar saatten eskiyse sorun sayılır (zamanlanmış çalıştırma sıklığına göre).
-MAX_AGE_HOURS = {"migros": 6, "sok": 6, "bim": 30}
+MAX_AGE_HOURS = {"migros": 6, "sok": 6, "bim": 30, "a101": 18, "koop": 18}
 # Ürünlerin en az bu oranı son 48 saatte kaynaktan doğrulanmış olmalı.
 MIN_FRESH_RATIO = {"migros": 0.6, "sok": 0.6, "bim": 0.5}
-NAMES = {"migros": "Migros", "sok": "Şok", "bim": "BİM"}
+NAMES = {"migros": "Migros", "sok": "Şok", "bim": "BİM", "a101": "A101", "koop": "Tarım Kredi"}
 # Depo boyutu: GitHub 50 MB üstü dosyada uyarır, 100 MB'ı reddeder; Pages sitesi ve depo için önerilen üst sınır 1 GB.
 FILE_WARN_MB = 25
 DATA_WARN_MB = 80
@@ -56,13 +56,18 @@ def ts(value):
 def check(now=None):
     now = now or datetime.datetime.now(datetime.timezone.utc)
     report = {"checked_at": now.isoformat(timespec="seconds"), "markets": {}, "problems": []}
+    config = ROOT / "config.json"
+    paused = json.loads(config.read_text(encoding="utf-8")).get("paused_markets", []) if config.exists() else []
     for m in MAX_AGE_HOURS:
+        if m in paused:
+            continue
         status, data = {}, {}
         try:
             status = json.loads((ROOT / "data" / f"status-{m}.json").read_text(encoding="utf-8"))
             data = json.loads((ROOT / "data" / f"{m}.json").read_text(encoding="utf-8"))
         except (OSError, ValueError) as e:
-            report["problems"].append(f"{NAMES[m]}: veri/durum dosyası okunamadı ({type(e).__name__})")
+            if not status:
+                report["problems"].append(f"{NAMES[m]}: veri/durum dosyası okunamadı ({type(e).__name__})")
         updated = ts(data.get("updated"))
         age_h = round((now - updated).total_seconds() / 3600, 1) if updated else None
         fields = data.get("fields") or []
@@ -78,7 +83,7 @@ def check(now=None):
         report["markets"][m] = entry
         if age_h is None or age_h > MAX_AGE_HOURS[m]:
             report["problems"].append(f"{NAMES[m]}: veri {age_h if age_h is not None else '?'} saattir güncellenmedi (sınır {MAX_AGE_HOURS[m]} sa); son deneme: {status.get('status')}")
-        if fresh is not None and fresh < MIN_FRESH_RATIO[m]:
+        if m in MIN_FRESH_RATIO and fresh is not None and fresh < MIN_FRESH_RATIO[m]:
             report["problems"].append(f"{NAMES[m]}: ürünlerin yalnızca %{fresh * 100:.0f}'i son 48 saatte doğrulandı (beklenen ≥ %{MIN_FRESH_RATIO[m] * 100:.0f})")
         failing = [k for k, v in attempts.items() if str(v.get("status") or "").startswith(("hata", "durduruldu"))]
         entry["failing_modes"] = failing

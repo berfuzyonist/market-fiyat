@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT / "collector"))
 import collect  # noqa: E402
 
 SITE = "https://berfuzyonist.github.io/market-fiyat/"
-NAMES = {"sok": "Şok", "migros": "Migros", "bim": "BİM", "a101": "A101", "koop": "Tarım Kredi"}  # A101: yalnız afiş (e-posta)
+NAMES = {"sok": "Şok", "migros": "Migros", "bim": "BİM", "a101": "A101", "koop": "Tarım Kredi"}
 STATE = ROOT / "data" / "notify-state.json"
 REPO = os.environ.get("GITHUB_REPOSITORY", "berfuzyonist/market-fiyat")
 OWNER = REPO.split("/")[0]
@@ -49,8 +49,13 @@ def load_products():
     out = {}
     for m in NAMES:
         path = ROOT / "data" / f"{m}.json"
-        if path.exists():
-            out.update(collect.parse_file(path, m) or {})
+        if path.exists() and not collect.paused(m):
+            rows = collect.parse_file(path, m)
+            if m in collect.PUBLIC_MARKETS:
+                now = time.time()
+                rows = {k: v for k, v in rows.items() if (v.get("seen") or 0) > now - 10 * 86400
+                        and (not v.get("until") or v["until"] > now)}
+            out.update(rows)
     return out
 
 
@@ -65,7 +70,7 @@ def parse_watch(body):
     """Talep metninden takip listesi: her satır 'market:id | ad | hedef=12,50' (hedef isteğe bağlı)."""
     out = {}
     for line in (body or "").splitlines():
-        m = re.match(r"\s*[-*]?\s*((?:sok|migros|bim):[\w.\-]+)\s*(?:\|(.*))?$", line)
+        m = re.match(r"\s*[-*]?\s*((?:sok|migros|bim|a101|koop):[\w.\-]+)\s*(?:\|(.*))?$", line)
         if not m:
             continue
         t = re.search(r"hedef\s*=\s*([\d.,]+)", m.group(2) or "")
@@ -81,7 +86,7 @@ def parse_watch(body):
 
 def parse_barcodes(body):
     """Talepteki 'barkod 8690504017301 = sok:10' satırları: kullanıcının öğrettiği barkodlar."""
-    return {m.group(1): m.group(2) for m in re.finditer(r"barkod\s+(\d{8,14})\s*=\s*((?:sok|migros|bim):[\w.\-]+)", body or "")}
+    return {m.group(1): m.group(2) for m in re.finditer(r"barkod\s+(\d{8,14})\s*=\s*((?:sok|migros|bim|a101|koop):[\w.\-]+)", body or "")}
 
 
 def watch_issue():

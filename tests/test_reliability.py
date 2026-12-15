@@ -3,6 +3,7 @@
 Ağ istekleri taklit edilir (simülasyon); Şok/BİM ürün sayfası örnekleri gerçek
 sayfalardan kırpılmıştır (tests/fixtures).
 """
+import datetime
 import json
 import pathlib
 ROOT_DIR = pathlib.Path(__file__).resolve().parent.parent
@@ -333,7 +334,9 @@ class MainMergeTests(unittest.TestCase):
         (self.root / "data").mkdir()
         old = {"sok:1": prod("sok:1", price=10), "sok:2": prod("sok:2", name="İki 1 L", price=20, regular=25),
                "sok:3": prod("sok:3", name="Üç 1 L", price=30)}
-        collect.write("sok", old, "2026-11-20T00:00:00+00:00", self.root / "data" / "sok.json")
+        # Eski katalog bir gün önce okundu. Sabit tarih 10 günlük silme eşiğini aşar.
+        self.yesterday = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=1)).isoformat()
+        collect.write("sok", old, self.yesterday, self.root / "data" / "sok.json")
         patcher = patch.object(collect, "ROOT", self.root)
         patcher.start()
         self.addCleanup(patcher.stop)
@@ -376,7 +379,7 @@ class MainMergeTests(unittest.TestCase):
         self.assertEqual((self.root / "data" / "sok.json").read_text(encoding="utf-8"), before)
         self.assertFalse(status["complete"])
         self.assertFalse(status["partial"])
-        self.assertEqual(status["data_updated"], "2026-11-20T00:00:00+00:00")
+        self.assertEqual(status["data_updated"], self.yesterday)
 
     def test_interrupted_full_crawl_publishes_what_it_read(self):
         """403 ile yarıda kalan tam tarama: okunan fiyatlar yayımlanır, kalanlar silinmez."""
@@ -390,7 +393,7 @@ class MainMergeTests(unittest.TestCase):
         self.assertEqual(data["sok:2"]["price"], 20)
         self.assertTrue(status["partial"])
         self.assertFalse(status["complete"])
-        self.assertNotEqual(status["data_updated"], "2026-11-20T00:00:00+00:00")
+        self.assertNotEqual(status["data_updated"], self.yesterday)
 
     def test_suspiciously_small_full_crawl_does_not_delete_catalog(self):
         def job(products, notes):
@@ -404,7 +407,7 @@ class MainMergeTests(unittest.TestCase):
     def test_long_unseen_products_are_dropped(self):
         cat = collect.read_old("sok")
         cat["sok:3"]["seen"] = 1000  # yıllardır görülmemiş
-        collect.write("sok", cat, "2026-11-20T00:00:00+00:00", self.root / "data" / "sok.json")
+        collect.write("sok", cat, self.yesterday, self.root / "data" / "sok.json")
 
         def job(products, notes):
             products["sok:1"] = prod("sok:1", price=9)

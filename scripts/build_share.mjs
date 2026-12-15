@@ -15,7 +15,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const C = require("../js/core.js");
 const SITE = "https://berfuzyonist.github.io/market-fiyat/";
-const MARKETS = ["migros", "sok", "bim"], POSTERS = ["bim", "migros", "sok", "a101", "koop"];
+const MARKETS = ["migros", "sok", "bim", "a101", "koop"], POSTERS = ["bim", "migros", "sok", "a101", "koop"];
 const NAMES = { migros: "Migros", sok: "Şok", bim: "BİM", a101: "A101", koop: "Tarım Kredi" };
 const load = (p) => { try { return JSON.parse(readFileSync(p, "utf8")); } catch { return null; } };
 const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -68,6 +68,7 @@ for (const m of MARKETS) {
   const rows = C.rowsOf(load(`data/${m}.json`) || {}).sort((a, b) => (a.id < b.id ? -1 : 1));
   live.urun[m] = {};
   for (const o of rows) {
+    if (!C.catalogLive(o, Date.now()/1000)) continue;
     const sl = slugOf("urun", o.id, o.name);
     live.urun[m][o.id] = sl;
     put(`urun/${m}/${sl}.html`, page({

@@ -60,6 +60,12 @@
     "deals": "indirimli-urunler-cms-pl1",
     "campaigns": "kampanyalar"
   },
+  "a101": {
+    "pages": 60
+  },
+  "koop": {
+    "pages": 60
+  },
   "bim": {
     "max_dates": 14
   }

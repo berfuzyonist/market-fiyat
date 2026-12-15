@@ -2,10 +2,10 @@
 # Publish the latest successful market data and every attempt's status safely.
 set -euo pipefail
 
-market="${1:?usage: publish-market-data.sh <migros|sok|bim> <mode>}"
-mode="${2:?usage: publish-market-data.sh <migros|sok|bim> <mode>}"
+market="${1:?usage: publish-market-data.sh <migros|sok|bim|a101|koop> <mode>}"
+mode="${2:?usage: publish-market-data.sh <migros|sok|bim|a101|koop> <mode>}"
 case "$market" in
-  migros|sok|bim) ;;
+  migros|sok|bim|a101|koop) ;;
   *) echo "Unknown market: $market" >&2; exit 2 ;;
 esac
 
@@ -43,6 +43,9 @@ for attempt in 1 2 3 4 5 6 7 8 9 10; do
   echo "Publish attempt $attempt/10 for $market"
   git fetch --no-tags origin main
   git reset --hard origin/main
+  if python3 -c "import json,sys;sys.exit(0 if sys.argv[1] in (json.load(open('config.json')).get('paused_markets') or []) else 1)" "$market"; then
+    echo "$market tarama sırasında durduruldu."; exit 0
+  fi
 
   python3 - "$tmp/market.json" "$tmp/status.json" "$data_rel" "$status_rel" "$market" "$mode" <<'PY'
 import json, shutil, sys
@@ -151,8 +154,11 @@ PY
 
   # İstemci veri dosyaları (bölünmüş katalog/fiyat ve hazır eşleştirme) birleşik veriden yeniden üretilir.
   # Üretilemezse yayım durmaz: uygulama tam market dosyalarına düşer.
-  if node scripts/build_client.mjs; then git add data/client; else echo "WARNING: client data not rebuilt"; fi
-  git add "$status_rel" "$data_rel"
+  if ! git diff --quiet -- "$data_rel" || [ -n "$(git ls-files --others --exclude-standard -- "$data_rel")" ]; then
+    if node scripts/build_client.mjs; then git add data/client; else echo "WARNING: client data not rebuilt"; fi
+  fi
+  git add "$status_rel"
+  if [ -f "$data_rel" ]; then git add "$data_rel"; fi
   if [ -f "data/history-${market}.json" ]; then git add "data/history-${market}.json"; fi
   if git diff --cached --quiet; then
     echo "No newer status or data to publish for $market."

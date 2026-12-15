@@ -1,0 +1,36 @@
+name: A101 ve Tarım Kredi ürün ajanları
+on:
+  schedule:
+    - cron: "11 1,7,13,19 * * *"
+  workflow_dispatch:
+    inputs:
+      market:
+        description: Market
+        type: choice
+        options: [all, a101, koop]
+        default: all
+
+permissions:
+  contents: write
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        market: ${{ fromJSON(inputs.market == 'a101' && '["a101"]' || inputs.market == 'koop' && '["koop"]' || '["a101","koop"]') }}
+    concurrency:
+      group: public-catalog-${{ matrix.market }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: İzin verilen ürün sayfalarını tara
+        id: crawl
+        run: python3 collector/collect.py ${{ matrix.market }} rotation
+      - name: Kataloğu, geçmişi ve son tarama durumunu kaydet
+        if: always() && !cancelled() && steps.crawl.outcome != 'skipped'
+        run: bash scripts/publish-market-data.sh ${{ matrix.market }} rotation

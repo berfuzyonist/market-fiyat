@@ -24,11 +24,12 @@ test("sürüm uyuşmazlığında null döner (istemci tam dosyaya düşer)",()=>
 });
 
 test("hazır eşleştirme ile istemcide eşleştirme aynı grupları kurar",()=>{
-  const rows=["migros","sok","bim"].flatMap(m=>C.rowsOf(load(`${m}.json`)));
+  const markets=Object.keys(load("client/index.json").markets);
+  const rows=markets.flatMap(m=>C.rowsOf(load(`${m}.json`)));
   const key=G=>G.filter(g=>g.offers.length>1).map(g=>g.offers.map(o=>o.id).sort().join(",")).sort();
   const g1=MF.group(rows.map(o=>Object.assign(Object.create(Object.getPrototypeOf(o)),o)));
   const idx=load("client/index.json");
-  if(["migros","sok","bim"].some(m=>idx.markets[m]&&idx.markets[m].updated!==load(`${m}.json`).updated))return;
+  if(markets.some(m=>idx.markets[m]&&idx.markets[m].updated!==load(`${m}.json`).updated))return;
   const g2=MF.groupFrom(rows,load("client/groups.json").groups);
   assert.deepEqual(key(g2),key(g1));
   assert.equal(g2.length,g1.length);
@@ -40,4 +41,17 @@ test("ad çözümlemesi tembel: _p ilk erişimde hesaplanır, atanabilir",()=>{
   assert.ok(!Object.prototype.hasOwnProperty.call(o,"_p"));
   assert.equal(o._p.qty.n,1000);
   o._p={x:1};assert.deepEqual(o._p,{x:1});
+});
+
+test("dönüşümlü ürün fiyatı için son geçerlilik günü ve 10 günlük sınır",()=>{
+  const now=1800000000;
+  const catalog={market:"koop",v:"v1",fields:["id","name","image","url","cat","until","dep"],
+    products:[["koop:1","Çay 1 kg","","",null,now+60,null]]};
+  const prices={catalog:"v1",base:now,products:[[90,0,1,"",0]]};
+  const [row]=C.rowsFromSplit(catalog,prices);
+  assert.equal(C.catalogLive(row,now),true);
+  assert.equal(C.catalogLive(row,now+60),false);
+  assert.equal(C.catalogLive({...row,market:"a101",until:null},now+864000),false);
+  assert.equal(C.catalogLive({...row,market:"sok"},now+864000),true);
+  assert.equal(C.rowsFromSplit(catalog,{...prices,products:[[-1,0,1,"",0]]}),null);
 });
