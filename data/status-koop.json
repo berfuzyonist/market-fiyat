@@ -1,0 +1,117 @@
+{
+ "updated": "2026-12-15T21:03:36+00:00",
+ "started_at": "2026-12-15T21:03:17+00:00",
+ "finished_at": "2026-12-15T21:03:36+00:00",
+ "checked_at": "2026-12-15T21:03:36+00:00",
+ "data_updated": null,
+ "last_successful_data_at": null,
+ "market": "koop",
+ "mode": "rotation",
+ "status": "durduruldu: www.tkkoop.com.tr: durum 302",
+ "complete": false,
+ "partial": false,
+ "found": 0,
+ "total": 0,
+ "seconds": 19,
+ "notes": [],
+ "quality": {
+  "category_count": 0,
+  "empty_category_count": 0,
+  "campaign_date_category_count": 0,
+  "other_count": 0,
+  "other_ratio": 0.0,
+  "category_counts": {}
+ },
+ "quality_warnings": [
+  "Tarama başarılı değil: durduruldu: www.tkkoop.com.tr: durum 302"
+ ],
+ "traffic": {
+  "www.tkkoop.com.tr": {
+   "requests": 4,
+   "retries": 0,
+   "megabytes": 0.0,
+   "errors": 3
+  }
+ },
+ "errors": [
+  {
+   "url": "https://www.tkkoop.com.tr/sitemap.xml",
+   "status": 302,
+   "detail": ""
+  },
+  {
+   "url": "https://www.tkkoop.com.tr/urun-kategori/atistirmalik",
+   "status": 302,
+   "detail": ""
+  },
+  {
+   "url": "https://www.tkkoop.com.tr/urun-kategori/cafe-urunleri",
+   "status": 302,
+   "detail": ""
+  }
+ ],
+ "run_id": "49646740091",
+ "collected_products": 0,
+ "total_products": 0,
+ "discounted_products": 0,
+ "invalid_products": 0,
+ "data_quality": {
+  "missing_id": 0,
+  "bad_id": 0,
+  "missing_name": 0,
+  "bad_price": 0,
+  "regular_below_price": 0,
+  "suspicious_discount": 0,
+  "bad_url": 0
+ },
+ "duration_seconds": 19,
+ "cursor": {},
+ "last_attempt_by_mode": {
+  "rotation": {
+   "checked_at": "2026-12-15T21:03:36+00:00",
+   "status": "durduruldu: www.tkkoop.com.tr: durum 302",
+   "complete": false,
+   "found": 0,
+   "total": 0,
+   "seconds": 19,
+   "data_updated": null,
+   "errors": [
+    {
+     "url": "https://www.tkkoop.com.tr/sitemap.xml",
+     "status": 302,
+     "detail": ""
+    },
+    {
+     "url": "https://www.tkkoop.com.tr/urun-kategori/atistirmalik",
+     "status": 302,
+     "detail": ""
+    },
+    {
+     "url": "https://www.tkkoop.com.tr/urun-kategori/cafe-urunleri",
+     "status": 302,
+     "detail": ""
+    }
+   ],
+   "notes": [],
+   "quality_warnings": [
+    "Tarama başarılı değil: durduruldu: www.tkkoop.com.tr: durum 302"
+   ],
+   "quality": {
+    "category_count": 0,
+    "empty_category_count": 0,
+    "campaign_date_category_count": 0,
+    "other_count": 0,
+    "other_ratio": 0.0,
+    "category_counts": {}
+   },
+   "traffic": {
+    "www.tkkoop.com.tr": {
+     "requests": 4,
+     "retries": 0,
+     "megabytes": 0.0,
+     "errors": 3
+    }
+   }
+  }
+ }
+}
