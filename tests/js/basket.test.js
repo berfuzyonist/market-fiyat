@@ -32,3 +32,22 @@ test("eski veri ve Money fiyatı sayılır; eşit fiyatta güncel olan seçilir"
   const r=B.plan([{key:"a",offers:[o("sok",10,{stale:true}),o("migros",10,{money:true})]}],null);
   assert.equal(r.pick.a.market,"migros");assert.equal(r.money,1);assert.equal(r.stale,0);
 });
+test("yol bedeli farkı kapattığında tek durak tercih edilir",()=>{
+  const low=B.optimize(items,["sok","migros","bim"],{extra:699}).route;
+  assert.equal(low.travel,699);
+  assert.equal(low.cost,36499);
+  const tie=B.optimize(items,["sok","migros","bim"],{extra:700}).route;
+  assert.deepEqual(tie.markets,["migros"]);
+  assert.equal(tie.cost,36500);
+});
+test("eski fiyat süzülünce sabit market atlanmaz, eksik ürün korunur",()=>{
+  const r=B.optimize([{key:"a",fixed:"bim",offers:[o("bim",3,{stale:true}),o("sok",7)]}],["bim","sok"],{fresh:true});
+  assert.deepEqual(r.route.missing,["a"]);
+  assert.equal(r.route.cost,0);
+  assert.equal(r.saving,null);
+});
+test("yüksek yol masrafında bile eksiksiz plan önce gelir",()=>{
+  const r=B.optimize([{key:"a",offers:[o("bim",3)]},{key:"b",offers:[o("sok",7)]}],["bim","sok"],{extra:5000});
+  assert.equal(r.route.cost,6000);
+  assert.deepEqual(r.route.missing,[]);
+});

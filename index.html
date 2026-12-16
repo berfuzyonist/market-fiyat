@@ -39,11 +39,11 @@ startCatalogRequest("data/client/index.json").then(index=>{
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css?v=3c8ba4e61a">
 <link rel="stylesheet" href="css/app.css?v=85219587ad">
-<link rel="stylesheet" href="css/tw.css?v=50e33e55d5">
+<link rel="stylesheet" href="css/tw.css?v=a467b1392f">
 <link rel="stylesheet" href="css/apple.css?v=655450e135">
-<link rel="stylesheet" href="css/gece.css?v=9cedb8ff06">
+<link rel="stylesheet" href="css/gece.css?v=0b9ce1eae6">
 <script src="js/theme.js?v=d9df6df968"></script>
-<script defer src="js/icons.js?v=71ea714df2"></script>
+<script defer src="js/icons.js?v=7749b697f4"></script>
 </head>
 <body class="apple gece bg-[#f3f6f4] text-stone-900 dark:bg-stone-950 dark:text-stone-100 font-sans antialiased">
 
@@ -92,18 +92,19 @@ startCatalogRequest("data/client/index.json").then(index=>{
   <div id="home" class="space-y-7">
     <h1 class="sr-only">Market Fiyat · Şok, A101, Tarım Kredi, Migros ve BİM</h1>
 
-    <!-- 1. Listem: en sık iş; liste varsa en ucuz plan özeti -->
-    <section id="hStory" aria-label="Afiş ve kampanya hikâyeleri" class="!mt-0"></section>
-    <section id="hList" aria-label="Alışveriş listem"></section>
-
-    <section aria-label="Marketler">
-      <div class="shelf-head"><h2>Marketler</h2><button data-view="status" data-plain="1" class="see-all">Veri durumu<i data-lucide="chevron-right" class="w-4 h-4"></i></button></div>
-      <div id="stores" class="market-grid"></div>
-    </section>
+    <div class="front !mt-0">
+      <section id="hList" aria-label="Alışveriş planı"></section>
+      <section class="market-panel" aria-label="Marketler">
+        <div class="shelf-head"><h2>Marketler</h2><button data-view="status" data-plain="1" class="see-all">Veri durumu<i data-lucide="chevron-right" class="w-4 h-4"></i></button></div>
+        <div id="stores" class="market-grid"></div>
+      </section>
+    </div>
+    <nav id="quickTerms" aria-label="Sık aranan ürünler" class="noscroll"></nav>
 
     <!-- Öne çıkanlar: 3B kapak akışı -->
     <section id="hPulse" data-reveal aria-label="Bugünün indirim özeti"></section>
 
+    <section id="hStory" aria-label="Afiş ve kampanya hikâyeleri"></section>
     <!-- 2. Hızlı işler -->
     <nav aria-label="Hızlı erişim" class="grid grid-cols-4 gap-2.5">
       <button data-view="posters" data-plain="1" class="qtile"><span class="qi bg-sky-100 text-sky-700"><i data-lucide="newspaper" class="w-6 h-6"></i></span>Afişler</button>
@@ -237,6 +238,27 @@ startCatalogRequest("data/client/index.json").then(index=>{
   <p class="text-xs text-stone-500 mt-10 leading-relaxed">Fiyatlar marketlerin online satış fiyatıdır; şube rafındaki fiyat, stok ve kampanya farklı olabilir. BİM yalnızca haftalık aktüel ve indirim ürünlerini yayımlar. Eşleştirme ürün adına göre otomatik yapılır; satın almadan önce ürünü kontrol edin. <a href="yasal.html" class="underline font-semibold">Yasal uyarı, kullanım koşulları ve gizlilik</a> · <a href="mailto:supermarketfiyatlari@gmail.com" class="underline">İletişim ve kaldırma talepleri</a></p>
 </main>
 
+<dialog id="quickDialog" aria-labelledby="quickTitle">
+  <div class="flex items-center justify-between">
+    <h2 id="quickTitle">Hızlı liste</h2>
+    <button id="quickClose" aria-label="Kapat" class="icon-btn"><i data-lucide="x"></i></button>
+  </div>
+  <div id="quickInput">
+    <label for="quickText">Alışveriş notunu yaz veya yapıştır</label>
+    <textarea id="quickText" autofocus rows="5" maxlength="1800" placeholder="2 adet süt&#10;Yumurta&#10;Zeytinyağı 1 L"></textarea>
+    <p>Ürünleri virgülle veya yeni satırla ayır. Tek seferde en fazla 25 satır ekleyebilirsin. Metin bu cihazda işlenir.</p>
+  </div>
+  <div id="quickReview" hidden>
+    <p>Son 48 saatte okunan fiyatlardan bir ürün seç veya satırı not olarak bırak. Planına göre market ve fiyat değişebilir.</p>
+    <div id="quickRows"></div>
+  </div>
+  <p id="quickError" role="alert"></p>
+  <div class="quick-foot">
+    <button id="quickBack" hidden>Düzenle</button>
+    <button id="quickApply">Ürünleri bul</button>
+  </div>
+</dialog>
+
 <dialog id="shelfDialog" aria-labelledby="shelfTitle">
   <form id="shelfForm">
     <div class="flex items-center justify-between">
@@ -283,11 +305,12 @@ startCatalogRequest("data/client/index.json").then(index=>{
   </div>
 </nav>
 <script defer src="js/match.js?v=2982c42669"></script>
-<script defer src="js/core.js?v=fd220d1500"></script>
+<script defer src="js/core.js?v=8649d3ecca"></script>
 <script defer src="js/alerts.js?v=62fda50535"></script>
 <script defer src="js/insights.js?v=839b613725"></script>
 <script defer src="js/budget.js?v=dbd7b0782d"></script>
-<script defer src="js/basket.js?v=460949c3d5"></script>
+<script defer src="js/quicklist.js?v=033ed86d8c"></script>
+<script defer src="js/basket.js?v=8dfede1919"></script>
 <script defer src="js/shelf.js?v=652c5ba519"></script>
-<script defer src="js/app.js?v=ad5ca74b9b"></script>
+<script defer src="js/app.js?v=bfe3d167cd"></script>
 </body></html>

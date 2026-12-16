@@ -54,16 +54,17 @@ const FRESH=new Set(); // "Fiyat güncel mi?" paneli açık ürünler (kaydedilm
 let done=load("done",{}),HIST={},S={sort:"rel",m:[],k:"",i:false,c:false,min:"",max:"",open:false},UOPEN=false,USIZE="";
 // Arama süzgeçleri adres çubuğunda: #ara/süt?m=sok,bim&k=sut&i=1&c=1&min=10&max=50&s=pa (paylaşılabilir)
 const SKEYS=["m","k","i","c","min","max","s"];
-function filterQS(){const q=new URLSearchParams();if(S.m.length)q.set("m",S.m.join(","));if(S.k)q.set("k",S.k);if(S.i)q.set("i","1");if(S.c)q.set("c","1");
+function filterQS(){const q=new URLSearchParams();if(S.m.length)q.set("m",S.m.join(","));if(S.k)q.set("k",S.k);if(S.fresh)q.set("fresh","1");if(S.i)q.set("i","1");if(S.c)q.set("c","1");
   if(S.min!=="")q.set("min",S.min);if(S.max!=="")q.set("max",S.max);if(S.sort!=="rel")q.set("s",S.sort);const x=q.toString();return x?"?"+x:""}
-function readQS(qs){const q=new URLSearchParams(qs||"");S.m=(q.get("m")||"").split(",").filter(m=>M[m]);S.k=q.get("k")||"";S.i=q.get("i")==="1";S.c=q.get("c")==="1";
+function readQS(qs){const q=new URLSearchParams(qs||"");S.m=(q.get("m")||"").split(",").filter(m=>M[m]);S.k=q.get("k")||"";S.fresh=q.get("fresh")==="1";S.i=q.get("i")==="1";S.c=q.get("c")==="1";
   const n=v=>{const x=parseFloat(String(v||"").replace(",","."));return isFinite(x)&&x>=0?String(x):""};S.min=n(q.get("min"));S.max=n(q.get("max"));S.sort=["rel","pa","unit","disc"].includes(q.get("s"))?q.get("s"):"rel"}
-const nFilters=()=>S.m.length+(S.k?1:0)+(S.i?1:0)+(S.c?1:0)+(S.min!==""?1:0)+(S.max!==""?1:0);
+const nFilters=()=>S.m.length+(S.fresh?1:0)+(S.k?1:0)+(S.i?1:0)+(S.c?1:0)+(S.min!==""?1:0)+(S.max!==""?1:0);
 let QTY=load("qty",{});
 let NOTES=load("notes",[]); // listedeki serbest notlar: [{t:"ekmek",d:0}]
 // Akıllı sepet: seçili plan (multi: her ürün en ucuz markete, single: tek market, limit: en fazla k market),
 // kullanıcının ürün bazında seçtiği market (FIX) ve kayıtlı sepetler
-let PLAN=load("plan",{mode:"multi",k:2,market:""}),FIX=load("fix",{}),SAVED=load("baskets",[]);
+let TRIP=load("travel",0),FRESH_ONLY=load("freshOnly",true);
+let PLAN=load("plan",{mode:"route",k:2,market:""}),FIX=load("fix",{}),SAVED=load("baskets",[]);
 // Takip: favoriler [{key, price, at}], fiyat alarmları {key:[alarm]}, uygulama içi bildirimler [{ts,key,text,read}]
 let FAV=load("fav",[]),ALARMS=load("alarms",{}),INBOX=load("inbox",[]),BUD=load("budget",{limit:0,spends:[]});
 let cart=load("cart",[]),bmap=load("bmap",{}),reqs=load("req",{}),pending=null,only=null,updated="",UPD={},PUPD={},HAY="",VOCAB=null,CHECK={},CHECKS={},view="home";
@@ -101,6 +102,12 @@ const card="bg-white dark:bg-stone-900 rounded-[20px] border border-stone-200 da
 const div="divide-y divide-stone-100 dark:divide-stone-800";
 const good="text-emerald-700 dark:text-emerald-400";
 const empty=(ic,a,b)=>`<div class="${card} p-8 text-center col-span-full"><i data-lucide="${ic}" class="w-10 h-10 mx-auto text-stone-300"></i><p class="mt-2 font-semibold">${a}</p><p class="text-sm text-stone-500">${b}</p></div>`;
+// Katalog fotoğrafı yüklenmezse ürünün bölümünü yerel bir simgeyle göster.
+function productPhoto(o,eager=false){
+  const [,label,icon,bg,fg]=GROUPS.find(([k])=>k===grpOf(o))||["","Ürün","package","#ede9fe","#6336ae"];
+  const photo=o.image?.startsWith("https://")?`<img src="${esc(o.image)}" alt="${esc(o.name)}" loading="${eager?"eager":"lazy"}" onerror="this.remove()">`:"";
+  return `<span class="photo-art" style="--tint:${bg};--tone:${fg}" aria-hidden="true"><i data-lucide="${icon}"></i><small>${label}</small></span>${photo}`;
+}
 const img=(src,cls)=>src&&src.startsWith("https://")?`<img src="${esc(src)}" alt="" loading="lazy" class="${cls} object-contain bg-white rounded-xl" onerror="this.style.visibility='hidden'">`:`<div class="${cls} rounded-xl bg-stone-200 dark:bg-stone-800"></div>`;
 const pill=(attr,val,label,on,onCls)=>`<button ${attr}="${val}" class="shrink-0 px-3 py-2 rounded-xl text-sm font-bold ${on?(onCls||"bg-stone-900 text-white dark:bg-white dark:text-stone-900"):"bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-stone-300"}">${label}</button>`;
 function pager(id,page,pages){
@@ -109,8 +116,9 @@ function pager(id,page,pages){
 
 const usable=MFC.usable;
 const avail=g=>g.offers.filter(usable);
-const best=g=>avail(g).reduce((a,o)=>!a||o.price<a.price?o:a,null);
-const worst=g=>Math.max(...avail(g).map(o=>o.price));
+const fresh=o=>usable(o)&&!o.stale;
+const best=g=>MFC.preferred(g.offers);
+const worst=g=>Math.max(0,...g.offers.filter(fresh).map(o=>o.price));
 const inCart=g=>cart.some(k=>GI[k]===g);
 const uniq=a=>[...new Set(a.map(k=>GI[k]).filter(Boolean))];
 // Adet: listede kaç tane; çoklu alım kampanyası (2 Al 1 Öde vb.) adede göre uygulanır
@@ -167,13 +175,13 @@ function freshPanel(o){
 const updBtn=(o,cls)=>{const u=priceUpdateLink(o);return u?`<a href="${esc(u)}" data-req="${esc(o.id)}" target="_blank" rel="noopener noreferrer" class="${cls}"><i data-lucide="refresh-cw" class="w-3.5 h-3.5 inline -mt-0.5"></i> Fiyatı Güncelle</a>`:""};
 function pcard(o,opt={}){
   const g=GI[o.id],key=g?g.key:o.id,d=disc(o),p=o._promo,inC=g&&inCart(g),u=unitTxt(o),ok=usable(o);
-  const multi=g&&avail(g).length>1,low=multi&&best(g)===o,gone=o.na==="ended";
+  const multi=g&&fresh(o)&&g.offers.filter(fresh).length>1,low=multi&&best(g)===o,gone=o.na==="ended";
   return`<article class="pc lab ${opt.strip?"w-[46vw] max-w-[180px] sm:w-44 shrink-0":""} ${o.stale?"stale":""} ${gone?"gone":""}" style="--i:${opt.i||0}">
-  <div class="ph" data-show="${esc(key)}">${o.image&&o.image.startsWith("https://")?`<img src="${esc(o.image)}" alt="${esc(o.name)}" loading="lazy" onerror="this.style.visibility='hidden'">`:`<i data-lucide="package" class="w-10 h-10 text-stone-300"></i>`}
+  <div class="ph" data-show="${esc(key)}">${productPhoto(o)}
     <span class="mk-tag">${badge(o.market,1)}</span>
     ${p&&p.kind!=="bim"&&ok?`<span class="promo-tag">${esc(p.label)}</span>`:""}${gone?`<span class="stamp">BİTTİ</span>`:""}</div>
   <p class="lname" data-show="${esc(key)}">${esc(o.name)}</p>
-  <p class="lunit tabular">${u||"&nbsp;"}${multi?` · <span class="${low?"text-emerald-700 font-bold":""}">${low?"en ucuz · ":""}${avail(g).length} markette</span>`:""}</p>
+  <p class="lunit tabular">${u||"&nbsp;"}${multi?` · <span class="${low?"text-emerald-700 font-bold":""}">${low?"en ucuz · ":""}${g.offers.filter(fresh).length} markette</span>`:""}</p>
   <div class="lprice">
     ${d?`<p class="lmeta"><span class="lcut">−%${Math.round(d*100)}</span><s>${tl(o.regular)}</s></p>`:`<p class="lmeta">${low?`<span class="lbest">En ucuz</span>`:"&nbsp;"}</p>`}
     ${pr(o.price)}
@@ -189,12 +197,12 @@ function buildCompare(){CMP_PARTS.forEach(f=>f())}
 // Üç parça ayrı ayrı (boşta, sırayla) çalıştırılabilsin diye bölündü: tek seferde telefonda ~1 sn kilitliyordu
 const CMP_PARTS=[()=>{
   // 1) Aynı ürün, aynı boy
-  CMP.same=G.map(g=>{const a=avail(g);if(a.length<2)return null;const b=best(g),w=worst(g),p=w>0?(w-b.price)/w:0;
+  CMP.same=G.map(g=>{const a=g.offers.filter(fresh);if(a.length<2)return null;const b=best(g),w=worst(g),p=w>0?(w-b.price)/w:0;
     if(p>0.7)return null; // bu kadar fark büyük olasılıkla yanlış eşleşme
     return{title:g.name,image:g.image,key:g.key,rows:a.map(o=>({o,val:o.price})),win:b,diff:w-b.price,pct:p,n:a.length,unit:false}}).filter(Boolean);
 },()=>{
   // 2) Aynı ürün, farklı boy: birim fiyatla
-  CMP.size=MF.families(O).map(f=>{const by={};
+  CMP.size=MF.families(O.filter(fresh)).map(f=>{const by={};
     for(const o of f.offers){const u=MF.unitPrice(o);if(u&&(!by[o.market]||u.v<by[o.market].val))by[o.market]={o,val:u.v,u:u.u}}
     const rows=ORD.filter(m=>by[m]).map(m=>by[m]);if(rows.length<2)return null;
     if(new Set(rows.map(r=>GI[r.o.id])).size===1)return null; // zaten "aynı boy" listesinde
@@ -204,7 +212,7 @@ const CMP_PARTS=[()=>{
     return{title:lo.o.name.replace(/\s+\d[\d.,]*\s*(kg|gr|g|lt|l|ml)\b.*$/i,"")||lo.o.name,image:lo.o.image,key:GI[lo.o.id].key,rows,win:lo.o,diff:hi.val-lo.val,pct:(hi.val-lo.val)/hi.val,n:rows.length,unit:true}}).filter(Boolean);
 },()=>{
   // 3) Temel ihtiyaçlar: marka fark etmeksizin en ucuz
-  CMP.staple=MF.staples(O).map(s=>{const rows=ORD.filter(m=>s.best[m]).map(m=>({o:s.best[m].o,val:s.best[m].u.v,u:s.best[m].u.u}));
+  CMP.staple=MF.staples(O.filter(fresh)).map(s=>{const rows=ORD.filter(m=>s.best[m]).map(m=>({o:s.best[m].o,val:s.best[m].u.v,u:s.best[m].u.u}));
     const lo=rows.reduce((a,r)=>r.val<a.val?r:a),hi=rows.reduce((a,r)=>r.val>a.val?r:a);
     return{title:s.name,image:lo.o.image,key:GI[lo.o.id].key,rows,win:lo.o,diff:hi.val-lo.val,pct:(hi.val-lo.val)/hi.val,n:rows.length,unit:true,staple:true}});
 }];
@@ -236,7 +244,7 @@ function drawC(){ensureCMP();
   r=r.slice().sort({pct:(a,b)=>b.pct-a.pct,diff:(a,b)=>b.diff-a.diff,name:(a,b)=>a.title.localeCompare(b.title,"tr")}[C.sort]);
   const pages=Math.max(1,Math.ceil(r.length/PERC));C.page=Math.min(C.page,pages-1);
   const help={same:"Aynı marka, aynı boy. Fiyatlar doğrudan karşılaştırılır.",size:"Aynı ürünün marketlerde farklı boyları satılıyor. Karşılaştırma kilo, litre ya da adet fiyatıyla yapılır.",staple:"Marka fark etmeksizin her markette birim fiyatı en düşük ürün."}[C.seg];
-  $("cInfo").textContent=`${num(r.length)} ürün · ${help}`;
+  $("cInfo").textContent=`${num(r.length)} ürün · Son 48 saatte okunan fiyatlar. ${help}`;
   $("cGrid").innerHTML=r.slice(C.page*PERC,(C.page+1)*PERC).map(cmpCard).join("")
     ||empty("scale",C.three?"Üç markette ortak ürün yok":"Ortak ürün bulunamadı",C.three?"BİM yalnızca haftalık aktüel ürünlerini yayımladığı için üç markette ortak ürün az. Filtreyi kaldırın.":"Veri güncellenince yeniden deneyin.");
   $("cPager").innerHTML=pager("C",C.page,pages)}
@@ -302,7 +310,7 @@ function groupSok(list){
 // Birden çok görselli kampanyada kapak: ilk dört görselden kolaj
 const coverImg=(it,cls)=>it.collage
   ?`<div class="grid grid-cols-2 gap-px bg-stone-200 w-full h-full">${it.images.slice(0,4).map(u=>`<img src="${esc(u)}" alt="" loading="lazy" class="w-full h-full object-cover" onerror="this.style.visibility='hidden'">`).join("")}</div>`
-  :`<img src="${esc(it.thumb||it.image)}" alt="" ${EAGER>0&&EAGER--?'fetchpriority="high"':'loading="lazy"'} class="${cls}" onerror="this.closest('button').remove()">`;
+  :`<img src="${esc(it.thumb||it.image)}" alt="" ${EAGER>0&&EAGER--?'fetchpriority="high"':'loading="lazy"'} class="${cls}" onerror="this.closest('.sin')?this.remove():this.closest('button').remove()">`;
 const isCamp=it=>it&&Array.isArray(it.ids)&&it.ids.some(id=>OI[id]);
 const campKey=it=>it.slug||it.id;
 let EAGER=0; // ana sayfa rafındaki ilk görseller tembel yüklenmez (ilk ekranın en büyük görseli)
@@ -352,9 +360,10 @@ function drawStores(st,index){
     if(index)return `<button data-bm="${m}" data-open="1" style="--mc:${M[m].bar}"><b>${M[m].n}</b><span>${index[m]?num(index[m].count)+" kayıt":"Afişler"}</span><small>Yükleniyor…</small></button>`;
     const failed=CHECK[m]&&CHECK[m].status!=="tamam",mail=ROTATING.includes(m)&&!UPD[m];
     const posters=POST.filter(it=>it.market===m&&livePoster(it)).length;
-    const line=mail?(posters?posters+" afiş":"Afişlere bak"):failed?(CHECK[m].partial?"Kısmi veri":"Eski veri"):num(rows.filter(o=>disc(o)>0).length)+" indirim";
+    const recent=rows.filter(fresh).length;
+    const line=count?(recent?num(recent)+" güncel":"Eski fiyatlar"):posters?posters+" afiş":failed?"Veri alınamadı":"Afişlere bak";
     return `<button data-bm="${m}" data-open="1" style="--mc:${M[m].bar}"><b>${M[m].n}</b>
-      <span>${count?num(count)+" ürün":mail?"Fiyat ekle":"Veri yok"}</span><small class="${failed?"warning":""}">${line}</small></button>`;
+      <span>${count?num(count)+" ürün":mail?"Fiyat ekle":"Veri yok"}</span><small class="${!recent&&failed?"warning":""}">${line}</small></button>`;
   }).join("")+(MFS.stores.some(m=>!paused.includes(m))?`<button class="market-add" data-shelf=""><i data-lucide="plus"></i><b>Fiyat ekle</b><small>Rafım</small></button>`:"");
 }
 function openShelf(m,name=""){
@@ -430,6 +439,9 @@ function refreshShelf(){
   const change=extras.flatMap(x=>[x.start,x.seen,x.end]).filter(t=>t>now);
   let next=change.reduce((a,b)=>Math.min(a,b),Infinity);
   for(const o of active)if(ROTATING.includes(o.market))next=Math.min(next,o.until||Infinity,o.seen+10*86400);
+  for(const o of active){
+    if(!o.stale&&o.seen)next=Math.min(next,o.seen+MFC.STALE_HOURS*3600+1);
+  }
   if(isFinite(next))expiryTimer=setTimeout(refreshShelf,Math.min(86400,next-now)*1000);
 }
 addEventListener("storage",e=>{if(e.key==="mf_shelf")refreshShelf()});
@@ -533,7 +545,7 @@ function drawPostShelf(){
 // Ana sayfanın karşılaştırmaya bağlı bölümleri (tanıtım alanı, fiyat farkı rafı, temel ihtiyaçlar):
 // ad çözümlemesi bitince yalnızca bunlar yenilenir.
 function drawHCmp(st){
-  const sl=slides(st);$("banner").innerHTML=sl.join("")||`<div class="slide s-green"><h2 class="slide-h">Market Fiyat</h2></div>`;slideI=0;$("banner").scrollLeft=0;startSlides();
+  const sl=slides(st.filter(fresh));$("banner").innerHTML=sl.join("")||`<div class="slide s-green"><h2 class="slide-h">Market Fiyat</h2></div>`;slideI=0;$("banner").scrollLeft=0;startSlides();
   $("hCmp").innerHTML=CMP.same.filter(it=>it.diff>=1).sort((a,b)=>b.pct-a.pct).slice(0,14).map((it,i)=>`<article data-show="${esc(it.key)}" class="pc w-60 shrink-0" style="--i:${i}">
     <div class="flex gap-2 items-center"><div class="ph w-16 shrink-0">${it.image?`<img src="${esc(it.image)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`:""}</div><p class="text-[13px] font-bold leading-snug max-h-[3.4rem] overflow-hidden">${esc(it.title)}</p></div>
     <div class="mt-2 space-y-1">${it.rows.map(r=>`<div class="flex items-center justify-between">${badge(r.o.market,1)}<span class="tabular text-sm font-extrabold ${r.o===it.win?good:"text-stone-400 line-through"}">${tl(r.o.price)}</span></div>`).join("")}</div>
@@ -546,7 +558,7 @@ function drawHCmp(st){
     <i data-lucide="chevron-right" class="w-5 h-5 text-stone-400"></i></button>`:"";
 }
 function drawH(){
-  if(!O.length){if(catalog){drawStores([]);drawPostShelf()}return}
+  if(!O.length){if(catalog){drawStores([]);drawPostShelf();drawHList();$("hPulse").innerHTML=""}return}
   const st=O.filter(usable);
   drawHCmp(st);
   $("cats").innerHTML=GROUPS.map(([k,l,ic,bg,fg])=>`<button data-grp="${k}" class="cat"><span class="ic" style="background:${bg};color:${fg}"><i data-lucide="${ic}" class="w-7 h-7"></i></span>${l}</button>`).join("");
@@ -560,7 +572,7 @@ function drawH(){
     return`<div data-show="${esc(g.key)}" class="flex items-center gap-3 py-3">${img(g.image,"w-11 h-11 shrink-0")}<span class="flex-1 text-sm font-bold">${esc(g.name)}</span>${b?badge(b.market,1)+`<span class="price text-base tabular">${tl(b.price)}</span>`:chip("Tükendi","bg-stone-200 text-stone-600")}</div>`}).join("")+`</div>`
     :empty("shopping-cart","Listen boş","Ürünlerdeki yeşil + düğmesiyle ekle; en ucuz markete göre gruplanır.");
   drawHList();drawPulse();
-  $("upd").textContent=updated?"Güncel: "+new Date(updated).toLocaleString("tr-TR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"-"}
+  $("upd").textContent=updated?"Son veri · "+new Date(updated).toLocaleString("tr-TR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):"-"}
 
 // Öne çıkanlar: büyük cam kartlar; kaydırınca kartlar 3B dönerek öne gelir (kapak akışı)
 function drawPulse(){
@@ -572,10 +584,11 @@ function drawPulse(){
   const by={};dd.filter(o=>disc(o)>=0.25&&o.image&&o.image.startsWith("https://")).sort((a,b)=>disc(b)*Math.log10(b.regular+10)-disc(a)*Math.log10(a.regular+10))
     .filter(o=>{const k=(GI[o.id]||{}).key||o.id;if(seen.has(k))return false;seen.add(k);return true}).forEach(o=>(by[o.market]=by[o.market]||[]).push(o));
   const top=[];for(let i=0;top.length<10&&Object.values(by).some(a=>a.length>i);i++)Object.values(by).forEach(a=>{if(a[i]&&top.length<10)top.push(a[i])});
+  if(!top.length){el.innerHTML="";return}
   el.innerHTML=`<div class="spot">
     <div class="spot-head"><h2>Öne çıkanlar</h2><p><b class="tabular">${num(dd.length)}</b> üründe indirim · ortalama <b class="tabular">%${Math.round(avg*100)}</b></p></div>
     <div class="spot-track noscroll" id="spotT">${top.map((o,i)=>{const g=GI[o.id],key=g?g.key:o.id,inC=g&&inCart(g);return`<article class="spc" style="--mc:${M[o.market].bar}">
-      <div class="spc-img" data-show="${esc(key)}"><img src="${esc(o.image)}" alt="${esc(o.name)}" loading="${i<2?"eager":"lazy"}" onerror="this.style.visibility='hidden'"></div>
+      <div class="spc-img" data-show="${esc(key)}">${productPhoto(o,i<2)}</div>
       <div class="spc-body"><div class="flex items-center justify-between gap-2">${badge(o.market,1)}<span class="lcut">−%${Math.round(disc(o)*100)}</span></div>
         <p class="spc-name" data-show="${esc(key)}">${esc(o.name)}</p>
         <div class="flex items-end justify-between gap-2 mt-2"><div><s class="spc-old">${tl(o.regular)}</s>${pr(o.price)}</div>
@@ -586,7 +599,7 @@ function drawPulse(){
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function flow(t){if(!t.isConnected)return;const r=t.getBoundingClientRect(),c=r.left+r.width/2;let best=0,bd=1e9;
   [...t.children].forEach((e,i)=>{const b=e.getBoundingClientRect(),p=Math.max(-1.6,Math.min(1.6,(b.left+b.width/2-c)/b.width));
-    const q=Math.abs(p);if(!RM)e.style.transform=`translateZ(${(-140*q).toFixed(1)}px) rotateY(${(-32*p).toFixed(2)}deg) scale(${(1-Math.min(q,1)*.1).toFixed(3)})`;e.style.opacity=(1-Math.min(q,1.4)*.45).toFixed(3);if(Math.abs(p)<bd){bd=Math.abs(p);best=i}});
+    const q=Math.abs(p);if(innerWidth>=760){e.style.transform="";e.style.opacity=1}else{if(!RM)e.style.transform=`translateZ(${(-140*q).toFixed(1)}px) rotateY(${(-32*p).toFixed(2)}deg) scale(${(1-Math.min(q,1)*.1).toFixed(3)})`;e.style.opacity=(1-Math.min(q,1.4)*.45).toFixed(3)}if(Math.abs(p)<bd){bd=Math.abs(p);best=i}});
   const d=$("spotD");if(d)[...d.children].forEach((x,i)=>x.classList.toggle("on",i===best))}
 // Hikâyeler: afişler ve kampanyalar Instagram hikâyesi gibi halkalı yuvarlaklar
 let STORY_LIST=[];const STORY_SEEN=new Set(load("storySeen",[]));
@@ -594,7 +607,7 @@ function drawStories(){const el=$("hStory");if(!el)return;const by={},live=[];so
   for(let i=0;live.length<16&&Object.values(by).some(a=>a.length>i);i++)Object.values(by).forEach(a=>{if(a[i]&&live.length<16)live.push(a[i])});
   STORY_LIST=live;
   el.innerHTML=live.length?`<div class="stories noscroll">${live.map((it,i)=>`<button data-story="${i}" aria-label="${esc(campTitle(it))} hikâyesini aç" class="story ${STORY_SEEN.has(it.id)?"seen":""}" style="--i:${i}">
-    <span class="sring"><span class="sin">${coverImg(it,"")}</span></span><span class="sname">${M[it.market]?M[it.market].n:esc(it.market)}</span></button>`).join("")}</div>`:""}
+    <span class="sring"><span class="sin" style="--mc:${M[it.market]?.bar||"#9854df"}"><span>${esc(M[it.market]?.n||it.market)}</span>${coverImg(it,"")}</span></span><span class="sname">${esc(campTitle(it))}</span></button>`).join("")}</div>`:""}
 // Fırsat rafı: en derin indirimler
 let dealCache=null;
 function discounts(){return dealCache??=O.filter(o=>disc(o)>0).sort((a,b)=>disc(b)-disc(a))}
@@ -602,16 +615,21 @@ function drawDeals(){const r=discounts();
   $("deals").innerHTML=r.slice(0,20).map((o,i)=>pcard(o,{strip:1,i})).join("")||`<p class="text-sm text-stone-500">Şu an indirim görünmüyor.</p>`;icons()}
 // Ana sayfanın başı: listenin özeti ve en ucuz plan (liste boşsa nasıl başlanacağı)
 function drawHList(){
-  const el=$("hList");if(!el)return;const list=uniq(cart);
-  if(!list.length){el.innerHTML=`<div class="hlist flex items-center gap-4"><span class="qi bg-emerald-100 text-emerald-700 shrink-0"><i data-lucide="list-checks" class="w-6 h-6"></i></span>
-    <div class="flex-1 min-w-0"><p class="font-bold">Alışveriş listen boş</p><p class="text-sm text-stone-600">Ürün ekle; hangi marketten alırsan en ucuza geleceğini hesaplayayım.</p></div>
-    <button data-focusq class="rounded-full bg-emerald-700 text-white font-bold text-sm px-4 py-2 shrink-0">Ürün ara</button></div>`;return}
-  let plan=null;try{plan=currentPlan(list).opt.multi}catch(e){}
-  const ms=plan?plan.markets.map(m=>M[m]?M[m].n:m).join(" + "):"",miss=plan?plan.missing.length:0;
-  el.innerHTML=`<button data-view="list" data-plain="1" class="hlist w-full text-left">
-    <div class="flex items-center justify-between"><p class="font-bold">Listem · ${num(list.length)} ürün</p><span class="text-sm font-bold text-emerald-700 flex items-center">Listeye git<i data-lucide="chevron-right" class="w-4 h-4"></i></span></div>
-    ${plan&&plan.total?`<p class="mt-1 text-sm text-stone-600">En ucuz plan: <b class="text-stone-900 dark:text-stone-100 tabular">${tlc(plan.total)}</b>${ms?` · ${esc(ms)}`:""}${miss?` · ${miss} ürün hiçbir markette yok`:""}</p>`:""}
-    <div class="flex -space-x-2 mt-3">${list.slice(0,6).map(g=>`<span class="w-10 h-10 rounded-full bg-white ring-2 ring-white overflow-hidden grid place-items-center">${g.image?`<img src="${esc(g.image)}" alt="" class="w-full h-full object-contain" loading="lazy">`:""}</span>`).join("")}${list.length>6?`<span class="w-10 h-10 rounded-full bg-stone-200 ring-2 ring-white grid place-items-center text-xs font-bold">+${list.length-6}</span>`:""}</div></button>`}
+  const list=uniq(cart),open=NOTES.filter(n=>!n.d).length;
+  const active=list.length?currentPlan(list):null,plan=active?.chosen;
+  const pending=plan?.missing.length||0;
+  const hasList=list.length||open;
+  const amount=plan?.total?tlc(active.cost):"";
+  const title=hasList?(amount||"Alışveriş listem"):"Bugün ne lazım?";
+  const meta=hasList?[list.length?list.length+" ürün":"",open?open+" not":"",pending?pending+" ürün hariç":"",plan?.stale?plan.stale+" eski fiyat":"",active?.travel?"Yol dahil":""].filter(Boolean).join(" · "):"Listeni yapıştır, fiyatları karşılaştır.";
+  $("hList").innerHTML=`<img src="assets/basket.webp" alt="" width="600" height="600" fetchpriority="high">
+    <div class="hero-content">
+      <span class="hero-tag"><i data-lucide="${hasList?"shopping-basket":"sparkles"}"></i>${hasList?"Listem":"Alışveriş planı"}</span>
+      <h2>${title}</h2><p>${meta}</p>
+      <div class="hero-actions">${hasList?`<button data-view="list" data-plain="1">Listeme git<i data-lucide="arrow-up-right"></i></button><button data-quick aria-label="Hızlı liste"><i data-lucide="list-plus"></i></button>`:`<button data-quick><i data-lucide="list-plus"></i>Hızlı liste</button>`}</div>
+    </div>`;
+  $("quickTerms").innerHTML=[["Süt","milk"],["Yumurta","egg"],["Çay","cup-soda"],["Pirinç","wheat"],["Peynir","milk"],["Kahve","coffee"],["Elma","apple"],["Tavuk","drumstick"],["Ekmek","croissant"],["Deterjan","spray-can"]].map(([term,icon])=>`<button data-uq="${term}"><i data-lucide="${icon}"></i>${term}</button>`).join("");
+}
 // Fırsatlar rafı sekmeleri
 let HTAB="deals";const HTAB_ALL={deals:'data-go="deals"',promo:'data-view="promos" data-plain="1"',drops:'data-view="analysis" data-plain="1"',cmp:'data-view="compare" data-plain="1"'};
 function setHTab(k){HTAB=k;if(k==="drops")drawHDrops();document.querySelectorAll("[data-htab]").forEach(b=>b.setAttribute("aria-selected",b.dataset.htab===k));
@@ -665,7 +683,7 @@ function drawV(){
 
 // ---------- Birim fiyat karşılaştırması ----------
 function unitPanel(q){
-  const r=MF.unitCompare(O.filter(o=>usable(o)&&(!S.m.length||S.m.includes(o.market))),q);if(!r)return"";
+  const r=MF.unitCompare(O.filter(o=>fresh(o)&&(!S.m.length||S.m.includes(o.market))),q);if(!r)return"";
   const u=r.unit,b=r.best,max=Math.max(...r.sizes.map(s=>s.best.u.v));
   return`<section class="pc p-4 lg:p-5 col-span-full enter">
     <div class="flex items-center gap-2"><span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 grid place-items-center"><i data-lucide="ruler" class="w-5 h-5"></i></span>
@@ -790,11 +808,11 @@ function productInfo(g){
   // Marka: adın ilk kelimesi; "Dr. Oetker", "M Life" gibi kısa/noktalı öneklerde ilk iki kelime
   const ws=String(b.name).split(/\s+/),brand=ws[0]&&(ws[0].length<=2||/\.$/.test(ws[0]))&&ws[1]?ws[0]+" "+ws[1]:ws[0]||"";
   out.push(`<b>${esc(g.name)}</b>${G1?`, ${esc(G1[1])} kategorisinde`:""} bir üründür${brand?` (marka: ${esc(brand)})`:""}.${p.qty?` Paket miktarı ${p.qty.u==="ad"?p.qty.n+" adet":p.qty.u==="g"?(p.qty.n>=1000?(p.qty.n/1000).toLocaleString("tr-TR")+" kg":p.qty.n+" g"):(p.qty.n>=1000?(p.qty.n/1000).toLocaleString("tr-TR")+" L":p.qty.n+" ml")}.`:""}`);
-  const ms=[...new Set(g.offers.map(o=>M[o.market].n))];
-  out.push(ms.length>1?`${ms.join(", ")} marketlerinde satılıyor; şu an en ucuz ${M[b.market].at} <b>${tl(b.price)}</b>.${av.length>1&&worst(g)-b.price>0.005?` En pahalı seçenekle arasında ${tl(worst(g)-b.price)} (%${Math.round((worst(g)-b.price)/worst(g)*100)}) fark var.`:""}`
+  const ms=[...new Set(g.offers.filter(fresh).map(o=>M[o.market].n))];
+  out.push(b.stale?"Fiyat eski. Alışverişten önce rafta kontrol et.":ms.length>1?`${ms.join(", ")} marketlerinde satılıyor; şu an en ucuz ${M[b.market].at} <b>${tl(b.price)}</b>.${av.length>1&&worst(g)-b.price>0.005?` En pahalı seçenekle arasında ${tl(worst(g)-b.price)} (%${Math.round((worst(g)-b.price)/worst(g)*100)}) fark var.`:""}`
     :`Yalnızca ${M[b.market].at} bulunuyor; fiyatı <b>${tl(b.price)}</b>.`);
   if(u){let t=`Birim fiyatı ${tl(u.v)}/${u.u}.`;
-    const f=famOf(b);if(f){const sizes={};f.offers.filter(usable).forEach(x=>{const v=MF.unitPrice(x);if(v&&(!sizes[x._p.qty.n]||v.v<sizes[x._p.qty.n].v.v))sizes[x._p.qty.n]={x,v}});
+    const f=famOf(b);if(f){const sizes={};f.offers.filter(fresh).forEach(x=>{const v=MF.unitPrice(x);if(v&&(!sizes[x._p.qty.n]||v.v<sizes[x._p.qty.n].v.v))sizes[x._p.qty.n]={x,v}});
       const lo=Object.values(sizes).sort((a,b)=>a.v.v-b.v.v)[0];
       if(lo&&lo.x._p.qty.n!==p.qty.n&&lo.v.v<u.v*0.95)t+=` Aynı ürünün ${esc(lo.x.name.match(/\d[\d.,]*\s*(kg|gr|g|lt|l|ml|cl)\b/i)?.[0]||"başka")} boyu ${M[lo.x.market].at} ${tl(lo.v.v)}/${lo.v.u} ile birim fiyatta daha avantajlı.`}
     out.push(t)}
@@ -820,13 +838,13 @@ function extLinks(g){
 // Market sitesi ürün sayfası
 function productPage(g){
   g.offers.forEach(o=>loadHist(o.market));
-  const b=best(g),inC=inCart(g),av=avail(g),sv=b&&av.length>1?worst(g)-b.price:0,u=b?MF.unitPrice(b):null;
-  const offers=g.offers.slice().sort((x,y)=>(usable(y)-usable(x))||x.price-y.price);
+  const b=best(g),inC=inCart(g),av=g.offers.filter(fresh),sv=b&&av.length>1?worst(g)-b.price:0,u=b?MF.unitPrice(b):null;
+  const offers=g.offers.slice().sort((x,y)=>(usable(y)-usable(x))||Number(x.stale)-Number(y.stale)||x.price-y.price);
   return`<div class="col-span-full enter">
   <button onclick="history.length>1?history.back():go('home')" class="flex items-center gap-1 text-sm font-bold text-stone-600 dark:text-stone-300 mb-3 active:scale-95 transition"><i data-lucide="chevron-left" class="w-5 h-5"></i>Geri</button>
   <div class="grid lg:grid-cols-2 gap-4 lg:gap-8 items-start">
-    <div class="${card} p-6 grid place-items-center aspect-square lg:aspect-[4/3] relative overflow-hidden">
-      ${g.image?`<img src="${esc(g.image)}" alt="${esc(g.name)}" class="w-[78%] h-[78%] object-contain pop-in" onerror="this.parentElement.classList.remove('aspect-square','lg:aspect-[4/3]');this.remove()">`:`<i data-lucide="package" class="w-20 h-20 text-stone-300"></i>`}
+    <div class="${card} detail-photo p-6 grid place-items-center aspect-square lg:aspect-[4/3] relative overflow-hidden">
+      ${productPhoto(b||g.offers[0])}
       ${b&&disc(b)?`<span class="disc-tag !text-sm !px-2.5 !py-1">%${Math.round(disc(b)*100)} indirim</span>`:""}
     </div>
     <div>
@@ -834,7 +852,7 @@ function productPage(g){
       ${favBtns(g)}
       <div class="flex flex-wrap gap-1.5 mt-2">${av.length>1?`<span class="chipx bg-emerald-100 text-emerald-800">${av.length} markette var</span>`:""}${confChip(g)}${u?`<span class="chipx bg-stone-200 text-stone-700 tabular">${tl(u.v)}/${u.u}</span>`:""}</div>
       ${b?`<div class="mt-4 rounded-[20px] p-4 text-white relative overflow-hidden" style="background:linear-gradient(135deg,#047857,#059669)">
-        <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-100 flex items-center gap-1"><i data-lucide="trophy" class="w-4 h-4"></i>En ucuz ${M[b.market].at}${b.source?" · "+b.source:""}</p>
+        <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-100 flex items-center gap-1"><i data-lucide="trophy" class="w-4 h-4"></i>${b.stale?"Eski fiyat":av.length>1?"En ucuz":"Son fiyat"} ${M[b.market].at}${b.source?" · "+b.source:""}</p>
         <p class="font-display font-extrabold text-4xl tabular mt-1">${tl(b.price)}</p>
         ${sv>0.005?`<p class="text-sm font-bold mt-1">Diğer marketlere göre ${tl(sv)}'ye kadar ucuz</p>`:""}
         ${b._promo&&b._promo.kind!=="bim"?`<p class="text-sm mt-1 text-emerald-50">${promoLine(b)}</p>`:""}
@@ -881,7 +899,7 @@ function drawS(){
   const gs=g=>g.s||(g.s=MFC.fold(g.offers.map(o=>o.brand?o.brand+" "+o.name:o.name).join(" ")).replace(/[^a-z0-9%]+/g," "));
   // Seçili marketlerdeki en ucuz teklif; süzgeçler (bölüm, indirim, kampanya, fiyat aralığı) bu teklife uygulanır
   const lo=S.min!==""?+S.min:null,hi=S.max!==""?+S.max:null;
-  const bestIn=g=>avail(g).filter(o=>!S.m.length||S.m.includes(o.market)).reduce((a,o)=>!a||o.price<a.price?o:a,null);
+  const bestIn=g=>MFC.preferred(g.offers.filter(o=>(!S.fresh||!o.stale)&&(!S.m.length||S.m.includes(o.market))));
   const pass=g=>{if(!nFilters())return true;const o=bestIn(g);if(!o)return false;
     return(!S.k||grpOf(o)===S.k)&&(!S.i||disc(o)>0)&&(!S.c||(o._promo&&o._promo.kind!=="bim"))&&(lo==null||o.price>=lo)&&(hi==null||o.price<=hi)};
   // Esnek eşleşme: eş anlamlı (tavuk/piliç), ses değişimi (göğüs/göğsü), birleşik yazım, yazım hatası
@@ -906,6 +924,7 @@ function drawS(){
   $("res").innerHTML=ban+fixNote+unitPanel(raw)+
     `<div class="col-span-full flex items-center gap-2 overflow-x-auto noscroll"><p class="text-sm font-bold shrink-0 mr-1">${num(total)} ürün</p>
       <button data-sfopen class="shrink-0 chipx !py-2 !px-3 ${nFilters()?"bg-emerald-700 text-white":"bg-white ring-1 ring-stone-300 text-stone-800"}"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i>Süzgeç${nFilters()?` (${nFilters()})`:""}</button>
+      <button data-recent aria-pressed="${!!S.fresh}" class="recent-filter"><i data-lucide="clock-3"></i>Son 48 saat</button>
       ${sorts.map(([k,l])=>pill("data-ss",k,l,S.sort===k,"bg-emerald-600 text-white")).join("")}</div>`+filterPanel()+
     (r.length?(()=>{const gridc="col-span-full grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5 lg:gap-3 stagger";
       // Önerilen sıralamada baskın bölümün dışındaki adaşlar ayrı başlık altında: "yumurta" → önce yumurtalar,
@@ -960,7 +979,7 @@ function alternatives(g,limit=3){
   // Daha ucuz muadil: aynı asıl tür ve sınıf (MF.similar: protein bar ≠ nugalı bar, laktozsuz ≠ normal),
   // yakın boy (±%25), birim fiyatı en az %5 ucuz; en benzerden başlayarak
   const b=best(g),u=b&&MF.unitPrice(b),out=[];
-  if(b&&u){if(!SIX)SIX=MF.typeIndex(O.filter(o=>usable(o)));
+  if(b&&u&&!b.stale){if(!SIX)SIX=MF.typeIndex(O.filter(fresh));
     for(const x of MF.similarIn(SIX,b,{grp:grpOf,ratio:1.25,sameMarket:true})){const o=x.o;if(!usable(o)||GI[o.id]===g||x.score<0.15)continue;
       if(!(x.u.v<=u.v*0.95))continue;const og=GI[o.id];if(!og||best(og)!==o)continue;out.push({o,g:og,save:1-x.u.v/u.v,score:x.score})}
     out.sort((a,b)=>b.score-a.score||b.save-a.save)}
@@ -974,7 +993,7 @@ function alternatives(g,limit=3){
 let SIX=null;
 function similarCard(g){
   const b=best(g)||g.offers[0],u=b&&MF.unitPrice(b);if(!u)return"";
-  if(!SIX)SIX=MF.typeIndex(O.filter(o=>usable(o)));
+  if(!SIX)SIX=MF.typeIndex(O.filter(fresh));
   const have=new Set(avail(g).map(o=>o.market)),res=MF.similarIn(SIX,b,{grp:grpOf}).filter(x=>!have.has(x.o.market)&&x.score>=0.15);
   const per={};for(const x of res){const og=GI[x.o.id];if(!og||og===g)continue;(per[x.o.market]=per[x.o.market]||[]);if(per[x.o.market].length<2)per[x.o.market].push({...x,g:og})}
   const ms=markets().filter(m=>per[m]);if(!ms.length)return"";
@@ -985,7 +1004,7 @@ function similarCard(g){
 function sameSizeCard(g){
   const b=best(g)||g.offers[0],u=b&&MF.unitPrice(b);
   const seen=new Set(),rows=[];
-  if(u)for(const h of MF.sameSize(b,O.filter(o=>usable(o)))){const og=GI[h.o.id];if(!og||og===g||seen.has(og.key))continue;
+  if(u)for(const h of MF.sameSize(b,O.filter(fresh))){const og=GI[h.o.id];if(!og||og===g||seen.has(og.key))continue;
     if(best(og)!==h.o)continue;seen.add(og.key);rows.push({o:h.o,g:og,u:h.u})}
   if(!rows.length){const alts=alternatives(g,3);if(!alts.length)return"";
     return`<div class="${card} p-4 mt-4 enter"><h2 class="font-extrabold flex items-center gap-2"><i data-lucide="arrow-down-wide-narrow" class="w-5 h-5 text-sky-600"></i>Daha ucuz muadiller</h2><p class="text-xs text-stone-500 mt-0.5">Aynı tür, benzer boy; birim fiyatı daha düşük.</p>
@@ -1008,22 +1027,22 @@ function brandRow(o,g,u,tag,me){const key=g?g.key:o.id,inC=g&&inCart(g),cheap=/u
 function drawL(){
   const items=uniq(cart);
   const open=NOTES.filter(n=>!n.d).length,units=totalUnits();["n","n2"].forEach(i=>{$(i).textContent=units+open;$(i).style.display=items.length||open?"grid":"none"});
-  const noteBox=`<form data-noteform class="col-span-full flex gap-2"><input id="noteIn" maxlength="60" autocomplete="off" placeholder="Not ekle: ekmek, maydanoz…" class="flex-1 min-w-0 rounded-2xl px-4 py-3 bg-white ring-1 ring-stone-200 text-[15px] outline-none focus:ring-2 focus:ring-emerald-500"><button class="px-4 rounded-2xl bg-emerald-600 text-white font-bold active:scale-95 transition">Ekle</button></form>`;
+  const noteBox=`<button data-quick class="quick-list-btn col-span-full"><i data-lucide="list-plus"></i>Hızlı liste · Toplu ekle</button><form data-noteform class="col-span-full flex gap-2"><input id="noteIn" maxlength="60" autocomplete="off" placeholder="Not ekle: ekmek, maydanoz…" class="flex-1 min-w-0 rounded-2xl px-4 py-3 bg-white ring-1 ring-stone-200 text-[15px] outline-none focus:ring-2 focus:ring-emerald-500"><button class="px-4 rounded-2xl bg-emerald-600 text-white font-bold active:scale-95 transition">Ekle</button></form>`;
   const notesHtml=NOTES.length?`<section class="${card} overflow-hidden enter"><div class="px-4 py-3 flex items-center justify-between bg-stone-700 text-white"><span class="font-display font-extrabold text-lg flex items-center gap-2"><i data-lucide="notebook-pen" class="w-5 h-5"></i>Notlar</span><span class="text-sm font-bold">${NOTES.filter(n=>n.d).length}/${NOTES.length} alındı</span></div>
     <div class="px-4 ${div}">${NOTES.map((n,i)=>`<div class="flex items-center gap-3 py-3 ${n.d?"opacity-50":""}"><button data-ndone="${i}" aria-label="Alındı" class="w-7 h-7 shrink-0 rounded-full grid place-items-center border-2 ${n.d?"bg-emerald-600 border-emerald-600 text-white":"border-stone-300"}">${n.d?'<i data-lucide="check" class="w-4 h-4"></i>':""}</button>
       <span class="flex-1 text-[15px] font-bold ${n.d?"line-through":""}">${esc(n.t)}</span><button data-nfind="${i}" class="text-xs font-bold text-emerald-700 flex items-center gap-1"><i data-lucide="search" class="w-3.5 h-3.5"></i>Fiyat bul</button><button data-ndel="${i}" aria-label="Sil" class="text-stone-400 p-1"><i data-lucide="x" class="w-4 h-4"></i></button></div>`).join("")}</div></section>`:"";
   if(!items.length){$("list").innerHTML=noteBox+notesHtml+`<div class="col-span-full">${empty("shopping-cart",NOTES.length?"Henüz ürün yok":"Listen boş","Ürünlerdeki yeşil + düğmesiyle ekle ya da yukarıya not yaz. Liste en ucuz markete göre gruplanır; mağazada aldıklarını işaretlersin.")}</div>`+savedPanel();return}
-  let sum=0,max=0,h="",stops=0,got=0;const P=currentPlan(items),pick=P.pickOf;
+  let sum=0,h="",stops=0,got=0;const P=currentPlan(items),pick=P.pickOf;
   ORD.forEach(m=>{const it=items.filter(g=>(pick(g)||{}).market===m);if(!it.length)return;stops++;let t=0,dn=0;
-    const rows=it.map(g=>{const b=pick(g),ok=!!done[g.key],q=qtyOf(g),lt=lineTotal(b,q),promoOn=lt<q*b.price-0.005;t+=lt;max+=worst(g)*q;if(ok){dn++;got++}
-      const others=avail(g).filter(o=>o!==b);
+    const rows=it.map(g=>{const b=pick(g),ok=!!done[g.key],q=qtyOf(g),lt=lineTotal(b,q),promoOn=lt<q*b.price-0.005;t+=lt;if(ok){dn++;got++}
+      const others=avail(g).filter(o=>o!==b&&(!FRESH_ONLY||!o.stale));
       return`<div class="flex items-center gap-3 py-3 ${ok?"opacity-50":""} transition">
         <button data-done="${esc(g.key)}" aria-label="Alındı" class="w-7 h-7 shrink-0 rounded-full grid place-items-center border-2 ${ok?"bg-emerald-600 border-emerald-600 text-white":"border-stone-300"} transition active:scale-90">${ok?'<i data-lucide="check" class="w-4 h-4"></i>':""}</button>
         ${img(g.image,"w-12 h-12 shrink-0")}
         <div data-show="${esc(g.key)}" class="flex-1 min-w-0"><p class="text-sm font-bold leading-snug ${ok?"line-through":""}">${esc(b.name)}</p>
           ${b._promo&&b._promo.kind!=="bim"?`<p class="text-[11px] text-violet-700 dark:text-violet-300 mt-0.5">${promoLine(b)}</p>`:""}
           ${promoOn?`<p class="text-[11px] font-extrabold text-violet-700">✓ Kampanya uygulandı: ${tl(q*b.price-lt)} indirim</p>`:b._promo&&b._promo.kind==="multi"&&q<b._promo.need?`<p class="text-[11px] font-bold text-violet-700">${b._promo.need-q} tane daha eklersen kampanya geçerli</p>`:""}
-          ${(worst(g)-b.price)*q>0.005?`<p class="text-[11px] ${good} font-bold">${tl((worst(g)-b.price)*q)} tasarruf</p>`:""}
+          ${b.stale?`<p class="text-xs text-amber-400">Eski fiyat · ${lday(b.seen)}</p>`:""}
           ${!ok&&others.length?`<div class="mt-1 flex flex-wrap gap-1">${others.map(o=>`<button data-fix="${esc(g.key)}" data-m="${o.market}" class="text-[11px] font-bold rounded-full px-2 py-0.5 ring-1 ring-stone-300 text-stone-700 bg-white">${M[o.market].n} ${tl(lineTotal(o,q))}</button>`).join("")}${FIX[g.key]?`<button data-fix="${esc(g.key)}" data-m="" class="text-[11px] font-bold rounded-full px-2 py-0.5 text-emerald-800 underline">Otomatik seç</button>`:""}</div>`:""}
           ${ok?"":(a=>a?`<div class="mt-1.5 rounded-xl bg-sky-50 ring-1 ring-sky-200 px-2.5 py-1.5 text-[11px] leading-snug"><span class="font-bold text-sky-800">Muadili %${Math.round(a.save*100)} ucuz:</span> <span data-show="${esc(a.g.key)}" class="underline">${esc(a.o.name)}</span> · ${M[a.o.market].n} ${tl(a.o.price)} <button data-swap="${esc(g.key)}" data-to="${esc(a.g.key)}" class="ml-1 font-extrabold text-sky-700">Değiştir ›</button></div>`:"")(alternatives(g,1)[0])}</div>
         <div class="flex flex-col items-end gap-1.5 shrink-0"><span class="price tabular text-base">${tl(lt)}</span>${q>1?`<span class="text-[11px] text-stone-500 tabular -mt-1">${q} × ${tl(b.price)}</span>`:""}${stepper(g,"sm")}</div></div>`}).join("");
@@ -1034,8 +1053,11 @@ function drawL(){
   const pctDone=Math.round(got/items.length*100);
   $("list").innerHTML=`<div class="col-span-full rounded-[24px] p-5 text-white relative overflow-hidden" style="background:linear-gradient(135deg,#047857,#0d9488)">
     <p class="text-emerald-100 text-sm font-bold">Alışveriş listem · ${items.length} çeşit · ${units} adet · ${stops} market</p>
-    <p class="font-display font-extrabold text-4xl tabular mt-1">${tl(sum)}</p>
-    ${max-sum>0.005?`<p class="mt-1 text-sm font-bold"><span class="text-amber-300">${tl(max-sum)} kazancın</span> · market farkı ve kampanyalar sayesinde (kampanyasız, en pahalı markette ${tl(max)})</p>`:""}
+    <p class="font-display font-extrabold text-4xl tabular mt-1">${tlc(P.cost)}</p>
+    ${P.travel?`<p class="text-sm">${tl(sum)} ürün + ${tlc(P.travel)} yol</p>`:""}
+    ${P.chosen.missing.length?`<p class="mt-2 font-bold">${P.chosen.missing.length} ürün tutara dahil değil</p>`:""}
+    ${P.chosen.stale?`<p class="mt-2 font-bold">${P.chosen.stale} eski fiyat dahil</p>`:""}
+    ${P.saving>0?`<p class="mt-1 text-sm font-bold">Tamamını ${M[P.opt.fullSingle.market].at} almaya göre ${tlc(P.saving)} tasarruf</p>`:""}
     <div class="mt-4 h-2.5 rounded-full bg-white/20 overflow-hidden"><div class="h-full rounded-full bg-amber-300 transition-all duration-500" style="width:${pctDone}%"></div></div>
     <div class="mt-2 flex items-center justify-between text-xs font-bold"><span>${got}/${items.length} ürün alındı</span>${got?`<button data-undone class="underline">İşaretleri sıfırla</button>`:""}</div>
     <div class="relative z-10 mt-4 grid grid-cols-2 gap-2"><button data-share class="flex items-center justify-center gap-2 py-3 rounded-2xl bg-white text-emerald-800 font-extrabold active:scale-95 transition"><i data-lucide="share-2" class="w-5 h-5"></i>Paylaş</button>
@@ -1089,7 +1111,7 @@ function drawA(){
   // Gerçek fırsat: kayıtlı geçmişte gözlenen düşüş en az %10
   const real=rd.filter(x=>x.r&&x.r.observed>=0.1).sort((a,b)=>b.r.observed-a.r.observed);
   const fake=rd.filter(x=>x.r&&x.r.observed!=null&&x.r.claimed-x.r.observed>=0.15).length;
-  const ms=REGULAR.filter(m=>O.some(o=>o.market===m)),bi=MFI.basketIndex(MF.staples(O.filter(o=>usable(o)&&!o.source)),ms);
+  const ms=REGULAR.filter(m=>O.some(o=>o.market===m)),bi=MFI.basketIndex(MF.staples(O.filter(o=>fresh(o)&&!o.source)),ms);
   const lo=Math.min(...ms.map(m=>bi.total[m]));
   const sec=(icon,title,sub,body)=>`<section class="${card} p-4 mt-3"><h2 class="font-extrabold flex items-center gap-2"><i data-lucide="${icon}" class="w-5 h-5 text-emerald-700"></i>${title}</h2>${sub?`<p class="text-xs text-stone-600 mt-0.5">${sub}</p>`:""}${body}</section>`;
   const list=(arr,period,n=12)=>arr.length?`<div class="mt-1 ${div}">${arr.slice(0,n).map(x=>dropRow(x,period)).join("")}</div>`:`<p class="text-sm text-stone-500 mt-2">Bu dönemde kayıtlı değişim yok.</p>`;
@@ -1190,7 +1212,7 @@ function notifyCard(){const n=watchList().length,topic=load("ntfy","");
 // Bütçe: yalnız kullanıcının girdiği harcamalar sayılır; listenin tutarı tahmin olarak ayrı yazılır.
 function budgetCard(){
   const s=MFG.summary(BUD,Date.now()),mon=new Date().toLocaleDateString("tr-TR",{month:"long",year:"numeric"}),
-    est=uniq(cart).reduce((a,g)=>{const b=best(g);return a+(b?lineTotal(b,qtyOf(g)):0)},0),over=s.remaining!=null&&s.remaining<0,
+    est=currentPlan(uniq(cart)).cost/100,over=s.remaining!=null&&s.remaining<0,
     pct=s.ratio==null?0:Math.min(100,Math.round(s.ratio*100)),mk=Object.keys(M).filter(m=>m!=="a101");
   return`<section class="${card} p-4 mt-3"><h2 class="font-extrabold flex items-center gap-2"><i data-lucide="wallet" class="w-5 h-5 text-emerald-700"></i>Bütçe <span class="text-stone-500 font-bold text-sm">${esc(mon)}</span></h2>
     <form data-budlimit class="flex items-center gap-2 mt-2"><label class="text-sm text-stone-600 shrink-0" for="budL">Aylık bütçe</label>
@@ -1221,19 +1243,31 @@ function basketItems(list){return list.map(g=>{const q=qtyOf(g),av=avail(g);
     offers:av.map(o=>({market:o.market,cents:MFB.toCents(lineTotal(o,q)),stale:!!o.stale,money:!!o.money,o}))}})}
 // Seçili plana göre her ürünün alınacağı teklif: {opt, chosen, pickOf(g)}
 function currentPlan(list){
-  const opt=MFB.optimize(basketItems(list),ORD);
-  let chosen=opt.multi;
-  if(PLAN.mode==="single")chosen=opt.single.find(x=>x.market===PLAN.market)||opt.single[0]||opt.multi;
-  else if(PLAN.mode==="limit")chosen=(opt.multi.markets.length>PLAN.k&&opt.limited[PLAN.k])||opt.multi;
-  return{opt,chosen,pickOf:g=>(chosen.pick[g.key]||{}).o||null}}
+  const opt=MFB.optimize(basketItems(list),ORD,{fresh:FRESH_ONLY,extra:TRIP});
+  let chosen=opt.route;
+  if(PLAN.mode==="multi"&&TRIP&&opt.route.total!==opt.multi.total)chosen=opt.multi;
+  if(PLAN.mode==="single"){
+    chosen=opt.single.find(x=>x.market===PLAN.market);
+    if(!chosen&&ORD.includes(PLAN.market)){
+      chosen={market:PLAN.market,...MFB.plan(basketItems(list),new Set())};
+      opt.single.push(chosen);
+    }
+    chosen=chosen||opt.route;
+  }
+  else if(PLAN.mode==="limit")chosen=(opt.multi.markets.length>PLAN.k&&opt.limited[PLAN.k])||opt.route;
+  const travel=TRIP*Math.max(0,chosen.markets.length-1);
+  const cost=chosen.total+travel, saving=opt.fullSingle&&!chosen.missing.length&&!chosen.stale&&!opt.fullSingle.stale?opt.fullSingle.total-cost:null;
+  return{opt,chosen,cost,travel,saving,pickOf:g=>(chosen.pick[g.key]||{}).o||null}}
 const tlc=c=>tl(c/100);
 function planPanel(P,n){
-  const {opt,chosen}=P,mode=PLAN.mode;
+  const {opt,chosen}=P;
+  const mode=(PLAN.mode==="multi"&&(!TRIP||opt.route.total===opt.multi.total))||(PLAN.mode==="limit"&&opt.multi.markets.length<=2)?"route":PLAN.mode;
   // Plan kartı: tutar ve altında ayrı satırda market/eksik bilgisi. Eksik ürünlü planın tutarı eksik ürünleri
   // içermez; bu yüzden eksik sayısı uyarı renginde yazılır (tam sepetle karıştırılmasın).
-  const btn=(attr,label,on,p,meta,w="flex-1 min-w-[7.5rem]")=>`<button ${attr} class="${w} rounded-2xl px-3 py-2.5 text-left ring-1 transition ${on?"bg-emerald-700 text-white ring-emerald-700":"bg-white ring-stone-200 text-stone-800"}"><span class="block text-[11px] font-bold leading-tight ${on?"text-emerald-100":"text-stone-600"}">${label}</span><span class="block font-display font-extrabold tabular text-[17px] mt-0.5">${tlc(p.total)}</span><span class="block text-[11px] font-bold leading-tight mt-0.5 ${on?"text-emerald-50":"text-stone-600"}">${meta}</span>${p.missing.length?`<span class="block text-[11px] font-extrabold mt-0.5 ${on?"text-amber-200":"text-amber-700"}">${p.missing.length} ürün yok · tutara dahil değil</span>`:""}</button>`;
+  const btn=(attr,label,on,p,meta,w="flex-1 min-w-[7.5rem]")=>`<button ${attr} aria-pressed="${on}" class="${w} rounded-2xl px-3 py-2.5 text-left ring-1 transition ${on?"bg-emerald-700 text-white ring-emerald-700":"bg-white ring-stone-200 text-stone-800"}"><span class="block text-[11px] font-bold leading-tight ${on?"text-emerald-100":"text-stone-600"}">${label}</span><span class="block font-display font-extrabold tabular text-[17px] mt-0.5">${tlc(p.total+TRIP*Math.max(0,p.markets.length-1))}</span><span class="block text-[11px] font-bold leading-tight mt-0.5 ${on?"text-emerald-50":"text-stone-600"}">${meta}</span>${p.missing.length?`<span class="block text-[11px] font-extrabold mt-0.5 ${on?"text-amber-200":"text-amber-700"}">${p.missing.length} ürün yok · tutara dahil değil</span>`:""}</button>`;
   const lim=k=>opt.limited[k];
   const warn=[];
+  if(FRESH_ONLY&&opt.multi.missing.length)warn.push("Güncel fiyatı bulunamayan ürünler listende duruyor. Eski fiyatları da hesaba katmak için yukarıdaki seçimi kaldır.");
   if(chosen.stale)warn.push(`${chosen.stale} ürünün fiyatı 48 saatten uzun süredir doğrulanmadı.`);
   const personalCount=uniq(cart).filter(g=>P.pickOf(g)?.source==="Rafım").length;
   if(personalCount)warn.push(`${personalCount} ürün için kendi raf fiyatın kullanıldı.`);
@@ -1242,16 +1276,24 @@ function planPanel(P,n){
   if(basketPromo)warn.push("“X TL üzeri sepette” kampanyaları sepet şartına bağlı olduğu için toplama katılmadı.");
   return`<section class="col-span-full ${card} p-4 enter">
     <div class="flex items-center justify-between gap-2"><h2 class="font-display font-extrabold text-lg flex items-center gap-2"><i data-lucide="route" class="w-5 h-5 text-emerald-700"></i>Akıllı sepet</h2>
-      ${opt.saving>0?`<span class="chipx bg-emerald-100 text-emerald-900">Tek markete göre ${tlc(opt.saving)} tasarruf</span>`:""}</div>
-    <p class="text-xs text-stone-600 mt-0.5">Listendeki ${n} ürünü nereden alırsan toplam ne tutar? Bir plan seç; liste ona göre gruplanır.</p>
+    </div>
+    <label class="fresh-switch"><input type="checkbox" data-planfresh ${FRESH_ONLY?"checked":""}>Yalnızca son 48 saatin fiyatlarını kullan</label>
+    <form id="tripForm">
+      <label>Ek market başına yol masrafı (₺)
+        <input name="extra" inputmode="decimal" required maxlength="7" pattern="[0-9]{1,4}([.,][0-9]{1,2})?" value="${String(TRIP/100).replace(".",",")}">
+      </label>
+      <button>Hesapla</button>
+    </form>
+    <p class="text-xs text-stone-500 mt-2">İlk durak ücretsiz. Hesapla düğmesi, en çok ürünü en düşük toplam maliyetle alabileceğin planı seçer.</p>
     <div class="mt-3 flex gap-2 overflow-x-auto noscroll -mx-1 px-1 pb-1">
-      ${btn('data-plan="multi"',"Her ürün en ucuz markette",mode==="multi",opt.multi,`${opt.multi.markets.length} market: ${opt.multi.markets.map(m=>M[m].n).join(", ")}`)}
+      ${btn('data-plan="route"',"Önerilen plan",mode==="route",opt.route,opt.route.markets.map(m=>M[m].n).join(" + ")||"Fiyat bulunamadı")}
+      ${TRIP&&opt.route.total!==opt.multi.total?btn('data-plan="multi"',"Ürün fiyatı en düşük",mode==="multi",opt.multi,opt.multi.markets.map(m=>M[m].n).join(" + ")):""}
       ${opt.multi.markets.length>2&&lim(2)?btn('data-plan="limit:2"',"En fazla 2 markete git",mode==="limit"&&PLAN.k===2,lim(2),lim(2).markets.map(m=>M[m].n).join(" + ")):""}
     </div>
-    <p class="mt-3 text-xs font-extrabold text-stone-700">Hepsini tek marketten alsan</p>
+    ${opt.single.length?'<p class="mt-3 text-xs font-extrabold text-stone-700">Tek market seçenekleri</p>':""}
     <div class="mt-1.5 grid ${opt.single.length>=3?"grid-cols-3":opt.single.length===2?"grid-cols-2":"grid-cols-1"} gap-2">${opt.single.map(x=>btn(`data-plan="single:${x.market}"`,M[x.market].n,mode==="single"&&chosen.market===x.market,x,x.missing.length?"":"tamamı var","min-w-0 !px-2.5")).join("")}</div>
     ${warn.length?`<ul class="mt-3 space-y-1 text-[12px] text-amber-900 bg-amber-50 ring-1 ring-amber-200 rounded-xl px-3 py-2">${warn.map(w=>`<li class="flex gap-1.5"><i data-lucide="triangle-alert" class="w-3.5 h-3.5 shrink-0 mt-0.5"></i>${w}</li>`).join("")}</ul>`:""}
-    <p class="mt-2 text-[11px] text-stone-500">Toplamlar katalog, bülten ve kişisel raf kayıtlarına dayanır. “2 Al 1 Öde” gibi kampanyalar yalnızca adet şartı sağlanınca uygulanır. Ulaşım maliyeti dahil değildir.</p>
+    <p class="mt-2 text-[11px] text-stone-500">Toplamlar katalog, bülten ve kişisel raf kayıtlarına dayanır. “2 Al 1 Öde” gibi kampanyalar yalnızca adet şartı sağlanınca uygulanır. Yol masrafı girdiğinde tüm planlara eklenir.</p>
   </section>`}
 function savedPanel(){
   return`<section class="col-span-full ${card} p-4"><div class="flex items-center justify-between"><h2 class="font-extrabold flex items-center gap-2"><i data-lucide="archive" class="w-5 h-5 text-stone-600"></i>Kayıtlı sepetler</h2>
@@ -1262,12 +1304,15 @@ function savedPanel(){
 
 // Listeyi düz metin olarak paylaş: market market, adet ve fiyatla; notlar en sonda
 function listText(){
-  const items=uniq(cart),L=["Alışveriş listem"];let sum=0;const pick=currentPlan(items).pickOf;
+  const items=uniq(cart),L=["Alışveriş listem"];let sum=0;const plan=currentPlan(items),pick=plan.pickOf;
   ORD.forEach(m=>{const it=items.filter(g=>(pick(g)||{}).market===m);if(!it.length)return;let t=0;L.push("",M[m].n.toLocaleUpperCase("tr"));
     it.forEach(g=>{const b=pick(g),q=qtyOf(g),lt=lineTotal(b,q);t+=lt;L.push(`${done[g.key]?"✓":"•"} ${b.name}${q>1?` ×${q}`:""} — ${tl(lt)}`)});
     L.push(`Ara toplam: ${tl(t)}`);sum+=t});
+  if(plan.chosen.missing.length)L.push("","TUTARA DAHİL DEĞİL",...items.filter(g=>!pick(g)).map(g=>g.name+" ×"+qtyOf(g)));
+  if(plan.chosen.stale)L.push("Eski fiyat kullanılan ürün sayısı "+plan.chosen.stale);
+  if(plan.travel)L.push("Yol masrafı "+tlc(plan.travel));
   if(NOTES.length){L.push("","NOTLAR");NOTES.forEach(n=>L.push(`${n.d?"✓":"•"} ${n.t}`))}
-  if(sum)L.push("",`Toplam: ${tl(sum)}`);
+  if(sum)L.push("",`Toplam: ${tlc(plan.cost)}`);
   L.push("","Katalog, bülten ve raf fiyatları mağazada farklı olabilir.",location.origin+location.pathname);
   return L.join("\n")}
 // Listeyi PDF olarak aktar: görselli, market market tablo; tarayıcının yazdırma ekranından
@@ -1275,7 +1320,7 @@ function listText(){
 async function exportPdf(){
   const items=uniq(cart);if(!items.length&&!NOTES.length){note("Listen boş.");return}
   const d=new Date().toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric",weekday:"long"});let sum=0,n=0;
-  const pick=currentPlan(items).pickOf;
+  const plan=currentPlan(items),pick=plan.pickOf;
   const secs=ORD.map(m=>{const it=items.filter(g=>(pick(g)||{}).market===m);if(!it.length)return"";let t=0;
     const rows=it.map(g=>{const b=pick(g),q=qtyOf(g),lt=lineTotal(b,q);t+=lt;n++;const pr=b._promo&&b._promo.kind!=="bim"?b._promo.label:"";
       return`<tr><td class="pc-box">${done[g.key]?"✓":""}</td><td class="pc-img">${b.image&&b.image.startsWith("https://")?`<img src="${esc(b.image)}" alt="">`:""}</td>
@@ -1283,7 +1328,10 @@ async function exportPdf(){
     sum+=t;return`<h2 style="border-color:${M[m].bar}"><span style="background:${M[m].bar}">${M[m].n}</span> ${it.length} ürün · ${tl(t)}</h2>
       <table><thead><tr><th></th><th></th><th>Ürün</th><th>Adet</th><th>Birim</th><th>Tutar</th></tr></thead><tbody>${rows}</tbody></table>`}).join("");
   const notes=NOTES.length?`<h2 style="border-color:#57534e"><span style="background:#57534e">Notlar</span></h2><ul class="pc-notes">${NOTES.map(x=>`<li><span class="pc-box">${x.d?"✓":""}</span>${esc(x.t)}</li>`).join("")}</ul>`:"";
-  $("printArea").innerHTML=`<header><div><h1>Alışveriş listem</h1><p>${d} · ${n} ürün${NOTES.length?` · ${NOTES.length} not`:""}</p></div><div class="pc-total">${tl(sum)}</div></header>${secs}${notes}
+  $("printArea").innerHTML=`<header><div><h1>Alışveriş listem</h1><p>${d} · ${n} ürün${NOTES.length?` · ${NOTES.length} not`:""}</p></div><div class="pc-total">${tlc(plan.cost)}</div></header>${secs}
+    ${plan.travel?`<p>Yol masrafı ${tlc(plan.travel)}</p>`:""}
+    ${plan.chosen.stale?`<p>${plan.chosen.stale} eski fiyat dahil</p>`:""}
+    ${plan.chosen.missing.length?`<h2>Tutara dahil değil</h2>${items.filter(g=>!pick(g)).map(g=>esc(g.name)+" ×"+qtyOf(g)).join(", ")}`:""}${notes}
     <footer>Katalog, bülten ve raf fiyatları (${esc(new Date().toLocaleString("tr-TR"))}) mağazada farklı olabilir. ${esc(location.origin+location.pathname)}</footer>`;
   // Görseller yüklenmeden yazdırılırsa PDF'te boş kutu kalır: en çok 6 sn bekle
   await Promise.all([...$("printArea").querySelectorAll("img")].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;setTimeout(r,6000)})));
@@ -1357,7 +1405,7 @@ addEventListener("popstate",route);
 // Her adresin son kaydırma konumu (yalnız bu oturumda, bellekte)
 const SCROLL={};if("scrollRestoration" in history)history.scrollRestoration="manual";
 addEventListener("scroll",()=>{SCROLL[location.hash||"#"]=scrollY},{passive:true});
-function go(v,keep){
+function go(v,keep){clearTimeout(qT);
   view=v;VIEWS.forEach(id=>$(id).classList.toggle("hidden",id!==v));
   document.querySelectorAll("nav [data-view]").forEach(b=>{if(b.dataset.plain)return;const on=b.dataset.view===v;
     b.className=b.dataset.top?NT+(on?"bg-emerald-600 text-white shadow":"text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800"):NB+(on?"bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400":"text-stone-500")});
@@ -1424,8 +1472,65 @@ addEventListener("keydown",e=>{if(VIEW_I<0||$("shelfDialog").open)return;if(e.ke
  $("vBox").addEventListener("touchend",e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>60)stepViewer(dx<0?1:-1)})}
 addEventListener("popstate",()=>{if(VIEW_I>=0)closeViewer()});
 
+let quickLines=[];
+function quickEdit(){
+  $("quickInput").hidden=false;
+  $("quickReview").hidden=$("quickBack").hidden=true;
+  $("quickError").textContent="";
+  $("quickApply").textContent="Ürünleri bul";
+  $("quickText").focus();
+}
+$("quickClose").onclick=()=>$("quickDialog").close();
+$("quickBack").onclick=quickEdit;
+$("quickApply").onclick=()=>{
+  const err=$("quickError");
+  if(!$("quickInput").hidden){
+    quickLines=MFQuick.parse($("quickText").value);
+    if(!quickLines.length||quickLines.length>MFQuick.maxRows){
+      err.textContent="1 ile 25 arasında ürün yaz.";return;
+    }
+    const options=MFQuick.suggest(quickLines,O,MFC,o=>GI[o.id].key);
+    $("quickRows").innerHTML=quickLines.map(({text,qty},i)=>`<label>${esc(text)}
+      <select><option value="">${options[i].length?options[i].length+" öneri · Not olarak ekle":"Güncel eşleşme yok · Not olarak ekle"}</option>
+        ${options[i].map(o=>`<option value="${esc(o.id)}">${qty>1?qty+" × ":""}${esc(o.name)} · ${M[o.market].n} · ${tl(lineTotal(o,qty))}${o.money?" (Money)":""}</option>`).join("")}
+        <option value="-">Bu satırı atla</option>
+      </select></label>`).join("");
+    err.textContent="";
+    $("quickInput").hidden=true;
+    $("quickReview").hidden=$("quickBack").hidden=false;
+    $("quickApply").textContent="Listeme ekle";
+    $("quickRows").querySelector("select").focus();
+    return;
+  }
+  const picks=[...$("quickRows").querySelectorAll("select")].map(el=>el.value);
+  if(picks.every(v=>v==="-")){err.textContent="En az bir satır bırak.";return}
+  if(picks.some(v=>v&&v!=="-"&&(!GI[v]||!OI[v]||!fresh(OI[v])))){quickEdit();err.textContent="Katalog değişti. Ürünleri tekrar bul.";return}
+  picks.forEach((id,i)=>{
+    const {text,qty}=quickLines[i];
+    if(id==="-")return;
+    if(!id){NOTES.push({t:text,d:0});return}
+    const g=GI[id],exists=inCart(g);
+    QTY[g.key]=(exists?qtyOf(g):0)+qty;
+    if(!exists)cart.push(g.key);
+    delete done[g.key];
+  });
+  save("qty",QTY);save("done",done);save("cart",cart);save("notes",NOTES);
+  $("quickText").value="";
+  $("quickDialog").close();
+  go("list");
+};
+
 // ---------- Olaylar ----------
+document.addEventListener("submit",e=>{
+  if(e.target.id!=="tripForm")return;
+  e.preventDefault();
+  const value=Number(e.target.elements.extra.value.replace(",","."));
+  if(!(value>=0&&value<10000))return;
+  TRIP=MFB.toCents(value);save("travel",TRIP);
+  PLAN.mode="route";save("plan",PLAN);redraw();
+});
 document.addEventListener("change",e=>{const t=e.target;
+  if(t.matches("[data-planfresh]")){FRESH_ONLY=t.checked;save("freshOnly",FRESH_ONLY);PLAN.mode="route";save("plan",PLAN);redraw();return}
   if(t.matches("[data-sfk]")){S.k=t.value;redraw();sync(true)}
   else if(t.matches("[data-sfmin],[data-sfmax]")){const v=parseFloat(String(t.value).replace(",","."));const x=isFinite(v)&&v>=0?String(v):"";if(t.matches("[data-sfmin]"))S.min=x;else S.max=x;redraw();sync(true)}});
 document.addEventListener("submit",e=>{const f=e.target;if(!f.matches("[data-alarmform]"))return;e.preventDefault();
@@ -1440,7 +1545,8 @@ document.addEventListener("submit",e=>{const f=e.target;if(!f.matches("[data-ala
 document.addEventListener("submit",e=>{if(!e.target.matches("[data-noteform]"))return;e.preventDefault();
   const v=($("noteIn").value||"").trim().slice(0,60);if(!v)return;NOTES.push({t:v,d:0});save("notes",NOTES);redraw();setTimeout(()=>{const i=$("noteIn");if(i)i.focus()},50)});
 document.addEventListener("click",e=>{const t=s=>e.target.closest(s);let el;
-  if(el=t("[data-shelf]"))openShelf(el.dataset.shelf,el.dataset.name||"");
+  if(t("[data-quick]")){$("quickDialog").showModal();quickEdit()}
+  else if(el=t("[data-shelf]"))openShelf(el.dataset.shelf,el.dataset.name||"");
   else if(el=t("[data-postmarket]")){PV.m=el.dataset.postmarket;go("posters")}
   else if(el=t("[data-add]")){const g=GI[el.dataset.add];if(g){const adding=!inCart(g);
     if(adding){fly(el);burst(el)}else delete QTY[g.key];cart=adding?[...cart,g.key]:cart.filter(x=>GI[x]!==g);save("cart",cart);save("qty",QTY);redraw();
@@ -1480,9 +1586,10 @@ document.addEventListener("click",e=>{const t=s=>e.target.closest(s);let el;
   else if(el=t("[data-ss]")){S.sort=el.dataset.ss;redraw();sync(true)}
   else if(t("[data-sfopen]")){S.open=!S.open;redraw()}
   else if(el=t("[data-sfm]")){const m=el.dataset.sfm;S.m=S.m.includes(m)?S.m.filter(x=>x!==m):[...S.m,m];redraw();sync(true)}
+  else if(t("[data-recent]")){S.fresh=!S.fresh;redraw();sync(true)}
   else if(t("[data-sfi]")){S.i=!S.i;redraw();sync(true)}
   else if(t("[data-sfc]")){S.c=!S.c;redraw();sync(true)}
-  else if(t("[data-sfclear]")){Object.assign(S,{m:[],k:"",i:false,c:false,min:"",max:""});redraw();sync(true)}
+  else if(t("[data-sfclear]")){Object.assign(S,{m:[],k:"",fresh:false,i:false,c:false,min:"",max:""});redraw();sync(true)}
   else if(t("[data-uopen]")){UOPEN=!UOPEN;redraw()}
   else if(el=t("[data-usize]")){USIZE=USIZE===el.dataset.usize?"":el.dataset.usize;redraw()}
   else if(el=t("[data-grp]")){const k=el.dataset.grp;B.grp=el.dataset.stay&&B.grp===k?"":k;B.cat="";B.page=0;if(!el.dataset.stay){Object.assign(B,{m:"",disc:false,sort:"disc"});go("browse")}else redraw()}
@@ -1514,7 +1621,7 @@ document.addEventListener("click",e=>{const t=s=>e.target.closest(s);let el;
   else if(el=t("[data-buddel]")){BUD.spends=BUD.spends.filter(x=>x.t!==+el.dataset.buddel);save("budget",BUD);redraw()}
   else if(el=t("[data-view]")){if(el.dataset.view==="search"){only=null}go(el.dataset.view);if(el.dataset.focus)(innerWidth>=768?$("qd"):$("q")).focus()}});
 let qT;QS.forEach(inp=>{
-  inp.oninput=()=>{setQ(inp.value);only=null;BCASK=null; // eşleştirilecek barkod (pending) aramada korunurclearTimeout(qT);
+  inp.oninput=()=>{setQ(inp.value);only=null;BCASK=null;clearTimeout(qT);
     qT=setTimeout(()=>{if(view!=="search"){go("search",1)}else{drawS();icons();sync(true)}},150)};
   inp.onchange=()=>{const v=inp.value.trim();if(/^\d{8,14}$/.test(v))onCode(v)};
   inp.onkeydown=e=>{if(e.key==="Enter")inp.blur()};

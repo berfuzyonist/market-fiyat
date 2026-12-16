@@ -141,7 +141,7 @@ function enrich(o,opt){
   o.when=null;o.na="";
   if(o.market==="bim"&&o.promo){const w=bimWhen(o.promo,now);o.when=w;
     if(w&&w.state==="soon")o.na="soon";else if(w&&(w.state==="expired"||w.state==="old"))o.na="ended"}
-  o.stale=!!(o.seen&&now/1000-o.seen>STALE_HOURS*3600);
+  o.stale=!(o.seen>0)||now/1000-o.seen>STALE_HOURS*3600;
   return o;
 }
 // Stok gösterilmez, karşılaştırmayı da etkilemez: marketlerin online stoğu şubedekiyle aynı değil
@@ -300,6 +300,15 @@ function catalogLive(o,now){
   if(o.market!=="a101"&&o.market!=="koop")return true;
   return o.seen>now-10*86400&&(!o.until||o.until>now);
 }
-const api={catalogLive,pretty,productFromURL,addProductLink,rowsFromSplit,histInfo,searchWords,searchScore,variants,queryPlan,matchPlan,resolvePlan,fold,toTs,rowsOf,promoOf,bimWhen,enrich,usable,disc,ago,priceUpdateLink,freshness,MONEY,STALE_HOURS};
+// Eski kayıt ancak daha yeni bir teklif yoksa referans olarak gösterilir.
+function preferred(offers){
+  let pick=null;
+  for(const o of offers){
+    if(!usable(o))continue;
+    if(!pick || (pick.stale&&!o.stale) || (!!pick.stale===!!o.stale&&o.price<pick.price))pick=o;
+  }
+  return pick;
+}
+const api={preferred,catalogLive,pretty,productFromURL,addProductLink,rowsFromSplit,histInfo,searchWords,searchScore,variants,queryPlan,matchPlan,resolvePlan,fold,toTs,rowsOf,promoOf,bimWhen,enrich,usable,disc,ago,priceUpdateLink,freshness,MONEY,STALE_HOURS};
 if(typeof module!=="undefined"&&module.exports)module.exports=api;else root.MFC=api;
 })(typeof window!=="undefined"?window:globalThis);

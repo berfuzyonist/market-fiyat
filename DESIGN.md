@@ -30,3 +30,9 @@ A premium dark design. The user pinned it after three rejected directions (shelf
 Stale data is shown with a dashed edge and faded price. Ended offers get a "BİTTİ" pill stamp.
 
 Reduced motion stops the aurora, story ring, sheen, cover-flow transforms and the particle burst.
+
+## Alışveriş planı
+
+Ana ekranda liste özeti ve marketler birlikte yer alır. Telefonda plan üsttedir. Geniş ekranda yan yana dururlar. Sepet görseli yerel WebP dosyasıdır. Ürün fotoğrafı yüklenemezse bölüm simgesi ve bölüm adı görünür.
+
+Hızlı liste, yapıştırılan metni cihazda işler. Her satırın ilk seçeneği nottur. Fiyatlı ürün eklemek için kullanıcı önerilerden birini seçer. Sepet varsayılan olarak son 48 saatte okunan ürünlerle hesaplanır. Eski fiyatlar isteğe bağlıdır. İlk marketten sonraki her durak için aynı yol masrafı eklenir. Önce en az eksik ürün, sonra en düşük toplam maliyet, eşitlikte en az durak tercih edilir.

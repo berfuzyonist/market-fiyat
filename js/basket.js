@@ -33,19 +33,35 @@ const subsets=(arr,k)=>{const out=[];const rec=(i,cur)=>{if(cur.length&&cur.leng
 // Kıyas: önce eksik ürün sayısı, sonra toplam, sonra market sayısı
 const better=(a,b)=>!b||a.missing.length<b.missing.length||(a.missing.length===b.missing.length&&(a.total<b.total||(a.total===b.total&&a.markets.length<b.markets.length)));
 
-function optimize(items,markets){
+// İlk durak ücretsiz. Ek durak başına sabit kullanıcı tahmini, kuruş cinsinden.
+// En fazla beş market var. Tüm kümeleri deneyerek eşitlikte az duraklı planı seç.
+function optimize(items,markets,{extra=0,fresh=false}={}){
+  if(fresh)items=items.map(it=>({...it,offers:it.offers.filter(o=>!o.stale)}));
   const all=markets.filter(m=>items.some(it=>it.offers.some(o=>o.market===m)));
   const multi=plan(items,null);
   const single=all.map(m=>({market:m,...plan(items,new Set([m]))}))
     .sort((a,b)=>a.missing.length-b.missing.length||a.total-b.total);
   const limited={};
-  for(let k=1;k<=Math.min(3,all.length);k++){let b=null;
-    for(const S of subsets(all,k)){const p=plan(items,new Set(S));p.allowed=S;if(better(p,b))b=p}
-    limited[k]=b;}
+  let route=null;
+  for(const allowed of subsets(all,all.length)){
+    const p=plan(items,new Set(allowed));
+    p.allowed=allowed;
+    for(let k=allowed.length;k<=Math.min(3,all.length);k++){
+      if(better(p,limited[k]))limited[k]=p;
+    }
+    const travel=Math.max(0,p.markets.length-1)*extra;
+    const cost=p.total+travel;
+    if(!route||p.missing.length<route.missing.length||
+       (p.missing.length===route.missing.length&&(cost<route.cost||
+        (cost===route.cost&&p.markets.length<route.markets.length)))){
+      route={...p,travel,cost};
+    }
+  }
+  if(!route)route={...multi,travel:0,cost:multi.total};
   // Tasarruf kıyası: tamamı tek marketten alınabiliyorsa en ucuz tek market; yoksa kıyas yapılmaz
   const fullSingle=single.find(s=>!s.missing.length)||null;
   const saving=fullSingle&&!multi.missing.length?fullSingle.total-multi.total:null;
-  return{multi,single,limited,fullSingle,saving};
+  return{multi,single,limited,fullSingle,saving,route};
 }
 
 const toCents=x=>Math.round(Number(x)*100);
