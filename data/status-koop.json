@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-15T21:10:10+00:00",
- "started_at": "2026-12-15T21:06:35+00:00",
- "finished_at": "2026-12-15T21:10:10+00:00",
- "checked_at": "2026-12-15T21:10:10+00:00",
+ "updated": "2026-12-16T12:21:48+00:00",
+ "started_at": "2026-12-16T12:18:11+00:00",
+ "finished_at": "2026-12-16T12:21:48+00:00",
+ "checked_at": "2026-12-16T12:21:48+00:00",
  "data_updated": null,
  "last_successful_data_at": null,
  "market": "koop",
@@ -12,7 +12,7 @@
  "partial": false,
  "found": 0,
  "total": 0,
- "seconds": 215,
+ "seconds": 217,
  "notes": [
   "Dönüşümlü tarama: 33 sayfa, 27 adres, sonraki konum 0"
  ],
@@ -36,7 +36,7 @@
   }
  },
  "errors": [],
- "run_id": "49647399783",
+ "run_id": "49794715532",
  "collected_products": 0,
  "total_products": 0,
  "discounted_products": 0,
@@ -50,19 +50,19 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 215,
+ "duration_seconds": 217,
  "cursor": {
   "page": 0,
   "map": 0
  },
  "last_attempt_by_mode": {
   "rotation": {
-   "checked_at": "2026-12-15T21:10:10+00:00",
+   "checked_at": "2026-12-16T12:21:48+00:00",
    "status": "hata: tarama sıfır ürün döndürdü",
    "complete": false,
    "found": 0,
    "total": 0,
-   "seconds": 215,
+   "seconds": 217,
    "data_updated": null,
    "errors": [],
    "notes": [
