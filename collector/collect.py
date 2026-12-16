@@ -1323,7 +1323,7 @@ def main():
     if state != "tamam":
         merged = dict(old)
         complete = False
-        if fresh and (rotating or (mode == "full" and old)):
+        if fresh and (rotating or (mode in ("full", "aktuel") and old)):
             for k, p in fresh.items():
                 merged[k] = {**p, "cat": p.get("cat") or (old.get(k) or {}).get("cat") or ""}
                 if not p.get("promo") and (old.get(k) or {}).get("promo") and market == "sok":

@@ -395,6 +395,26 @@ class MainMergeTests(unittest.TestCase):
         self.assertFalse(status["complete"])
         self.assertNotEqual(status["data_updated"], self.yesterday)
 
+    def test_partial_bim_updates_only_validated_products(self):
+        path = self.root / "data" / "bim.json"
+        old = {k: prod(k) for k in ("bim:a", "bim:b", "bim:c")}
+        collect.write("bim", old, self.yesterday, path)
+
+        def job(products, notes):
+            products["bim:a"] = prod("bim:a", price=12)
+
+        with patch.dict(collect.JOBS, {("bim", "aktuel"): job}), patch("sys.argv", ["x", "bim", "aktuel"]):
+            with self.assertRaises(SystemExit):
+                collect.main()
+        status = json.loads((path.parent / "status-bim.json").read_text())
+        self.assertTrue(status["partial"])
+        self.assertFalse(status["complete"])
+        data = collect.read_old("bim")
+        self.assertEqual(len(data), 3)
+        self.assertEqual(data["bim:a"]["price"], 12)
+        self.assertEqual(data["bim:b"]["price"], 10)
+        self.assertGreater(data["bim:a"]["seen"], data["bim:b"]["seen"])
+
     def test_suspiciously_small_full_crawl_does_not_delete_catalog(self):
         def job(products, notes):
             products["sok:1"] = prod("sok:1", price=11)  # 3 üründen 1'i: eşik altında
