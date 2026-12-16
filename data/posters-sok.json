@@ -1,7 +1,18 @@
 {
- "updated": "2026-12-16T01:37:03+00:00",
+ "updated": "2026-12-16T16:22:42+00:00",
  "market": "sok",
  "items": [
+  {
+   "market": "sok",
+   "id": "sok:89a9a267-fdc3-46d8-b109-2ef9bd6beef7",
+   "title": "Carte D'or Ürünlerinde %30 İndirim",
+   "ids": [],
+   "group": "Kampanya",
+   "label": "Stoklarla sınırlıdır.",
+   "image": "https://images.ceptesok.com/promotion-assets/sub-folder/1e1fcf33-5a6d-43ae-876e-827a1c1c838c.jpg",
+   "thumb": "",
+   "url": "https://www.sokmarket.com.tr/carte-d-or-urunlerinde-30-indirim-prm-89a9a267-fdc3-46d8-b109-2ef9bd6beef7"
+  },
   {
    "market": "sok",
    "id": "sok:99c43b99-2a04-4157-8f85-2d584efdf834",
@@ -595,19 +606,6 @@
    "image": "https://images.ceptesok.com/promotion-assets/sub-folder/e89983a6-e6ee-4685-9e07-375efc910440.jpg",
    "thumb": "",
    "url": "https://www.sokmarket.com.tr/50-tl-ve-uzeri-alisveriste-145-00-tl-prm-82dc65f0-4e42-4f17-a45d-dc82ac4eb92b"
-  },
-  {
-   "market": "sok",
-   "id": "sok:ecf79621-3fe1-4dd6-b686-2e4ffa73a97b",
-   "title": "50 TL ve üzeri alışverişte 39.00 TL!",
-   "ids": [
-    "sok:612778"
-   ],
-   "group": "Kampanya",
-   "label": "Stoklarla sınırlıdır.",
-   "image": "https://images.ceptesok.com/promotion-assets/sub-folder/3c9acb00-2be1-4239-8e81-61ff1ba4880d.jpg",
-   "thumb": "",
-   "url": "https://www.sokmarket.com.tr/50-tl-ve-uzeri-alisveriste-39-00-tl-prm-ecf79621-3fe1-4dd6-b686-2e4ffa73a97b"
   },
   {
    "market": "sok",
