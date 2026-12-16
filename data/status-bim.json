@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-16T01:26:04+00:00",
- "started_at": "2026-12-16T01:25:09+00:00",
- "finished_at": "2026-12-16T01:26:04+00:00",
- "checked_at": "2026-12-16T01:26:04+00:00",
- "data_updated": "2026-12-14T23:02:54+00:00",
- "last_successful_data_at": "2026-12-14T23:02:54+00:00",
+ "updated": "2026-12-16T04:16:57+00:00",
+ "started_at": "2026-12-16T04:16:00+00:00",
+ "finished_at": "2026-12-16T04:16:57+00:00",
+ "checked_at": "2026-12-16T04:16:57+00:00",
+ "data_updated": "2026-12-16T04:16:57+00:00",
+ "last_successful_data_at": "2026-12-16T04:16:57+00:00",
  "market": "bim",
  "mode": "aktuel",
  "status": "eksik: 769/1619 ürün; aktüel tarama eşiği %50",
  "complete": false,
- "partial": false,
+ "partial": true,
  "found": 769,
  "total": 1619,
- "seconds": 55,
+ "seconds": 57,
  "notes": [
   "08 Aralık Salı: 88 ürün",
   "09 Aralık Çarşamba: 15 ürün",
@@ -27,7 +27,8 @@
   "12-18 Aralık: 47 ürün",
   "16 Aralık Çarşamba: 19 ürün",
   "23 Aralık Çarşamba: 15 ürün",
-  "aktüel sonuç şüpheli derecede küçük (769 ürün), eski veri (1619 ürün) korundu"
+  "aktüel sonuç şüpheli derecede küçük (769 ürün), eski veri (1619 ürün) korundu",
+  "kısmi yayım: 769 ürünün fiyatı güncellendi, kalan 850 ürün önceki doğrulamasıyla korundu"
  ],
  "quality": {
   "category_count": 21,
@@ -72,7 +73,7 @@
   }
  },
  "errors": [],
- "run_id": "49692523805",
+ "run_id": "49716806178",
  "collected_products": 769,
  "total_products": 1619,
  "discounted_products": 132,
@@ -86,16 +87,16 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 55,
+ "duration_seconds": 57,
  "last_attempt_by_mode": {
   "aktuel": {
-   "checked_at": "2026-12-16T01:26:04+00:00",
+   "checked_at": "2026-12-16T04:16:57+00:00",
    "status": "eksik: 769/1619 ürün; aktüel tarama eşiği %50",
    "complete": false,
    "found": 769,
    "total": 1619,
-   "seconds": 55,
-   "data_updated": "2026-12-14T23:02:54+00:00",
+   "seconds": 57,
+   "data_updated": "2026-12-16T04:16:57+00:00",
    "errors": [],
    "notes": [
     "08 Aralık Salı: 88 ürün",
@@ -111,7 +112,8 @@
     "12-18 Aralık: 47 ürün",
     "16 Aralık Çarşamba: 19 ürün",
     "23 Aralık Çarşamba: 15 ürün",
-    "aktüel sonuç şüpheli derecede küçük (769 ürün), eski veri (1619 ürün) korundu"
+    "aktüel sonuç şüpheli derecede küçük (769 ürün), eski veri (1619 ürün) korundu",
+    "kısmi yayım: 769 ürünün fiyatı güncellendi, kalan 850 ürün önceki doğrulamasıyla korundu"
    ],
    "quality_warnings": [
     "Tarama başarılı değil: eksik: 769/1619 ürün; aktüel tarama eşiği %50",
