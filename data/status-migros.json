@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-18T19:18:12+00:00",
- "started_at": "2026-12-18T19:13:23+00:00",
- "finished_at": "2026-12-18T19:18:12+00:00",
- "checked_at": "2026-12-18T19:18:12+00:00",
- "data_updated": "2026-12-18T19:18:12+00:00",
- "last_successful_data_at": "2026-12-18T19:18:12+00:00",
+ "updated": "2026-12-18T23:06:29+00:00",
+ "started_at": "2026-12-18T23:01:47+00:00",
+ "finished_at": "2026-12-18T23:06:29+00:00",
+ "checked_at": "2026-12-18T23:06:29+00:00",
+ "data_updated": "2026-12-18T23:06:29+00:00",
+ "last_successful_data_at": "2026-12-18T23:06:29+00:00",
  "market": "migros",
  "mode": "deals",
  "status": "tamam",
  "complete": true,
  "partial": false,
- "found": 2509,
- "total": 20889,
- "seconds": 288,
+ "found": 2504,
+ "total": 20890,
+ "seconds": 282,
  "notes": [
-  "money-indirimli-market-urunleri-dt-5: 80/80 sayfa",
+  "money-indirimli-market-urunleri-dt-5: 79/79 sayfa",
   "coklu-indirim-kampanyalari-ve-hediyeli-urunler-dt-1: 6/6 sayfa",
-  "2509 indirimli ürün güncellendi"
+  "2504 indirimli ürün güncellendi"
  ],
  "quality": {
   "category_count": 19,
@@ -26,7 +26,7 @@
   "other_ratio": 0.0,
   "category_counts": {
    "Temel Gıda": 1699,
-   "Süt, Kahvaltılık": 1590,
+   "Süt, Kahvaltılık": 1591,
    "Atıştırmalık": 2216,
    "İçecek": 1465,
    "Fırın, Pastane": 343,
@@ -49,17 +49,17 @@
  "quality_warnings": [],
  "traffic": {
   "www.migros.com.tr": {
-   "requests": 86,
+   "requests": 85,
    "retries": 0,
-   "megabytes": 1.5,
+   "megabytes": 1.4,
    "errors": 0
   }
  },
  "errors": [],
- "run_id": "50368917723",
- "collected_products": 2509,
- "total_products": 20889,
- "discounted_products": 2385,
+ "run_id": "50406690253",
+ "collected_products": 2504,
+ "total_products": 20890,
+ "discounted_products": 2425,
  "invalid_products": 0,
  "data_quality": {
   "missing_id": 0,
@@ -70,21 +70,21 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 288,
+ "duration_seconds": 282,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-12-18T19:18:12+00:00",
+   "checked_at": "2026-12-18T23:06:29+00:00",
    "status": "tamam",
    "complete": true,
-   "found": 2509,
-   "total": 20889,
-   "seconds": 288,
-   "data_updated": "2026-12-18T19:18:12+00:00",
+   "found": 2504,
+   "total": 20890,
+   "seconds": 282,
+   "data_updated": "2026-12-18T23:06:29+00:00",
    "errors": [],
    "notes": [
-    "money-indirimli-market-urunleri-dt-5: 80/80 sayfa",
+    "money-indirimli-market-urunleri-dt-5: 79/79 sayfa",
     "coklu-indirim-kampanyalari-ve-hediyeli-urunler-dt-1: 6/6 sayfa",
-    "2509 indirimli ürün güncellendi"
+    "2504 indirimli ürün güncellendi"
    ],
    "quality_warnings": [],
    "quality": {
@@ -95,7 +95,7 @@
     "other_ratio": 0.0,
     "category_counts": {
      "Temel Gıda": 1699,
-     "Süt, Kahvaltılık": 1590,
+     "Süt, Kahvaltılık": 1591,
      "Atıştırmalık": 2216,
      "İçecek": 1465,
      "Fırın, Pastane": 343,
@@ -117,9 +117,9 @@
    },
    "traffic": {
     "www.migros.com.tr": {
-     "requests": 86,
+     "requests": 85,
      "retries": 0,
-     "megabytes": 1.5,
+     "megabytes": 1.4,
      "errors": 0
     }
    }
