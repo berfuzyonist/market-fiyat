@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-19T10:42:59+00:00",
- "started_at": "2026-12-19T10:40:42+00:00",
- "finished_at": "2026-12-19T10:42:59+00:00",
- "checked_at": "2026-12-19T10:42:59+00:00",
- "data_updated": "2026-12-19T10:42:59+00:00",
- "last_successful_data_at": "2026-12-19T10:42:59+00:00",
+ "updated": "2026-12-19T15:53:38+00:00",
+ "started_at": "2026-12-19T15:51:27+00:00",
+ "finished_at": "2026-12-19T15:53:38+00:00",
+ "checked_at": "2026-12-19T15:53:38+00:00",
+ "data_updated": "2026-12-19T15:53:38+00:00",
+ "last_successful_data_at": "2026-12-19T15:53:38+00:00",
  "market": "sok",
  "mode": "deals",
  "status": "tamam",
  "complete": true,
  "partial": false,
- "found": 589,
+ "found": 583,
  "total": 3504,
- "seconds": 137,
+ "seconds": 132,
  "notes": [
   "kampanyalar: 93 ürün",
-  "indirimli-urunler-cms-pl1: sitede 593, okunan 593, 30/30 sayfa (son sayfa)",
-  "589 indirimli ürün güncellendi"
+  "indirimli-urunler-cms-pl1: sitede 589, okunan 589, 30/30 sayfa (son sayfa)",
+  "583 indirimli ürün güncellendi"
  ],
  "quality": {
   "category_count": 23,
@@ -44,10 +44,10 @@
    "Giyim & Aksesuar": 62,
    "Meyve & Sebze": 56,
    "Dondurma": 85,
-   "Anne & Bebek": 1,
-   "Ev & Mutfak": 1,
    "Bakliyat & Temel Gıda": 1,
-   "Et, Tavuk & Şarküteri": 1
+   "Anne & Bebek": 1,
+   "Et, Tavuk & Şarküteri": 1,
+   "Ev & Mutfak": 1
   }
  },
  "quality_warnings": [],
@@ -55,13 +55,13 @@
   "www.sokmarket.com.tr": {
    "requests": 31,
    "retries": 0,
-   "megabytes": 17.5,
+   "megabytes": 17.4,
    "errors": 0
   }
  },
  "errors": [],
- "run_id": "50477415252",
- "collected_products": 589,
+ "run_id": "50507308685",
+ "collected_products": 583,
  "total_products": 3504,
  "discounted_products": 0,
  "invalid_products": 0,
@@ -74,21 +74,21 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 137,
+ "duration_seconds": 132,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-12-19T10:42:59+00:00",
+   "checked_at": "2026-12-19T15:53:38+00:00",
    "status": "tamam",
    "complete": true,
-   "found": 589,
+   "found": 583,
    "total": 3504,
-   "seconds": 137,
-   "data_updated": "2026-12-19T10:42:59+00:00",
+   "seconds": 132,
+   "data_updated": "2026-12-19T15:53:38+00:00",
    "errors": [],
    "notes": [
     "kampanyalar: 93 ürün",
-    "indirimli-urunler-cms-pl1: sitede 593, okunan 593, 30/30 sayfa (son sayfa)",
-    "589 indirimli ürün güncellendi"
+    "indirimli-urunler-cms-pl1: sitede 589, okunan 589, 30/30 sayfa (son sayfa)",
+    "583 indirimli ürün güncellendi"
    ],
    "quality_warnings": [],
    "quality": {
@@ -117,17 +117,17 @@
      "Giyim & Aksesuar": 62,
      "Meyve & Sebze": 56,
      "Dondurma": 85,
-     "Anne & Bebek": 1,
-     "Ev & Mutfak": 1,
      "Bakliyat & Temel Gıda": 1,
-     "Et, Tavuk & Şarküteri": 1
+     "Anne & Bebek": 1,
+     "Et, Tavuk & Şarküteri": 1,
+     "Ev & Mutfak": 1
     }
    },
    "traffic": {
     "www.sokmarket.com.tr": {
      "requests": 31,
      "retries": 0,
-     "megabytes": 17.5,
+     "megabytes": 17.4,
      "errors": 0
     }
    }
