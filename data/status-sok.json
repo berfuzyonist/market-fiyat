@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-18T23:54:29+00:00",
- "started_at": "2026-12-18T23:52:28+00:00",
- "finished_at": "2026-12-18T23:54:29+00:00",
- "checked_at": "2026-12-18T23:54:29+00:00",
- "data_updated": "2026-12-18T23:54:29+00:00",
- "last_successful_data_at": "2026-12-18T23:54:29+00:00",
+ "updated": "2026-12-19T05:00:45+00:00",
+ "started_at": "2026-12-19T04:58:33+00:00",
+ "finished_at": "2026-12-19T05:00:45+00:00",
+ "checked_at": "2026-12-19T05:00:45+00:00",
+ "data_updated": "2026-12-19T05:00:45+00:00",
+ "last_successful_data_at": "2026-12-19T05:00:45+00:00",
  "market": "sok",
  "mode": "deals",
  "status": "tamam",
  "complete": true,
  "partial": false,
- "found": 586,
+ "found": 589,
  "total": 3501,
- "seconds": 121,
+ "seconds": 131,
  "notes": [
   "kampanyalar: 91 ürün",
   "indirimli-urunler-cms-pl1: sitede 592, okunan 592, 30/30 sayfa (son sayfa)",
-  "586 indirimli ürün güncellendi"
+  "589 indirimli ürün güncellendi"
  ],
  "quality": {
   "category_count": 21,
@@ -58,8 +58,8 @@
   }
  },
  "errors": [],
- "run_id": "50413656363",
- "collected_products": 586,
+ "run_id": "50446179156",
+ "collected_products": 589,
  "total_products": 3501,
  "discounted_products": 0,
  "invalid_products": 0,
@@ -72,21 +72,21 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 121,
+ "duration_seconds": 131,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-12-18T23:54:29+00:00",
+   "checked_at": "2026-12-19T05:00:45+00:00",
    "status": "tamam",
    "complete": true,
-   "found": 586,
+   "found": 589,
    "total": 3501,
-   "seconds": 121,
-   "data_updated": "2026-12-18T23:54:29+00:00",
+   "seconds": 131,
+   "data_updated": "2026-12-19T05:00:45+00:00",
    "errors": [],
    "notes": [
     "kampanyalar: 91 ürün",
     "indirimli-urunler-cms-pl1: sitede 592, okunan 592, 30/30 sayfa (son sayfa)",
-    "586 indirimli ürün güncellendi"
+    "589 indirimli ürün güncellendi"
    ],
    "quality_warnings": [],
    "quality": {
