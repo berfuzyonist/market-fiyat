@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T11:13:58+00:00",
+ "updated": "2026-12-20T16:24:34+00:00",
  "market": "sok",
  "items": [
   {
@@ -377,19 +377,6 @@
   },
   {
    "market": "sok",
-   "id": "sok:32606ac7-9d5b-40b7-9f85-ddd7c8180f74",
-   "title": "50 TL ve üzeri alışverişte 150.00 TL!",
-   "ids": [
-    "sok:3177"
-   ],
-   "group": "Kampanya",
-   "label": "Stoklarla sınırlıdır.",
-   "image": "https://images.ceptesok.com/promotion-assets/sub-folder/f2b1ab1a-4768-4aa0-89bf-afa08612250f.jpg",
-   "thumb": "",
-   "url": "https://www.sokmarket.com.tr/50-tl-ve-uzeri-alisveriste-150-00-tl-prm-32606ac7-9d5b-40b7-9f85-ddd7c8180f74"
-  },
-  {
-   "market": "sok",
    "id": "sok:ac3d405d-ad56-44a0-91b9-a7c1eeeac3f4",
    "title": "50 TL ve üzeri alışverişte 199.00 TL!",
    "ids": [
@@ -579,19 +566,6 @@
    "image": "https://images.ceptesok.com/promotion-assets/sub-folder/32ff85a4-37c3-45e7-ad01-6173a7eec1fd.jpg",
    "thumb": "",
    "url": "https://www.sokmarket.com.tr/50-tl-ve-uzeri-alisveriste-139-00-tl-prm-6c982758-5b96-4ba0-b4bf-b17715607967"
-  },
-  {
-   "market": "sok",
-   "id": "sok:6a51a502-8184-45a2-91f4-fe5d1338f0c0",
-   "title": "1 ALANA 1 BEDAVA",
-   "ids": [
-    "sok:556782"
-   ],
-   "group": "Kampanya",
-   "label": "Stoklarla sınırlıdır.",
-   "image": "https://images.ceptesok.com/promotion-assets/sub-folder/54ef29c9-3ed7-4a1a-ab4d-e52d394ba91c.jpg",
-   "thumb": "",
-   "url": "https://www.sokmarket.com.tr/1-alana-1-bedava-prm-6a51a502-8184-45a2-91f4-fe5d1338f0c0"
   },
   {
    "market": "sok",
