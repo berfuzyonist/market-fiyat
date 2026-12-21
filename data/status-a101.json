@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-21T07:09:56+00:00",
- "started_at": "2026-12-21T07:09:50+00:00",
- "finished_at": "2026-12-21T07:09:56+00:00",
- "checked_at": "2026-12-21T07:09:56+00:00",
+ "updated": "2026-12-21T16:49:48+00:00",
+ "started_at": "2026-12-21T16:49:41+00:00",
+ "finished_at": "2026-12-21T16:49:48+00:00",
+ "checked_at": "2026-12-21T16:49:48+00:00",
  "data_updated": null,
  "last_successful_data_at": null,
  "market": "a101",
@@ -41,7 +41,7 @@
    "detail": ""
   }
  ],
- "run_id": "50748820866",
+ "run_id": "50850420167",
  "collected_products": 0,
  "total_products": 0,
  "discounted_products": 0,
@@ -59,7 +59,7 @@
  "cursor": {},
  "last_attempt_by_mode": {
   "rotation": {
-   "checked_at": "2026-12-21T07:09:56+00:00",
+   "checked_at": "2026-12-21T16:49:48+00:00",
    "status": "durduruldu: www.a101.com.tr: durum 403",
    "complete": false,
    "found": 0,
