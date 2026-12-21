@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-21T07:52:38+00:00",
- "started_at": "2026-12-21T07:50:31+00:00",
- "finished_at": "2026-12-21T07:52:38+00:00",
- "checked_at": "2026-12-21T07:52:38+00:00",
- "data_updated": "2026-12-21T07:52:38+00:00",
- "last_successful_data_at": "2026-12-21T07:52:38+00:00",
+ "updated": "2026-12-21T17:53:08+00:00",
+ "started_at": "2026-12-21T17:50:55+00:00",
+ "finished_at": "2026-12-21T17:53:08+00:00",
+ "checked_at": "2026-12-21T17:53:08+00:00",
+ "data_updated": "2026-12-21T17:53:08+00:00",
+ "last_successful_data_at": "2026-12-21T17:53:08+00:00",
  "market": "sok",
  "mode": "deals",
  "status": "tamam",
  "complete": true,
  "partial": false,
- "found": 573,
+ "found": 569,
  "total": 3508,
- "seconds": 128,
+ "seconds": 134,
  "notes": [
-  "kampanyalar: 90 ürün",
-  "indirimli-urunler-cms-pl1: sitede 577, okunan 577, 29/29 sayfa (son sayfa)",
-  "573 indirimli ürün güncellendi"
+  "kampanyalar: 89 ürün",
+  "indirimli-urunler-cms-pl1: sitede 571, okunan 571, 29/29 sayfa (son sayfa)",
+  "569 indirimli ürün güncellendi"
  ],
  "quality": {
   "category_count": 21,
@@ -58,8 +58,8 @@
   }
  },
  "errors": [],
- "run_id": "50754627352",
- "collected_products": 573,
+ "run_id": "50862359564",
+ "collected_products": 569,
  "total_products": 3508,
  "discounted_products": 0,
  "invalid_products": 0,
@@ -72,21 +72,21 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 128,
+ "duration_seconds": 134,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-12-21T07:52:38+00:00",
+   "checked_at": "2026-12-21T17:53:08+00:00",
    "status": "tamam",
    "complete": true,
-   "found": 573,
+   "found": 569,
    "total": 3508,
-   "seconds": 128,
-   "data_updated": "2026-12-21T07:52:38+00:00",
+   "seconds": 134,
+   "data_updated": "2026-12-21T17:53:08+00:00",
    "errors": [],
    "notes": [
-    "kampanyalar: 90 ürün",
-    "indirimli-urunler-cms-pl1: sitede 577, okunan 577, 29/29 sayfa (son sayfa)",
-    "573 indirimli ürün güncellendi"
+    "kampanyalar: 89 ürün",
+    "indirimli-urunler-cms-pl1: sitede 571, okunan 571, 29/29 sayfa (son sayfa)",
+    "569 indirimli ürün güncellendi"
    ],
    "quality_warnings": [],
    "quality": {
