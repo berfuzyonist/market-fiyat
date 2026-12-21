@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T13:32:49+00:00",
+ "updated": "2026-12-21T22:14:54+00:00",
  "market": "bim",
  "items": [
   {
@@ -290,46 +290,6 @@
    "label": "04-31 Aralık",
    "image": "https://cdn1.bim.com.tr/uploads/afisler/c398df4f-a5a7-45b1-92b6-4eb32d536671.jpg",
    "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_c398df4f-a5a7-45b1-92b6-4eb32d536671.jpg",
-   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
-  },
-  {
-   "market": "bim",
-   "id": "bim:1746:0",
-   "title": "BİM İndirim · 18-21 Aralık",
-   "group": "İndirim",
-   "label": "18-21 Aralık",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/8adda896-a060-4383-950c-9922d4305d99.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_8adda896-a060-4383-950c-9922d4305d99.jpg",
-   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
-  },
-  {
-   "market": "bim",
-   "id": "bim:1746:1",
-   "title": "BİM İndirim · 18-21 Aralık",
-   "group": "İndirim",
-   "label": "18-21 Aralık",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/a0f9fb64-addb-4d56-befd-a1e7b6284835.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_a0f9fb64-addb-4d56-befd-a1e7b6284835.jpg",
-   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
-  },
-  {
-   "market": "bim",
-   "id": "bim:1746:2",
-   "title": "BİM İndirim · 18-21 Aralık",
-   "group": "İndirim",
-   "label": "18-21 Aralık",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/7940bcec-facb-4267-bea6-05e26d8a6115.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_7940bcec-facb-4267-bea6-05e26d8a6115.jpg",
-   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
-  },
-  {
-   "market": "bim",
-   "id": "bim:1746:3",
-   "title": "BİM İndirim · 18-21 Aralık",
-   "group": "İndirim",
-   "label": "18-21 Aralık",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/a7ac4e56-0c19-417e-9811-c9fbb4a022a5.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_a7ac4e56-0c19-417e-9811-c9fbb4a022a5.jpg",
    "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
   },
   {
