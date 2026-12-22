@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-21T16:53:46+00:00",
- "started_at": "2026-12-21T16:49:26+00:00",
- "finished_at": "2026-12-21T16:53:46+00:00",
- "checked_at": "2026-12-21T16:53:46+00:00",
+ "updated": "2026-12-22T01:23:12+00:00",
+ "started_at": "2026-12-22T01:19:45+00:00",
+ "finished_at": "2026-12-22T01:23:12+00:00",
+ "checked_at": "2026-12-22T01:23:12+00:00",
  "data_updated": null,
  "last_successful_data_at": null,
  "market": "koop",
@@ -12,9 +12,9 @@
  "partial": false,
  "found": 0,
  "total": 0,
- "seconds": 260,
+ "seconds": 206,
  "notes": [
-  "Dönüşümlü tarama: 44 sayfa, 38 adres, sonraki konum 0"
+  "Dönüşümlü tarama: 33 sayfa, 27 adres, sonraki konum 0"
  ],
  "quality": {
   "category_count": 0,
@@ -29,14 +29,14 @@
  ],
  "traffic": {
   "www.tkkoop.com.tr": {
-   "requests": 66,
+   "requests": 55,
    "retries": 0,
-   "megabytes": 0.7,
+   "megabytes": 0.6,
    "errors": 0
   }
  },
  "errors": [],
- "run_id": "50850420167",
+ "run_id": "50943514234",
  "collected_products": 0,
  "total_products": 0,
  "discounted_products": 0,
@@ -50,23 +50,23 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 260,
+ "duration_seconds": 206,
  "cursor": {
   "page": 0,
   "map": 0
  },
  "last_attempt_by_mode": {
   "rotation": {
-   "checked_at": "2026-12-21T16:53:46+00:00",
+   "checked_at": "2026-12-22T01:23:12+00:00",
    "status": "hata: tarama sıfır ürün döndürdü",
    "complete": false,
    "found": 0,
    "total": 0,
-   "seconds": 260,
+   "seconds": 206,
    "data_updated": null,
    "errors": [],
    "notes": [
-    "Dönüşümlü tarama: 44 sayfa, 38 adres, sonraki konum 0"
+    "Dönüşümlü tarama: 33 sayfa, 27 adres, sonraki konum 0"
    ],
    "quality_warnings": [
     "Tarama başarılı değil: hata: tarama sıfır ürün döndürdü"
@@ -81,9 +81,9 @@
    },
    "traffic": {
     "www.tkkoop.com.tr": {
-     "requests": 66,
+     "requests": 55,
      "retries": 0,
-     "megabytes": 0.7,
+     "megabytes": 0.6,
      "errors": 0
     }
    }
