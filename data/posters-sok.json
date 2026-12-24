@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T12:51:46+00:00",
+ "updated": "2026-12-24T20:18:42+00:00",
  "market": "sok",
  "items": [
   {
@@ -78,19 +78,6 @@
    "image": "https://images.ceptesok.com/promotion-assets/sub-folder/fec65eac-f209-4626-a33f-59b9506539c4.jpg",
    "thumb": "",
    "url": "https://www.sokmarket.com.tr/50-tl-ve-uzeri-alisveriste-49-00-tl-prm-c8a5a22d-48c4-41a1-8c21-61b84d55b0fd"
-  },
-  {
-   "market": "sok",
-   "id": "sok:98231243-ba3f-4d30-9963-51837d8a26ae",
-   "title": "50 TL ve üzeri alışverişte 169.00 TL!",
-   "ids": [
-    "sok:513539"
-   ],
-   "group": "Kampanya",
-   "label": "Stoklarla sınırlıdır.",
-   "image": "https://images.ceptesok.com/promotion-assets/sub-folder/df2d49da-88b5-4df6-9f69-6cce2c1a91af.jpg",
-   "thumb": "",
-   "url": "https://www.sokmarket.com.tr/50-tl-ve-uzeri-alisveriste-169-00-tl-prm-98231243-ba3f-4d30-9963-51837d8a26ae"
   },
   {
    "market": "sok",
@@ -324,6 +311,19 @@
    "image": "https://images.ceptesok.com/promotion-assets/sub-folder/5225fd3b-a88b-4fdf-850b-d4a6cb27432b.jpg",
    "thumb": "",
    "url": "https://www.sokmarket.com.tr/50-tl-ve-uzeri-alisveriste-79-00-tl-prm-feb3b5ad-d3c8-401e-af94-11ea723dd57b"
+  },
+  {
+   "market": "sok",
+   "id": "sok:620384e8-8fcf-4c8d-a4ad-eca0a23df3ec",
+   "title": "50 TL ve üzeri alışverişte 325.00 TL!",
+   "ids": [
+    "sok:812279"
+   ],
+   "group": "Kampanya",
+   "label": "Stoklarla sınırlıdır.",
+   "image": "https://images.ceptesok.com/promotion-assets/sub-folder/1ae9dba0-1468-492c-9600-cb30ec8f2fe2.jpg",
+   "thumb": "",
+   "url": "https://www.sokmarket.com.tr/50-tl-ve-uzeri-alisveriste-325-00-tl-prm-620384e8-8fcf-4c8d-a4ad-eca0a23df3ec"
   }
  ]
 }
