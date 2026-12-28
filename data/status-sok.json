@@ -1,25 +1,25 @@
 {
- "updated": "2026-12-28T09:43:10+00:00",
- "started_at": "2026-12-28T09:41:04+00:00",
- "finished_at": "2026-12-28T09:43:10+00:00",
- "checked_at": "2026-12-28T09:43:10+00:00",
- "data_updated": "2026-12-28T09:43:10+00:00",
- "last_successful_data_at": "2026-12-28T09:43:10+00:00",
+ "updated": "2026-12-28T20:47:28+00:00",
+ "started_at": "2026-12-28T20:45:30+00:00",
+ "finished_at": "2026-12-28T20:47:28+00:00",
+ "checked_at": "2026-12-28T20:47:28+00:00",
+ "data_updated": "2026-12-28T20:47:28+00:00",
+ "last_successful_data_at": "2026-12-28T20:47:28+00:00",
  "market": "sok",
  "mode": "deals",
  "status": "tamam",
  "complete": true,
  "partial": false,
- "found": 531,
- "total": 3576,
- "seconds": 126,
+ "found": 530,
+ "total": 3577,
+ "seconds": 117,
  "notes": [
-  "kampanyalar: 38 ürün",
-  "indirimli-urunler-cms-pl1: sitede 533, okunan 533, 27/27 sayfa (son sayfa)",
-  "531 indirimli ürün güncellendi"
+  "kampanyalar: 36 ürün",
+  "indirimli-urunler-cms-pl1: sitede 532, okunan 532, 27/27 sayfa (son sayfa)",
+  "530 indirimli ürün güncellendi"
  ],
  "quality": {
-  "category_count": 21,
+  "category_count": 22,
   "empty_category_count": 0,
   "campaign_date_category_count": 0,
   "other_count": 10,
@@ -45,7 +45,8 @@
    "Meyve & Sebze": 58,
    "Dondurma": 84,
    "Anne & Bebek": 1,
-   "Ev & Mutfak": 1
+   "Ev & Mutfak": 1,
+   "Atıştırmalık & Şekerleme": 1
   }
  },
  "quality_warnings": [],
@@ -58,9 +59,9 @@
   }
  },
  "errors": [],
- "run_id": "52268297860",
- "collected_products": 531,
- "total_products": 3576,
+ "run_id": "52382042094",
+ "collected_products": 530,
+ "total_products": 3577,
  "discounted_products": 0,
  "invalid_products": 0,
  "data_quality": {
@@ -72,25 +73,25 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 126,
+ "duration_seconds": 117,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-12-28T09:43:10+00:00",
+   "checked_at": "2026-12-28T20:47:28+00:00",
    "status": "tamam",
    "complete": true,
-   "found": 531,
-   "total": 3576,
-   "seconds": 126,
-   "data_updated": "2026-12-28T09:43:10+00:00",
+   "found": 530,
+   "total": 3577,
+   "seconds": 117,
+   "data_updated": "2026-12-28T20:47:28+00:00",
    "errors": [],
    "notes": [
-    "kampanyalar: 38 ürün",
-    "indirimli-urunler-cms-pl1: sitede 533, okunan 533, 27/27 sayfa (son sayfa)",
-    "531 indirimli ürün güncellendi"
+    "kampanyalar: 36 ürün",
+    "indirimli-urunler-cms-pl1: sitede 532, okunan 532, 27/27 sayfa (son sayfa)",
+    "530 indirimli ürün güncellendi"
    ],
    "quality_warnings": [],
    "quality": {
-    "category_count": 21,
+    "category_count": 22,
     "empty_category_count": 0,
     "campaign_date_category_count": 0,
     "other_count": 10,
@@ -116,7 +117,8 @@
      "Meyve & Sebze": 58,
      "Dondurma": 84,
      "Anne & Bebek": 1,
-     "Ev & Mutfak": 1
+     "Ev & Mutfak": 1,
+     "Atıştırmalık & Şekerleme": 1
     }
    },
    "traffic": {
