@@ -1,117 +1,7 @@
 {
- "updated": "2026-12-26T11:56:56+00:00",
+ "updated": "2026-12-28T14:51:35+00:00",
  "market": "bim",
  "items": [
-  {
-   "market": "bim",
-   "id": "bim:1725:0",
-   "title": "BİM Aktüel · 15 Aralık Salı",
-   "group": "Aktüel",
-   "label": "15 Aralık Salı",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/f0631f9c-74f7-4d3d-bbf2-30ea494f2289.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_f0631f9c-74f7-4d3d-bbf2-30ea494f2289.jpg",
-   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
-  },
-  {
-   "market": "bim",
-   "id": "bim:1725:1",
-   "title": "BİM Aktüel · 15 Aralık Salı",
-   "group": "Aktüel",
-   "label": "15 Aralık Salı",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/406fa38c-4771-4f55-8fed-2be0ddf3fc12.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_406fa38c-4771-4f55-8fed-2be0ddf3fc12.jpg",
-   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
-  },
-  {
-   "market": "bim",
-   "id": "bim:1725:2",
-   "title": "BİM Aktüel · 15 Aralık Salı",
-   "group": "Aktüel",
-   "label": "15 Aralık Salı",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/748f14df-a1a2-46e4-8857-362d5d5ac66f.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_748f14df-a1a2-46e4-8857-362d5d5ac66f.jpg",
-   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
-  },
-  {
-   "market": "bim",
-   "id": "bim:1725:3",
-   "title": "BİM Aktüel · 15 Aralık Salı",
-   "group": "Aktüel",
-   "label": "15 Aralık Salı",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/ba25c804-308c-4778-bec4-ee5caf03893c.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_ba25c804-308c-4778-bec4-ee5caf03893c.jpg",
-   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
-  },
-  {
-   "market": "bim",
-   "id": "bim:1727:0",
-   "title": "BİM Aktüel · 18 Aralık Cuma",
-   "group": "Aktüel",
-   "label": "18 Aralık Cuma",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/d6ebe063-ff3b-4aa9-804e-b90d799fe511.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_d6ebe063-ff3b-4aa9-804e-b90d799fe511.jpg",
-   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
-  },
-  {
-   "market": "bim",
-   "id": "bim:1727:1",
-   "title": "BİM Aktüel · 18 Aralık Cuma",
-   "group": "Aktüel",
-   "label": "18 Aralık Cuma",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/72516fb2-155c-469d-9b88-a83257cbcc74.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_72516fb2-155c-469d-9b88-a83257cbcc74.jpg",
-   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
-  },
-  {
-   "market": "bim",
-   "id": "bim:1727:2",
-   "title": "BİM Aktüel · 18 Aralık Cuma",
-   "group": "Aktüel",
-   "label": "18 Aralık Cuma",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/fa14f165-2363-4538-baf7-af00ec038ae7.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_fa14f165-2363-4538-baf7-af00ec038ae7.jpg",
-   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
-  },
-  {
-   "market": "bim",
-   "id": "bim:1727:3",
-   "title": "BİM Aktüel · 18 Aralık Cuma",
-   "group": "Aktüel",
-   "label": "18 Aralık Cuma",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/17d38687-739a-4f64-abed-cdeb5304b137.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_17d38687-739a-4f64-abed-cdeb5304b137.jpg",
-   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
-  },
-  {
-   "market": "bim",
-   "id": "bim:1728:0",
-   "title": "BİM Aktüel · 20 Aralık Pazar",
-   "group": "Aktüel",
-   "label": "20 Aralık Pazar",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/1a475d47-12f7-43ae-880a-10f4e41671b8.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_1a475d47-12f7-43ae-880a-10f4e41671b8.jpg",
-   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
-  },
-  {
-   "market": "bim",
-   "id": "bim:1728:1",
-   "title": "BİM Aktüel · 20 Aralık Pazar",
-   "group": "Aktüel",
-   "label": "20 Aralık Pazar",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/ae3007e8-b7e0-42a8-a33a-e63b5f3407cf.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_ae3007e8-b7e0-42a8-a33a-e63b5f3407cf.jpg",
-   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
-  },
-  {
-   "market": "bim",
-   "id": "bim:1728:2",
-   "title": "BİM Aktüel · 20 Aralık Pazar",
-   "group": "Aktüel",
-   "label": "20 Aralık Pazar",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/6dc868cf-57e8-4cbe-9076-186f8db0c4a2.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_6dc868cf-57e8-4cbe-9076-186f8db0c4a2.jpg",
-   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
-  },
   {
    "market": "bim",
    "id": "bim:1733:0",
@@ -218,8 +108,8 @@
    "title": "BİM Aktüel · 29 Aralık Salı",
    "group": "Aktüel",
    "label": "29 Aralık Salı",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/f2bdd7e1-70bc-4a1f-b02a-eaec4833517f.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_f2bdd7e1-70bc-4a1f-b02a-eaec4833517f.jpg",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/d13edaff-6e03-4edb-be56-3363f99d60bf.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_d13edaff-6e03-4edb-be56-3363f99d60bf.jpg",
    "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
   },
   {
@@ -248,8 +138,8 @@
    "title": "BİM Aktüel · 29 Aralık Salı",
    "group": "Aktüel",
    "label": "29 Aralık Salı",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/7b17df38-7335-43c3-8353-7052061e9a7d.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_7b17df38-7335-43c3-8353-7052061e9a7d.jpg",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/00f35b62-da23-4d15-8e22-cbb2b5eaef17.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_00f35b62-da23-4d15-8e22-cbb2b5eaef17.jpg",
    "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
   },
   {
@@ -320,6 +210,36 @@
    "label": "03 Ocak Pazar",
    "image": "https://cdn1.bim.com.tr/uploads/afisler/566e27a9-faec-416c-ab62-61bc1fff11b4.jpg",
    "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_566e27a9-faec-416c-ab62-61bc1fff11b4.jpg",
+   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
+  },
+  {
+   "market": "bim",
+   "id": "bim:1747:0",
+   "title": "BİM Aktüel · 05 Ocak Salı",
+   "group": "Aktüel",
+   "label": "05 Ocak Salı",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/9d53bf6e-78a3-4743-8c75-b798606c5263.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_9d53bf6e-78a3-4743-8c75-b798606c5263.jpg",
+   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
+  },
+  {
+   "market": "bim",
+   "id": "bim:1747:1",
+   "title": "BİM Aktüel · 05 Ocak Salı",
+   "group": "Aktüel",
+   "label": "05 Ocak Salı",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/fba1ed38-9a23-43f1-9382-e3b5763f96e3.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_fba1ed38-9a23-43f1-9382-e3b5763f96e3.jpg",
+   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
+  },
+  {
+   "market": "bim",
+   "id": "bim:1747:2",
+   "title": "BİM Aktüel · 05 Ocak Salı",
+   "group": "Aktüel",
+   "label": "05 Ocak Salı",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/24b3f627-a490-4a89-84e6-c5310e2d5eee.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_24b3f627-a490-4a89-84e6-c5310e2d5eee.jpg",
    "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
   },
   {
@@ -414,16 +334,6 @@
   },
   {
    "market": "bim",
-   "id": "bim:1726:0",
-   "title": "BİM Afiş · 16 Aralık Çarşamba",
-   "group": "Afiş",
-   "label": "16 Aralık Çarşamba",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/f64c9ae3-9c3d-4c38-b6c8-33344a42eeba.jpeg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_f64c9ae3-9c3d-4c38-b6c8-33344a42eeba.jpeg",
-   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
-  },
-  {
-   "market": "bim",
    "id": "bim:1734:0",
    "title": "BİM Afiş · 23 Aralık Çarşamba",
    "group": "Afiş",
@@ -438,8 +348,8 @@
    "title": "BİM Afiş · 30 Aralık Çarşamba",
    "group": "Afiş",
    "label": "30 Aralık Çarşamba",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/7f5616af-ff2a-453b-8a87-718a501f5b55.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_7f5616af-ff2a-453b-8a87-718a501f5b55.jpg",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/a2c24f52-c5d0-46c9-aa60-ecce1598b18f.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_a2c24f52-c5d0-46c9-aa60-ecce1598b18f.jpg",
    "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
   },
   {
@@ -448,8 +358,28 @@
    "title": "BİM Afiş · 30 Aralık Çarşamba",
    "group": "Afiş",
    "label": "30 Aralık Çarşamba",
-   "image": "https://cdn1.bim.com.tr/uploads/afisler/0ed6031d-f814-4b7a-9eaa-ebcd32706f28.jpg",
-   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_0ed6031d-f814-4b7a-9eaa-ebcd32706f28.jpg",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/533c2af8-990c-4d36-9069-78544fec7ec7.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_533c2af8-990c-4d36-9069-78544fec7ec7.jpg",
+   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
+  },
+  {
+   "market": "bim",
+   "id": "bim:1741:2",
+   "title": "BİM Afiş · 30 Aralık Çarşamba",
+   "group": "Afiş",
+   "label": "30 Aralık Çarşamba",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/ccc5341c-0169-4a50-95cc-ce2e59fa0006.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_ccc5341c-0169-4a50-95cc-ce2e59fa0006.jpg",
+   "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
+  },
+  {
+   "market": "bim",
+   "id": "bim:1748:0",
+   "title": "BİM Afiş · 06 Ocak Çarşamba",
+   "group": "Afiş",
+   "label": "06 Ocak Çarşamba",
+   "image": "https://cdn1.bim.com.tr/uploads/afisler/62a58f18-5e7e-4755-99eb-c2b9447cba69.jpg",
+   "thumb": "https://cdn1.bim.com.tr/uploads/afisler/k_62a58f18-5e7e-4755-99eb-c2b9447cba69.jpg",
    "url": "https://www.bim.com.tr/Categories/680/afisler.aspx"
   }
  ]
