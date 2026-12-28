@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-27T23:18:52+00:00",
- "started_at": "2026-12-27T23:12:40+00:00",
- "finished_at": "2026-12-27T23:18:52+00:00",
- "checked_at": "2026-12-27T23:18:52+00:00",
- "data_updated": "2026-12-27T23:18:52+00:00",
- "last_successful_data_at": "2026-12-27T23:18:52+00:00",
+ "updated": "2026-12-28T03:19:22+00:00",
+ "started_at": "2026-12-28T03:13:10+00:00",
+ "finished_at": "2026-12-28T03:19:22+00:00",
+ "checked_at": "2026-12-28T03:19:22+00:00",
+ "data_updated": "2026-12-28T03:19:22+00:00",
+ "last_successful_data_at": "2026-12-28T03:19:22+00:00",
  "market": "migros",
  "mode": "deals",
  "status": "tamam",
@@ -56,7 +56,7 @@
   }
  },
  "errors": [],
- "run_id": "52186368049",
+ "run_id": "52215161760",
  "collected_products": 3361,
  "total_products": 21190,
  "discounted_products": 3195,
@@ -73,13 +73,13 @@
  "duration_seconds": 372,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-12-27T23:18:52+00:00",
+   "checked_at": "2026-12-28T03:19:22+00:00",
    "status": "tamam",
    "complete": true,
    "found": 3361,
    "total": 21190,
    "seconds": 372,
-   "data_updated": "2026-12-27T23:18:52+00:00",
+   "data_updated": "2026-12-28T03:19:22+00:00",
    "errors": [],
    "notes": [
     "money-indirimli-market-urunleri-dt-5: 108/108 sayfa",
