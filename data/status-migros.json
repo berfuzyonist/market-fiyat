@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-30T18:30:21+00:00",
- "started_at": "2026-12-30T18:30:14+00:00",
- "finished_at": "2026-12-30T18:30:21+00:00",
- "checked_at": "2026-12-30T18:30:21+00:00",
+ "updated": "2026-12-30T23:57:56+00:00",
+ "started_at": "2026-12-30T23:57:50+00:00",
+ "finished_at": "2026-12-30T23:57:56+00:00",
+ "checked_at": "2026-12-30T23:57:56+00:00",
  "data_updated": "2026-12-30T18:04:11+00:00",
  "last_successful_data_at": "2026-12-30T18:04:11+00:00",
  "market": "migros",
- "mode": "full",
+ "mode": "deals",
  "status": "durduruldu: www.migros.com.tr: durum 403",
  "complete": false,
  "partial": false,
  "found": 0,
  "total": 22179,
- "seconds": 8,
+ "seconds": 7,
  "notes": [
-  "yeni sonuç eksik (0 ürün), eski veri (22179 ürün) korundu"
+  "0 indirimli ürün güncellendi"
  ],
  "quality": {
   "category_count": 19,
@@ -46,8 +46,7 @@
  },
  "quality_warnings": [
   "Tarama başarılı değil: durduruldu: www.migros.com.tr: durum 403",
-  "HTTP 403: erişim sınırı/engeli; tarama durduruldu",
-  "Ürün sayısı önceki veri setine göre belirgin düştü: 0/22179"
+  "HTTP 403: erişim sınırı/engeli; tarama durduruldu"
  ],
  "traffic": {
   "www.migros.com.tr": {
@@ -59,12 +58,12 @@
  },
  "errors": [
   {
-   "url": "https://www.migros.com.tr/rest/search/screens/x-c-2?sayfa=1",
+   "url": "https://www.migros.com.tr/rest/search/screens/money-indirimli-market-urunleri-dt-5?sayfa=1",
    "status": 403,
    "detail": ""
   }
  ],
- "run_id": "52813404650",
+ "run_id": "52866257240",
  "collected_products": 0,
  "total_products": 22179,
  "discounted_products": 3555,
@@ -78,23 +77,30 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 8,
+ "duration_seconds": 7,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-12-30T18:04:11+00:00",
-   "status": "tamam",
-   "complete": true,
-   "found": 3603,
+   "checked_at": "2026-12-30T23:57:56+00:00",
+   "status": "durduruldu: www.migros.com.tr: durum 403",
+   "complete": false,
+   "found": 0,
    "total": 22179,
-   "seconds": 406,
+   "seconds": 7,
    "data_updated": "2026-12-30T18:04:11+00:00",
-   "errors": [],
-   "notes": [
-    "money-indirimli-market-urunleri-dt-5: 116/116 sayfa",
-    "coklu-indirim-kampanyalari-ve-hediyeli-urunler-dt-1: 6/6 sayfa",
-    "3603 indirimli ürün güncellendi"
+   "errors": [
+    {
+     "url": "https://www.migros.com.tr/rest/search/screens/money-indirimli-market-urunleri-dt-5?sayfa=1",
+     "status": 403,
+     "detail": ""
+    }
    ],
-   "quality_warnings": [],
+   "notes": [
+    "0 indirimli ürün güncellendi"
+   ],
+   "quality_warnings": [
+    "Tarama başarılı değil: durduruldu: www.migros.com.tr: durum 403",
+    "HTTP 403: erişim sınırı/engeli; tarama durduruldu"
+   ],
    "quality": {
     "category_count": 19,
     "empty_category_count": 0,
@@ -125,10 +131,10 @@
    },
    "traffic": {
     "www.migros.com.tr": {
-     "requests": 122,
+     "requests": 1,
      "retries": 0,
-     "megabytes": 2.4,
-     "errors": 0
+     "megabytes": 0.0,
+     "errors": 1
     }
    }
   },
