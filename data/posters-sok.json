@@ -1,17 +1,17 @@
 {
- "updated": "2026-12-31T13:29:45+00:00",
+ "updated": "2026-12-31T21:04:25+00:00",
  "market": "sok",
  "items": [
   {
    "market": "sok",
-   "id": "sok:99c43b99-2a04-4157-8f85-2d584efdf834",
-   "title": "Axess ile 2.000 TL ve üzeri alışverişinize 200 TL chip-para",
+   "id": "sok:d4bd6904-4ef9-48b4-b45b-cb6b13c620cf",
+   "title": "Bankkart'a özel 2.500 TL ve üzeri alışverişinize toplamda 400 TL İade",
    "ids": [],
    "group": "Kampanya",
-   "label": "1 ve 31 Aralık 2026 tarihleri arasında geçerlidir.",
-   "image": "https://images.ceptesok.com/promotion-assets/sub-folder/a23c8c7f-4a1f-4192-a70a-c0bc46f1175a.jpg",
+   "label": "1 ve 31 Ocak 2027 tarihleri arasında geçerlidir.",
+   "image": "https://images.ceptesok.com/promotion-assets/sub-folder/41d05889-da12-4e26-8065-9ab6e28d6867.jpg",
    "thumb": "",
-   "url": "https://www.sokmarket.com.tr/axess-ile-2-000-tl-ve-uzeri-alisverisinize-200-tl--prm-99c43b99-2a04-4157-8f85-2d584efdf834"
+   "url": "https://www.sokmarket.com.tr/bankkart-a-ozel-2-500-tl-ve-uzeri-alisverisinize-t-prm-d4bd6904-4ef9-48b4-b45b-cb6b13c620cf"
   },
   {
    "market": "sok",
@@ -304,16 +304,16 @@
   },
   {
    "market": "sok",
-   "id": "sok:c940b153-87b4-49d7-b73a-aa86b21a2f26",
+   "id": "sok:085792c4-b323-45f3-8ef0-4395eb7583d3",
    "title": "1 ALANA 1 BEDAVA",
    "ids": [
-    "sok:2392"
+    "sok:556785"
    ],
    "group": "Kampanya",
    "label": "Stoklarla sınırlıdır.",
-   "image": "https://images.ceptesok.com/promotion-assets/sub-folder/c471e710-45a1-4245-94d7-caf29b17b371.jpg",
+   "image": "https://images.ceptesok.com/promotion-assets/sub-folder/eb7c863e-951b-487c-93d7-9ec1bd79b080.jpg",
    "thumb": "",
-   "url": "https://www.sokmarket.com.tr/1-alana-1-bedava-prm-c940b153-87b4-49d7-b73a-aa86b21a2f26"
+   "url": "https://www.sokmarket.com.tr/1-alana-1-bedava-prm-085792c4-b323-45f3-8ef0-4395eb7583d3"
   },
   {
    "market": "sok",
