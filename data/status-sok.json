@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-31T10:40:27+00:00",
- "started_at": "2026-12-31T10:38:19+00:00",
- "finished_at": "2026-12-31T10:40:27+00:00",
- "checked_at": "2026-12-31T10:40:27+00:00",
- "data_updated": "2026-12-31T10:40:27+00:00",
- "last_successful_data_at": "2026-12-31T10:40:27+00:00",
+ "updated": "2026-12-31T18:39:38+00:00",
+ "started_at": "2026-12-31T18:37:53+00:00",
+ "finished_at": "2026-12-31T18:39:38+00:00",
+ "checked_at": "2026-12-31T18:39:38+00:00",
+ "data_updated": "2026-12-31T18:39:38+00:00",
+ "last_successful_data_at": "2026-12-31T18:39:38+00:00",
  "market": "sok",
  "mode": "deals",
  "status": "tamam",
  "complete": true,
  "partial": false,
- "found": 495,
- "total": 3573,
- "seconds": 128,
+ "found": 487,
+ "total": 3574,
+ "seconds": 105,
  "notes": [
   "kampanyalar: 39 ürün",
-  "indirimli-urunler-cms-pl1: sitede 498, okunan 498, 25/25 sayfa (son sayfa)",
-  "495 indirimli ürün güncellendi"
+  "indirimli-urunler-cms-pl1: sitede 487, okunan 487, 25/25 sayfa (son sayfa)",
+  "487 indirimli ürün güncellendi"
  ],
  "quality": {
   "category_count": 21,
@@ -41,7 +41,7 @@
    "Kağıt Ürünleri": 72,
    "Evcil Dostlar": 47,
    "Diğer": 10,
-   "Giyim & Aksesuar": 62,
+   "Giyim & Aksesuar": 63,
    "Meyve & Sebze": 57,
    "Dondurma": 83,
    "Anne & Bebek": 1,
@@ -58,9 +58,9 @@
   }
  },
  "errors": [],
- "run_id": "52949447153",
- "collected_products": 495,
- "total_products": 3573,
+ "run_id": "53018400193",
+ "collected_products": 487,
+ "total_products": 3574,
  "discounted_products": 0,
  "invalid_products": 0,
  "data_quality": {
@@ -72,21 +72,21 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 128,
+ "duration_seconds": 105,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-12-31T10:40:27+00:00",
+   "checked_at": "2026-12-31T18:39:38+00:00",
    "status": "tamam",
    "complete": true,
-   "found": 495,
-   "total": 3573,
-   "seconds": 128,
-   "data_updated": "2026-12-31T10:40:27+00:00",
+   "found": 487,
+   "total": 3574,
+   "seconds": 105,
+   "data_updated": "2026-12-31T18:39:38+00:00",
    "errors": [],
    "notes": [
     "kampanyalar: 39 ürün",
-    "indirimli-urunler-cms-pl1: sitede 498, okunan 498, 25/25 sayfa (son sayfa)",
-    "495 indirimli ürün güncellendi"
+    "indirimli-urunler-cms-pl1: sitede 487, okunan 487, 25/25 sayfa (son sayfa)",
+    "487 indirimli ürün güncellendi"
    ],
    "quality_warnings": [],
    "quality": {
@@ -112,7 +112,7 @@
      "Kağıt Ürünleri": 72,
      "Evcil Dostlar": 47,
      "Diğer": 10,
-     "Giyim & Aksesuar": 62,
+     "Giyim & Aksesuar": 63,
      "Meyve & Sebze": 57,
      "Dondurma": 83,
      "Anne & Bebek": 1,
