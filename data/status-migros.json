@@ -1,22 +1,22 @@
 {
- "updated": "2026-12-31T07:19:21+00:00",
- "started_at": "2026-12-31T07:12:27+00:00",
- "finished_at": "2026-12-31T07:19:21+00:00",
- "checked_at": "2026-12-31T07:19:21+00:00",
- "data_updated": "2026-12-31T07:19:21+00:00",
- "last_successful_data_at": "2026-12-31T07:19:21+00:00",
+ "updated": "2026-12-31T15:47:23+00:00",
+ "started_at": "2026-12-31T15:40:43+00:00",
+ "finished_at": "2026-12-31T15:47:23+00:00",
+ "checked_at": "2026-12-31T15:47:23+00:00",
+ "data_updated": "2026-12-31T15:47:23+00:00",
+ "last_successful_data_at": "2026-12-31T15:47:23+00:00",
  "market": "migros",
  "mode": "deals",
  "status": "tamam",
  "complete": true,
  "partial": false,
- "found": 3636,
- "total": 21945,
- "seconds": 415,
+ "found": 3575,
+ "total": 21946,
+ "seconds": 400,
  "notes": [
-  "money-indirimli-market-urunleri-dt-5: 117/117 sayfa",
+  "money-indirimli-market-urunleri-dt-5: 115/115 sayfa",
   "coklu-indirim-kampanyalari-ve-hediyeli-urunler-dt-1: 6/6 sayfa",
-  "3636 indirimli ürün güncellendi"
+  "3575 indirimli ürün güncellendi"
  ],
  "quality": {
   "category_count": 19,
@@ -42,24 +42,24 @@
    "Çiçek": 55,
    "Deterjan, Temizlik": 1121,
    "Kağıt, Islak Mendil": 157,
-   "Ev, Yaşam": 4436,
+   "Ev, Yaşam": 4437,
    "Elektronik": 663
   }
  },
  "quality_warnings": [],
  "traffic": {
   "www.migros.com.tr": {
-   "requests": 123,
+   "requests": 121,
    "retries": 0,
-   "megabytes": 2.5,
+   "megabytes": 2.4,
    "errors": 0
   }
  },
  "errors": [],
- "run_id": "52921547125",
- "collected_products": 3636,
- "total_products": 21945,
- "discounted_products": 3468,
+ "run_id": "52992527148",
+ "collected_products": 3575,
+ "total_products": 21946,
+ "discounted_products": 3472,
  "invalid_products": 0,
  "data_quality": {
   "missing_id": 0,
@@ -70,21 +70,21 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 415,
+ "duration_seconds": 400,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2026-12-31T07:19:21+00:00",
+   "checked_at": "2026-12-31T15:47:23+00:00",
    "status": "tamam",
    "complete": true,
-   "found": 3636,
-   "total": 21945,
-   "seconds": 415,
-   "data_updated": "2026-12-31T07:19:21+00:00",
+   "found": 3575,
+   "total": 21946,
+   "seconds": 400,
+   "data_updated": "2026-12-31T15:47:23+00:00",
    "errors": [],
    "notes": [
-    "money-indirimli-market-urunleri-dt-5: 117/117 sayfa",
+    "money-indirimli-market-urunleri-dt-5: 115/115 sayfa",
     "coklu-indirim-kampanyalari-ve-hediyeli-urunler-dt-1: 6/6 sayfa",
-    "3636 indirimli ürün güncellendi"
+    "3575 indirimli ürün güncellendi"
    ],
    "quality_warnings": [],
    "quality": {
@@ -111,15 +111,15 @@
      "Çiçek": 55,
      "Deterjan, Temizlik": 1121,
      "Kağıt, Islak Mendil": 157,
-     "Ev, Yaşam": 4436,
+     "Ev, Yaşam": 4437,
      "Elektronik": 663
     }
    },
    "traffic": {
     "www.migros.com.tr": {
-     "requests": 123,
+     "requests": 121,
      "retries": 0,
-     "megabytes": 2.5,
+     "megabytes": 2.4,
      "errors": 0
     }
    }
