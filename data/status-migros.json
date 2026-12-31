@@ -1,22 +1,25 @@
 {
- "updated": "2026-12-31T15:47:23+00:00",
- "started_at": "2026-12-31T15:40:43+00:00",
- "finished_at": "2026-12-31T15:47:23+00:00",
- "checked_at": "2026-12-31T15:47:23+00:00",
- "data_updated": "2026-12-31T15:47:23+00:00",
- "last_successful_data_at": "2026-12-31T15:47:23+00:00",
+ "updated": "2026-12-31T19:31:24+00:00",
+ "started_at": "2026-12-31T18:50:59+00:00",
+ "finished_at": "2026-12-31T19:31:24+00:00",
+ "checked_at": "2026-12-31T19:31:24+00:00",
+ "data_updated": "2026-12-31T19:31:24+00:00",
+ "last_successful_data_at": "2026-12-31T19:31:24+00:00",
  "market": "migros",
- "mode": "deals",
- "status": "tamam",
- "complete": true,
- "partial": false,
- "found": 3575,
- "total": 21946,
- "seconds": 400,
+ "mode": "full",
+ "status": "durduruldu: 2 kategori sayfası boş döndü (ev-yasam-c-a s.46, ev-yasam-c-a s.68); okunan ürünler kısmi olarak yayımlanır",
+ "complete": false,
+ "partial": true,
+ "found": 17465,
+ "total": 21127,
+ "seconds": 2425,
  "notes": [
-  "money-indirimli-market-urunleri-dt-5: 115/115 sayfa",
-  "coklu-indirim-kampanyalari-ve-hediyeli-urunler-dt-1: 6/6 sayfa",
-  "3575 indirimli ürün güncellendi"
+  "ev-yasam-c-a: sayfa 46 boş döndü, atlanıp devam edildi",
+  "ev-yasam-c-a: sayfa 68 boş döndü, atlanıp devam edildi",
+  "kategori ağacından 25 üst kategori okundu; 19 üst kategori tarandı",
+  "yeni sonuç eksik (17465 ürün), eski veri (21946 ürün) korundu",
+  "kısmi yayım: 17465 ürünün fiyatı güncellendi, kalan 4492 ürün önceki doğrulamasıyla korundu",
+  "830 ürün 10 gündür görülmediği için katalogdan çıkarıldı"
  ],
  "quality": {
   "category_count": 19,
@@ -25,40 +28,43 @@
   "other_count": 0,
   "other_ratio": 0.0,
   "category_counts": {
-   "Temel Gıda": 1779,
-   "Süt, Kahvaltılık": 1623,
-   "Atıştırmalık": 2264,
-   "İçecek": 1493,
-   "Fırın, Pastane": 361,
-   "Kişisel Bakım, Kozmetik, Sağlık": 2987,
-   "Et, Tavuk, Balık": 688,
-   "Hazır Yemek, Meze": 317,
-   "Bebek": 366,
-   "Dondurma": 216,
-   "Dondurulmuş Gıda": 222,
-   "Kitap, Kırtasiye, Oyuncak": 2588,
-   "Evcil Hayvan": 311,
-   "Meyve, Sebze": 298,
-   "Çiçek": 55,
-   "Deterjan, Temizlik": 1121,
-   "Kağıt, Islak Mendil": 157,
-   "Ev, Yaşam": 4437,
-   "Elektronik": 663
+   "Temel Gıda": 1753,
+   "Süt, Kahvaltılık": 1565,
+   "Atıştırmalık": 2172,
+   "İçecek": 1448,
+   "Fırın, Pastane": 355,
+   "Kişisel Bakım, Kozmetik, Sağlık": 2906,
+   "Et, Tavuk, Balık": 646,
+   "Hazır Yemek, Meze": 309,
+   "Bebek": 351,
+   "Dondurma": 211,
+   "Dondurulmuş Gıda": 216,
+   "Kitap, Kırtasiye, Oyuncak": 2397,
+   "Evcil Hayvan": 305,
+   "Meyve, Sebze": 267,
+   "Çiçek": 43,
+   "Deterjan, Temizlik": 1072,
+   "Kağıt, Islak Mendil": 153,
+   "Ev, Yaşam": 4319,
+   "Elektronik": 639
   }
  },
- "quality_warnings": [],
+ "quality_warnings": [
+  "Tarama başarılı değil: durduruldu: 2 kategori sayfası boş döndü (ev-yasam-c-a s.46, ev-yasam-c-a s.68); okunan ürünler kısmi olarak yayımlanır",
+  "Ürün sayısı önceki veri setine göre belirgin düştü: 17465/21946"
+ ],
  "traffic": {
   "www.migros.com.tr": {
-   "requests": 121,
+   "requests": 690,
    "retries": 0,
-   "megabytes": 2.4,
+   "megabytes": 9.1,
    "errors": 0
   }
  },
  "errors": [],
- "run_id": "52992527148",
- "collected_products": 3575,
- "total_products": 21946,
+ "run_id": "53020215789",
+ "collected_products": 17465,
+ "total_products": 21127,
  "discounted_products": 3472,
  "invalid_products": 0,
  "data_quality": {
@@ -70,7 +76,7 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 400,
+ "duration_seconds": 2425,
  "last_attempt_by_mode": {
   "deals": {
    "checked_at": "2026-12-31T15:47:23+00:00",
@@ -125,19 +131,25 @@
    }
   },
   "full": {
-   "checked_at": "2026-12-31T07:03:04+00:00",
-   "status": "tamam",
-   "complete": true,
-   "found": 17565,
-   "total": 17565,
-   "seconds": 2292,
-   "data_updated": "2026-12-31T07:03:04+00:00",
+   "checked_at": "2026-12-31T19:31:24+00:00",
+   "status": "durduruldu: 2 kategori sayfası boş döndü (ev-yasam-c-a s.46, ev-yasam-c-a s.68); okunan ürünler kısmi olarak yayımlanır",
+   "complete": false,
+   "found": 17465,
+   "total": 21127,
+   "seconds": 2425,
+   "data_updated": "2026-12-31T19:31:24+00:00",
    "errors": [],
    "notes": [
-    "kategori ağacından 25 üst kategori okundu; 19 üst kategori tarandı"
+    "ev-yasam-c-a: sayfa 46 boş döndü, atlanıp devam edildi",
+    "ev-yasam-c-a: sayfa 68 boş döndü, atlanıp devam edildi",
+    "kategori ağacından 25 üst kategori okundu; 19 üst kategori tarandı",
+    "yeni sonuç eksik (17465 ürün), eski veri (21946 ürün) korundu",
+    "kısmi yayım: 17465 ürünün fiyatı güncellendi, kalan 4492 ürün önceki doğrulamasıyla korundu",
+    "830 ürün 10 gündür görülmediği için katalogdan çıkarıldı"
    ],
    "quality_warnings": [
-    "Ürün sayısı önceki veri setine göre belirgin düştü: 17565/22179"
+    "Tarama başarılı değil: durduruldu: 2 kategori sayfası boş döndü (ev-yasam-c-a s.46, ev-yasam-c-a s.68); okunan ürünler kısmi olarak yayımlanır",
+    "Ürün sayısı önceki veri setine göre belirgin düştü: 17465/21946"
    ],
    "quality": {
     "category_count": 19,
@@ -146,32 +158,32 @@
     "other_count": 0,
     "other_ratio": 0.0,
     "category_counts": {
-     "Meyve, Sebze": 202,
-     "Et, Tavuk, Balık": 512,
-     "Süt, Kahvaltılık": 1274,
-     "Temel Gıda": 1479,
-     "İçecek": 1235,
-     "Deterjan, Temizlik": 946,
-     "Kağıt, Islak Mendil": 148,
-     "Kişisel Bakım, Kozmetik, Sağlık": 2367,
-     "Bebek": 329,
-     "Ev, Yaşam": 3489,
-     "Çiçek": 32,
-     "Atıştırmalık": 1856,
-     "Fırın, Pastane": 339,
-     "Dondurma": 207,
-     "Hazır Yemek, Meze": 266,
-     "Dondurulmuş Gıda": 199,
-     "Kitap, Kırtasiye, Oyuncak": 1907,
-     "Evcil Hayvan": 261,
-     "Elektronik": 517
+     "Temel Gıda": 1753,
+     "Süt, Kahvaltılık": 1565,
+     "Atıştırmalık": 2172,
+     "İçecek": 1448,
+     "Fırın, Pastane": 355,
+     "Kişisel Bakım, Kozmetik, Sağlık": 2906,
+     "Et, Tavuk, Balık": 646,
+     "Hazır Yemek, Meze": 309,
+     "Bebek": 351,
+     "Dondurma": 211,
+     "Dondurulmuş Gıda": 216,
+     "Kitap, Kırtasiye, Oyuncak": 2397,
+     "Evcil Hayvan": 305,
+     "Meyve, Sebze": 267,
+     "Çiçek": 43,
+     "Deterjan, Temizlik": 1072,
+     "Kağıt, Islak Mendil": 153,
+     "Ev, Yaşam": 4319,
+     "Elektronik": 639
     }
    },
    "traffic": {
     "www.migros.com.tr": {
-     "requests": 698,
+     "requests": 690,
      "retries": 0,
-     "megabytes": 9.2,
+     "megabytes": 9.1,
      "errors": 0
     }
    }
