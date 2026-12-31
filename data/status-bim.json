@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-31T13:20:13+00:00",
- "started_at": "2026-12-31T13:19:18+00:00",
- "finished_at": "2026-12-31T13:20:13+00:00",
- "checked_at": "2026-12-31T13:20:13+00:00",
- "data_updated": "2026-12-31T13:20:13+00:00",
- "last_successful_data_at": "2026-12-31T13:20:13+00:00",
+ "updated": "2026-12-31T20:38:42+00:00",
+ "started_at": "2026-12-31T20:37:47+00:00",
+ "finished_at": "2026-12-31T20:38:42+00:00",
+ "checked_at": "2026-12-31T20:38:42+00:00",
+ "data_updated": "2026-12-31T20:38:42+00:00",
+ "last_successful_data_at": "2026-12-31T20:38:42+00:00",
  "market": "bim",
  "mode": "aktuel",
  "status": "eksik: 711/2125 ürün; aktüel tarama eşiği %50",
@@ -73,7 +73,7 @@
   }
  },
  "errors": [],
- "run_id": "52971813309",
+ "run_id": "53034624906",
  "collected_products": 711,
  "total_products": 2125,
  "discounted_products": 187,
@@ -90,13 +90,13 @@
  "duration_seconds": 55,
  "last_attempt_by_mode": {
   "aktuel": {
-   "checked_at": "2026-12-31T13:20:13+00:00",
+   "checked_at": "2026-12-31T20:38:42+00:00",
    "status": "eksik: 711/2125 ürün; aktüel tarama eşiği %50",
    "complete": false,
    "found": 711,
    "total": 2125,
    "seconds": 55,
-   "data_updated": "2026-12-31T13:20:13+00:00",
+   "data_updated": "2026-12-31T20:38:42+00:00",
    "errors": [],
    "notes": [
     "22 Aralık Salı: 127 ürün",
