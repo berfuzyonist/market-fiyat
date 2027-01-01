@@ -17,6 +17,26 @@ function localRows(data,now){
   return (Array.isArray(data)?data:[]).filter(x=>valid(x)&&x.seen<=now&&now<x.seen+lifetime)
     .map(({name,market,price,seen})=>({name,market,price,seen,end:seen+lifetime,source:"Rafım"}));
 }
+// Kaynağın kontrol saati sabittir. Sayfayı yenilemek geçerliliği uzatmaz.
+function verifiedRows(data){
+  const rows=[];
+  for(const entry of Array.isArray(data)?data:[]){
+    if(!entry||!Array.isArray(entry.items)||typeof entry.url!=="string")continue;
+    const {market,url}=entry,kapida=market==="a101";
+    if(!(kapida?url.startsWith("https://www.a101.com.tr/kapida/"):
+        market==="koop"&&url.startsWith("https://www.tkkoop.com.tr/assets/images/kampanya/")))continue;
+    const [seen,start,end]=[entry.seen,entry.start,entry.end].map(v=>Date.parse(v)/1000);
+    if(![seen,start,end].every(Number.isInteger)||start>=end||seen>=end||
+       end-seen>(kapida?lifetime:31*86400))continue;
+    for(const item of entry.items){
+      if(!Array.isArray(item))continue;
+      const [name,price]=item;
+      const x={market,name,price,seen,start,end,url,source:kapida?"A101 Kapıda":"Resmî afiş"};
+      if(valid(x))rows.push(x);
+    }
+  }
+  return rows;
+}
 function newsletterRows(data,market){
   if(!["a101","koop"].includes(market)||data?.market!==market||!Array.isArray(data.prices))return [];
   return data.prices.filter(Boolean).map(({name,price,seen,start,end}={})=>({market,name,price,seen,start,end,source:"Bülten"}))
@@ -48,14 +68,14 @@ function merge(groups,extras,now,paused=[]){
     if(prev && prev.seen>=x.seen)continue;
     const base=prev||g.offers[0];
     const o={...x,id:prev?.id||x.market+":raf-"+Array.from(k,c=>c.codePointAt(0).toString(36)).join("-"),
-      regular:x.price,cat:base?.cat||"",image:base?.image||"",url:prev?.url||"",promo:"",in_stock:true};
+      regular:x.price,cat:base?.cat||"",image:base?.image||"",url:x.url||prev?.url||"",promo:"",in_stock:true};
     if(prev)g.offers[i]=o;
     else g.offers.push(o);
   }
   // İkinci bir fiyat girildiğinde liste anahtarı en yeni fiyata göre değişmesin.
   for(const g of localGroups)g.offers.sort((a,b)=>stores.indexOf(a.market)-stores.indexOf(b.market));
 }
-const api={stores,key,lifetime,amount,localRows,newsletterRows,merge};
+const api={stores,key,lifetime,amount,localRows,newsletterRows,verifiedRows,merge};
 if(typeof module!=="undefined")module.exports=api;
 else root.MFS=api;
 })(globalThis);

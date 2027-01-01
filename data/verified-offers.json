@@ -1,0 +1,412 @@
+[
+  {
+    "market": "a101",
+    "url": "https://www.a101.com.tr/kapida/sut-urunleri-kahvaltilik/sut",
+    "seen": "2027-01-01T22:08:00+03:00",
+    "start": "2027-01-01T22:08:00+03:00",
+    "end": "2027-01-03T22:08:00+03:00",
+    "items": [
+      [
+        "Birşah Tam Yağlı Süt 1 L",
+        69.5
+      ],
+      [
+        "Birşah Yağsız Süt 1 L",
+        36
+      ],
+      [
+        "Birşah Laktozsuz Süt 1 L",
+        69.5
+      ],
+      [
+        "Birşah Pastörize Yağlı Süt 1 L",
+        65
+      ],
+      [
+        "Pınar Çocuk Sütü 200 Ml",
+        43.5
+      ],
+      [
+        "Pınar Süt 200 ml",
+        35
+      ],
+      [
+        "Milkten Milkino Çocuk Sütü 200 ml",
+        18.5
+      ],
+      [
+        "Birşah Milkino Kakaolu Süt 200 ml",
+        18.5
+      ],
+      [
+        "Birşah Milkino Muzlu Süt 200 ml",
+        18.5
+      ],
+      [
+        "Birşah Milkino Çilekli Süt 200 ml",
+        18.5
+      ],
+      [
+        "Pınar Kido Kakaolu Süt 180 ml",
+        25
+      ],
+      [
+        "Pınar Kido Muzlu Süt 180 ml",
+        25
+      ],
+      [
+        "Pınar Kido Çilekli Süt 180 ml",
+        25
+      ],
+      [
+        "Danone Kakaolu Süt 180 ml",
+        22.5
+      ],
+      [
+        "Danone Çilekli Süt 180 ml",
+        22.5
+      ],
+      [
+        "Alpro Vegan Badem Sütü 1 L",
+        149
+      ],
+      [
+        "Birşah Yarım Yağlı Süt 1 L",
+        48.5
+      ],
+      [
+        "Birşah %3,1 Yağlı Süt 1 L",
+        58.5
+      ],
+      [
+        "Torku Yarım Yağlı Süt 1 L",
+        72.95
+      ],
+      [
+        "Sütaş %2,5 Yağlı Süt 1 L",
+        79.5
+      ],
+      [
+        "İçim Laktozsuz Süt 1 L",
+        79.5
+      ],
+      [
+        "Birşah Süt 200 ml",
+        17.5
+      ],
+      [
+        "İçim Yarım Yağlı Süt 200 ml",
+        25.95
+      ],
+      [
+        "Sütaş Tam Yağlı Süt 200 ml",
+        25
+      ],
+      [
+        "Nilky Vegan Yulaf Sütü 1 L",
+        157
+      ],
+      [
+        "Mudurnu Yumurta M Boy 30'lu 53-62 G",
+        189
+      ],
+      [
+        "Mudurnu Yumurta Omega-3 M Boy 6'lı 53-62 G",
+        57.5
+      ],
+      [
+        "Mudurnu Yumurta L Boy 15'li 63-72 G",
+        115
+      ],
+      [
+        "Gezen Tavuk Yumurtası M Boy 10'lu",
+        105
+      ],
+      [
+        "Yumurta 20'li XL 73 G",
+        209
+      ],
+      [
+        "Organik Yumurta M Boy 15'li 53-62 G",
+        172.5
+      ],
+      [
+        "Güres Bıldırcın Yumurtası 12'li",
+        55
+      ],
+      [
+        "Kumartaşlı Kafessiz M Boy Tavuk Yumurtası 20'li 53-62 G",
+        189
+      ],
+      [
+        "Üstad Tam Yağlı Ayran 1 L",
+        115
+      ],
+      [
+        "Birşah Tam Yağlı Ayran 1,5 L",
+        72.5
+      ],
+      [
+        "Birşah Ayran 200 ml",
+        10.5
+      ],
+      [
+        "Eker Ayran 300 ml",
+        31.5
+      ],
+      [
+        "Birşah Çilekli Kefir 200 ml",
+        39.9
+      ],
+      [
+        "Birşah Sade Kefir 1 L",
+        79
+      ],
+      [
+        "Altınkılıç Kefirix Çilekli Kefir 250 ml",
+        54.5
+      ],
+      [
+        "Altınkılıç Kefirix Orman Meyveli Kefir 250 ml",
+        54.5
+      ],
+      [
+        "Altınkılıç Sade Kefir 250 ml",
+        54.5
+      ],
+      [
+        "Sütaş Ayran 1 L",
+        65
+      ],
+      [
+        "Altınkılıç Laktozsuz Kefir Şeftali & Chia 250 ml",
+        59.5
+      ],
+      [
+        "Üstad Kaymaklı Tam Yağlı Çömlek Yoğurt 750 G",
+        199
+      ],
+      [
+        "Birşah Tam Kıvamında Homojenize Yoğurt 3 Kg",
+        220
+      ],
+      [
+        "Birşah Kaymaklı Tava Yoğurt 1,5 Kg",
+        155
+      ],
+      [
+        "Sek Yarım Yağlı Yoğurt 750 G",
+        89.5
+      ],
+      [
+        "Birşah Süzme Yoğurt 900 G",
+        165
+      ],
+      [
+        "Danone Kıtırlı Meyveli Yoğurt 90 G",
+        32.5
+      ],
+      [
+        "Birşah Yarım Yağlı Homojenize Yoğurt 2 Kg",
+        129.5
+      ],
+      [
+        "Birşah Tam Kıvamında Yoğurt 1,5 KG",
+        119
+      ],
+      [
+        "Birşah Tam Yağlı Homojenize Yoğurt 1,5 Kg",
+        118
+      ],
+      [
+        "Birşah Tam Yağlı Homojenize Yoğurt 500 G",
+        44.5
+      ],
+      [
+        "Sütaş Kaymaksız Yoğurt 1,5 Kg",
+        149.5
+      ],
+      [
+        "Sütaş Hüptrik Çilek Aromalı Yoğurt 3x35 G",
+        18.95
+      ],
+      [
+        "Eker Yoğurt Efsane 1250 G",
+        134.5
+      ],
+      [
+        "Sek Quark Yaban Mersinli 140 G",
+        77.5
+      ],
+      [
+        "Activia Ahududu Yulaf ve Cevizli Bowl Probiyotik Yoğurt 150 G",
+        69.5
+      ],
+      [
+        "Activia Mix&Go Çilekli Probiyotik Yoğurt 83 G",
+        84.5
+      ],
+      [
+        "Sek Quark Çilekli 140 G",
+        77.5
+      ],
+      [
+        "Üstad Tam Yağlı Olgunlaştırılmış Beyaz Peynir 500 G",
+        319.5
+      ],
+      [
+        "Üstad Tam Yağlı Olgunlaştırılmış Ezine Peyniri 350 G",
+        299.5
+      ],
+      [
+        "Ahir Tam Yağlı Olgunlaştırılmış Klasik İnek Peyniri 600 G",
+        315
+      ],
+      [
+        "Kaanlar Az Yağlı Taze Peynir 1 Kg",
+        289.5
+      ],
+      [
+        "Bozbeyi Lokum Klasik Beyaz Peyniri 350 G",
+        207.5
+      ],
+      [
+        "Bozbeyi Olgunlaştırılmış Klasik İnek Peyniri 300 G",
+        185
+      ],
+      [
+        "Lezzine İnek Klasik Beyaz Peyniri 600 G",
+        465
+      ],
+      [
+        "Sütaş Tam Yağlı Süzme Peynir 1 Kg",
+        379.5
+      ],
+      [
+        "Ahir Tam Yağlı Taze Beyaz Peynir 750 G",
+        239
+      ],
+      [
+        "Torku Beyaz Peynir 500 G",
+        205
+      ],
+      [
+        "Sütaş Tam Yağlı Beyaz Peynir 700 G",
+        295
+      ],
+      [
+        "Peynes Süzme Tam Yağlı Taze Beyaz Peynir 500 G",
+        142
+      ],
+      [
+        "Pınar Yarım Yağlı Süzme Peynir 1 Kg",
+        345
+      ],
+      [
+        "Ünal Olgunlaştırılmış Klasik İnek Peyniri 600 G",
+        419
+      ],
+      [
+        "Pınar Tam Yağlı Süzme Peynir 500 G",
+        235
+      ],
+      [
+        "Ahir Az Yağlı Taze Peynir 1 Kg",
+        219
+      ],
+      [
+        "Bozbeyi Olgunlaştırılmış Klasik İnek Peyniri 450 G",
+        249
+      ],
+      [
+        "Ekici Beyaz Peynir 800 G",
+        359
+      ],
+      [
+        "Altınkılıç Tam Yağlı Olgunlaştırılmış Otlu Beyaz Peynir 250 G",
+        249
+      ],
+      [
+        "Sütaş Beyaz Süzme Peynir 250 G",
+        115
+      ],
+      [
+        "Taciroğlu Tam Yağlı Taze Tava Beyaz Peyniri 600 G",
+        199
+      ],
+      [
+        "Altınkılıç Ege Klasik Beyaz Peynir 500 G",
+        342.5
+      ]
+    ]
+  },
+  {
+    "market": "koop",
+    "url": "https://www.tkkoop.com.tr/assets/images/kampanya/01-11-ocak-kat-kat-firsat_1798626010.pdf",
+    "seen": "2027-01-01T22:08:00+03:00",
+    "start": "2027-01-01T00:00:00+03:00",
+    "end": "2027-01-12T00:00:00+03:00",
+    "items": [
+      [
+        "Kuzey Balık somon dilim dondurulmuş 500 g",
+        289
+      ],
+      [
+        "Dana kavurma dilimli donuk 250 g",
+        349
+      ],
+      [
+        "Tarım Kredi yarım yağlı yoğurt 3 kg",
+        159
+      ],
+      [
+        "Tarım Kredi dana Macar salam 250 g",
+        129
+      ],
+      [
+        "Tarım Kredi fermente kangal dana sucuk 180 g",
+        189
+      ],
+      [
+        "Tarım Kredi antrikot pastırma 100 g",
+        225
+      ],
+      [
+        "Tarım Kredi cam biber salçası 650 g",
+        89
+      ],
+      [
+        "Tarım Kredi kırmızı mercimek 2,5 kg",
+        219
+      ],
+      [
+        "Tarım Kredi Erzincan tulum peyniri 350 g",
+        269
+      ],
+      [
+        "Tarım Kredi keçi ve inek sütlü olgun beyaz peynir 600 g",
+        349
+      ],
+      [
+        "Namet 7/24 hindi sosis 140 g",
+        35
+      ],
+      [
+        "Banvit dilimli piliç sucuk 400 g",
+        105
+      ],
+      [
+        "Tarım Kredi dana hamburger köftesi 360 g",
+        279
+      ],
+      [
+        "Bizim margarin 250 g",
+        42.9
+      ],
+      [
+        "SuperFresh süt mısır 3 x 200 g",
+        79
+      ]
+    ]
+  }
+]
