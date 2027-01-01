@@ -699,7 +699,9 @@ def bim(products, notes):
     if not dates:
         raise Stop("BİM aktüel sayfasında kampanya tarihleri bulunamadı")
     seen = set()
-    for path, key, label in dates[: CFG["bim"]["max_dates"]]:
+    for path, key, label in dates:
+        if len(seen) >= CFG["bim"]["max_dates"]:
+            break
         if key in seen:
             continue
         seen.add(key)
@@ -1230,6 +1232,21 @@ def paused(market):
     return market in (CFG.get("paused_markets") or [])
 
 
+def campaign_baseline(old, previous, fresh):
+    """Kısmi yayımda biriken eski haftalar, yeni bir haftanın büyüklüğü değildir."""
+    if previous.get("partial") and previous.get("mode") == "aktuel":
+        last = iso_to_ts(previous.get("data_updated"))
+        count = previous.get("found")
+        # Yalnız eksiksiz okunan ama boyut eşiğine takılan bir önceki tur.
+        if (last and str(previous.get("status", "")).startswith("eksik:")
+                and not previous.get("errors") and not previous.get("invalid_products")
+                and isinstance(count, int) and count >= max(100, .30 * len(old))):
+            recent = {k for k, row in old.items() if abs((row.get("seen") or 0) - last) <= 2}
+            if len(recent) == count and len(recent.intersection(fresh)) >= .8 * count:
+                return count
+    return len(old)
+
+
 def main():
     target = sys.argv[2] if sys.argv[1] == "posters" else sys.argv[1]
     if paused(target):
@@ -1309,7 +1326,10 @@ def main():
         notes.append(f"{len(fresh)} indirimli ürün güncellendi")
     else:
         min_aktuel_ratio = float(quality_cfg.get("aktuel_min_product_ratio", 0.50))
-        if state == "tamam" and old and len(fresh) < min_aktuel_ratio * len(old):
+        baseline = campaign_baseline(old, previous_status, fresh) if not invalid_total else len(old)
+        if baseline != len(old):
+            notes.append(f"Önceki {baseline} aktüel ürünün en az %80’i yeniden doğrulandı.")
+        if state == "tamam" and old and len(fresh) < min_aktuel_ratio * baseline:
             state = f"eksik: {len(fresh)}/{len(old)} ürün; aktüel tarama eşiği %{min_aktuel_ratio * 100:.0f}"
             notes.append(f"aktüel sonuç şüpheli derecede küçük ({len(fresh)} ürün), eski veri ({len(old)} ürün) korundu")
             merged = dict(old)
@@ -1383,8 +1403,9 @@ def main():
     previous_other = previous_quality.get("other_ratio")
     if previous_other is not None and quality["other_ratio"] > float(previous_other) + float(quality_cfg.get("other_increase_warn_ratio", 0.05)):
         warnings.append(f"'Diğer' kategorisi önceki duruma göre belirgin arttı: %{float(previous_other) * 100:.1f} → %{quality['other_ratio'] * 100:.1f}")
-    if mode in ("full", "aktuel") and old and len(fresh) < float(quality_cfg.get("product_drop_warn_ratio", 0.85)) * len(old):
-        warnings.append(f"Ürün sayısı önceki veri setine göre belirgin düştü: {len(fresh)}/{len(old)}")
+    comparison = baseline if mode == "aktuel" else len(old)
+    if mode in ("full", "aktuel") and old and len(fresh) < float(quality_cfg.get("product_drop_warn_ratio", 0.85)) * comparison:
+        warnings.append(f"Ürün sayısı önceki veri setine göre belirgin düştü: {len(fresh)}/{comparison}")
 
     if last_data_update:
         try:

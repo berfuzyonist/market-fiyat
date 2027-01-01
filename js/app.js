@@ -344,14 +344,15 @@ const markets=()=>["sok","a101","koop","migros","bim"].filter(m=>!paused.include
 const nowSec=()=>Math.floor(Date.now()/1000);
 const personal=()=>MFS.localRows(load("shelf",[]),nowSec());
 const posterLinks=()=>POSTER_LINKS.filter(l=>!paused.includes(l.market));
-const sourceLabel=o=>o.source+" · "+MFC.ago(o.seen)+" · "+(o.source==="Rafım"?"Karşılaştırma bitişi ":"Son gün ")+new Date(o.end*1000-1).toLocaleString("tr-TR",{day:"numeric",month:"short",...(o.source==="Rafım"?{hour:"2-digit",minute:"2-digit"}:{timeZone:"Europe/Istanbul"})});
+const sourceLabel=o=>o.source+" · "+MFC.ago(o.seen)+" · "+(o.source==="Rafım"||o.source==="A101 Kapıda"?"Karşılaştırma bitişi ":"Son gün ")+new Date(o.end*1000-1).toLocaleString("tr-TR",{day:"numeric",month:"short",...(o.source==="Rafım"||o.source==="A101 Kapıda"?{hour:"2-digit",minute:"2-digit"}:{timeZone:"Europe/Istanbul"})});
 function marketInfo(m){
   if(!MFS.stores.includes(m)||paused.includes(m))return "";
   const link=posterLinks().find(l=>l.market===m),n=O.filter(o=>o.market===m&&o.source).length;
   const info=m==="sok"?(CHECK.sok?.status==="tamam"?"Katalog ve kampanyalar":"Son tarama tamamlanamadı. Eski fiyatların tarihini kontrol et."):
-    "İzin verilen ürün sayfaları sırayla taranır. Kapsam sınırlıdır. Bülten ve raf fiyatları da karşılaştırmaya katılır.";
+    "İzin verilen ürün sayfaları sırayla taranır. Kapsam sınırlıdır. Afiş, bülten ve raf fiyatları da karşılaştırmaya katılır. Kapıda fiyatları teslimat adresine göre değişebilir.";
   return `<section class="market-info"><strong>${m==="koop"?"Tarım Kredi Kooperatif Market":M[m].n}</strong> · ${info}
-    ${n?`<p>${n} raf veya bülten fiyatı</p>`:""}
+    ${n?`<p>${n} ek kaynak fiyatı</p>`:""}
+    ${m==="koop"&&Array.isArray(CHECK.koop?.cursor?.flyers)?CHECK.koop.cursor.flyers.filter(u=>typeof u==="string"&&u.startsWith("https://www.tkkoop.com.tr/assets/images/kampanya/")).map((u,i)=>`<a class="underline" href="${esc(u)}" target="_blank" rel="noopener">Kampanya PDF ${i+1}</a>`).join(" · "):""}
     <div class="market-links"><button class="shelf-action" data-shelf="${m}">+ Raf fiyatı ekle</button>
     <button data-postmarket="${m}">Afişler</button>${link?`<a href="${link.url}" target="_blank" rel="noopener">Resmî site <i data-lucide="external-link" class="inline w-3 h-3"></i></a>`:""}</div></section>`}
 function drawStores(st,index){
@@ -361,7 +362,8 @@ function drawStores(st,index){
     const failed=CHECK[m]&&CHECK[m].status!=="tamam",mail=ROTATING.includes(m)&&!UPD[m];
     const posters=POST.filter(it=>it.market===m&&livePoster(it)).length;
     const recent=rows.filter(fresh).length;
-    const line=count?(recent?num(recent)+" güncel":"Eski fiyatlar"):posters?posters+" afiş":failed?"Veri alınamadı":"Afişlere bak";
+    const fallback=rows.length&&rows.every(o=>o.source);
+    const line=fallback?(rows.every(o=>o.source===rows[0].source)?rows[0].source:"Ek kaynaklar"):count?(recent?num(recent)+" güncel":"Eski fiyatlar"):posters?posters+" afiş":failed?"Veri alınamadı":"Afişlere bak";
     return `<button data-bm="${m}" data-open="1" style="--mc:${M[m].bar}"><b>${M[m].n}</b>
       <span>${count?num(count)+" ürün":mail?"Fiyat ekle":"Veri yok"}</span><small class="${!recent&&failed?"warning":""}">${line}</small></button>`;
   }).join("")+(MFS.stores.some(m=>!paused.includes(m))?`<button class="market-add" data-shelf=""><i data-lucide="plus"></i><b>Fiyat ekle</b><small>Rafım</small></button>`:"");
@@ -643,6 +645,8 @@ function health(m){
   const s=CHECK[m];if(!s)return{k:"none",l:ROTATING.includes(m)?"Tarama kaydı yok":"Durum dosyası okunamadı",c:"bg-stone-200 text-stone-700"};
   const age=(Date.now()/1000-MFC.toTs(s.last_successful_data_at||s.data_updated||UPD[m]))/3600,
     modes=Object.values(s.last_attempt_by_mode||{}),bad=modes.filter(a=>a.status!=="tamam");
+  if(!s.data_updated&&!UPD[m]&&O.some(o=>o.market===m&&o.source))
+    return{k:"warn",l:"Ek kaynaklar · site taraması eksik",c:"bg-amber-100 text-amber-900"};
   if(!s.data_updated&&!UPD[m])return{k:"none",l:"Henüz fiyat alınamadı",c:"bg-amber-100 text-amber-900"};
   if(!(age<MFC.STALE_HOURS))return{k:"old",l:"Veri eski",c:"bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-200"};
   if(bad.length)return{k:"warn",l:"Son taramalardan biri tamamlanamadı",c:"bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200"};
@@ -1718,7 +1722,7 @@ async function loadRows(statusP){
   files.forEach((d,i)=>{per[DATA_M[i]]={rows:MFC.rowsOf(d),updated:d&&d.updated}});
   return{per,groups:null}}
 const statusP=Promise.all(DATA_M.map(m=>get(`data/status-${m}.json`)));
-Promise.all([loadRows(statusP),statusP,get("data/price-checks.json"),postersP]).then(([loaded,statuses,checks,posters])=>{
+Promise.all([loadRows(statusP),statusP,get("data/price-checks.json"),postersP,get("data/verified-offers.json")]).then(([loaded,statuses,checks,posters,verified])=>{
   POST=groupBim(groupSok(posters.flatMap(p=>(p&&Array.isArray(p.items)?p.items:[]).filter(it=>it&&/^https:\/\//.test(it.image||"")))));
   // Migros kampanya listelerindeki ürünler: katalogda yoksa eklenir, liste daha yeni okunduysa fiyatı günceller
   const campRows=MFC.rowsOf(posters[1]);
@@ -1730,7 +1734,7 @@ Promise.all([loadRows(statusP),statusP,get("data/price-checks.json"),postersP]).
     campRows.forEach(c=>{const i=at.get(c.id);if(i==null){at.set(c.id,rows.length);rows.push(c)}else if((c.seen||0)>(rows[i].seen||0)){const o=rows[i];Object.assign(o,{price:c.price,regular:c.regular,in_stock:c.in_stock,promo:c.promo,money:c.money,seen:c.seen});if(!o.cat)o.cat=c.cat}})}
   if(miss.length)note("Şu marketlerin verisi okunamadı: "+miss.join(", "));
   updated=Object.values(UPD).sort().pop();
-  catalog={rows,groups:loaded.groups,mail:posters.flatMap((p,i)=>MFS.newsletterRows(p,PMK[i]))};
+  catalog={rows,groups:loaded.groups,mail:posters.flatMap((p,i)=>MFS.newsletterRows(p,PMK[i])).concat(MFS.verifiedRows(verified))};
   const byLabel={};rows.forEach(o=>{if(o.market==="bim"&&o.promo)(byLabel[o.promo]=byLabel[o.promo]||[]).push(o.id)});
   POST.forEach(it=>{if(it.market==="bim")it.ids=byLabel[`${it.group} · ${it.label}`]||[]});
   refreshShelf();
