@@ -1,22 +1,22 @@
 {
- "updated": "2027-01-01T00:22:19+00:00",
- "started_at": "2027-01-01T00:20:37+00:00",
- "finished_at": "2027-01-01T00:22:19+00:00",
- "checked_at": "2027-01-01T00:22:19+00:00",
- "data_updated": "2027-01-01T00:22:19+00:00",
- "last_successful_data_at": "2027-01-01T00:22:19+00:00",
+ "updated": "2027-01-01T07:37:54+00:00",
+ "started_at": "2027-01-01T07:35:56+00:00",
+ "finished_at": "2027-01-01T07:37:54+00:00",
+ "checked_at": "2027-01-01T07:37:54+00:00",
+ "data_updated": "2027-01-01T07:37:54+00:00",
+ "last_successful_data_at": "2027-01-01T07:37:54+00:00",
  "market": "sok",
  "mode": "deals",
  "status": "tamam",
  "complete": true,
  "partial": false,
- "found": 481,
+ "found": 477,
  "total": 3577,
- "seconds": 102,
+ "seconds": 118,
  "notes": [
   "kampanyalar: 39 ürün",
-  "indirimli-urunler-cms-pl1: sitede 483, okunan 483, 25/25 sayfa (son sayfa)",
-  "481 indirimli ürün güncellendi"
+  "indirimli-urunler-cms-pl1: sitede 481, okunan 481, 25/25 sayfa (son sayfa)",
+  "477 indirimli ürün güncellendi"
  ],
  "quality": {
   "category_count": 21,
@@ -58,8 +58,8 @@
   }
  },
  "errors": [],
- "run_id": "53061366101",
- "collected_products": 481,
+ "run_id": "53107721702",
+ "collected_products": 477,
  "total_products": 3577,
  "discounted_products": 0,
  "invalid_products": 0,
@@ -72,21 +72,21 @@
   "suspicious_discount": 0,
   "bad_url": 0
  },
- "duration_seconds": 102,
+ "duration_seconds": 118,
  "last_attempt_by_mode": {
   "deals": {
-   "checked_at": "2027-01-01T00:22:19+00:00",
+   "checked_at": "2027-01-01T07:37:54+00:00",
    "status": "tamam",
    "complete": true,
-   "found": 481,
+   "found": 477,
    "total": 3577,
-   "seconds": 102,
-   "data_updated": "2027-01-01T00:22:19+00:00",
+   "seconds": 118,
+   "data_updated": "2027-01-01T07:37:54+00:00",
    "errors": [],
    "notes": [
     "kampanyalar: 39 ürün",
-    "indirimli-urunler-cms-pl1: sitede 483, okunan 483, 25/25 sayfa (son sayfa)",
-    "481 indirimli ürün güncellendi"
+    "indirimli-urunler-cms-pl1: sitede 481, okunan 481, 25/25 sayfa (son sayfa)",
+    "477 indirimli ürün güncellendi"
    ],
    "quality_warnings": [],
    "quality": {
